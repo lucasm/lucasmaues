@@ -2,6 +2,7 @@
 
 import { JSX, ReactElement, useState } from 'react'
 import { CONTACTS_LIST } from '../../data/contacts'
+import { IconLess, IconMore } from '../Svgs'
 import Styles from './LinksSocial.module.css'
 
 interface ILinks {
@@ -13,27 +14,9 @@ interface ILinks {
   onlyText?: boolean
 }
 
-const socialIds = new Set([
-  'youtube',
-  'x',
-  'bluesky',
-  'linkedin',
-  'github',
-  'devto',
-  'codepen',
-  'instagram',
-  'threads',
-  'discord',
-  'spotify',
-  'letterboxd',
-  'mastodon',
-])
+const socialLinks: ILinks[] = CONTACTS_LIST.filter((link) => link.active)
 
-const socialLinks: ILinks[] = CONTACTS_LIST.filter(
-  (link) => socialIds.has(link.id) && link.active
-)
-
-const limit = 7
+const limit = 10
 
 const LinksSocial = (): JSX.Element => {
   const [showAll, setShowAll] = useState<boolean>(false)
@@ -55,7 +38,8 @@ const LinksSocial = (): JSX.Element => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={link.title}
-              title={link.title}>
+              title={link.title}
+              translate="no">
               {link.icon}
               <span>{link.title}</span>
             </a>
@@ -68,8 +52,10 @@ const LinksSocial = (): JSX.Element => {
               type="button"
               onClick={handleToggle}
               aria-expanded={showAll}
-              aria-label={showAll ? 'Show less' : 'Show more'}>
-              {showAll ? 'Less' : 'More'}
+              aria-label={showAll ? 'Show less' : 'Show more'}
+              title={showAll ? 'Show less' : 'Show more'}>
+              {showAll ? <IconLess /> : <IconMore />}
+              <span>{showAll ? 'Less' : 'More'}</span>
             </button>
           </li>
         )}

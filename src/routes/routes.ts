@@ -11,7 +11,7 @@ export const ROUTES = {
     title: 'Lucas Maués',
     description:
       'Lucas Maués de Menezes is a Brazilian Founder, Tech Lead, Senior Frontend & AI Engineer, with 10+ years of experience.',
-    seo: 'Senior Frontend & AI Engineer, Tech Lead, Founder',
+    seo: 'Tech Lead and Senior Software Engineer',
     image: DEFAULT_IMAGE,
   },
   ABOUT: {
@@ -21,37 +21,41 @@ export const ROUTES = {
   WORK: {
     path: '/work',
     title: 'Work',
-    description: 'I lead teams in building scalable AI platforms and products.',
-    image: DEFAULT_IMAGE,
-  },
-  CONTACT: {
-    path: '/contact',
-    title: 'Contact',
-    description: 'Get in touch with me.',
+    description:
+      'Leading teams in building scalable AI products and platforms.',
     image: DEFAULT_IMAGE,
   },
   STORE: {
     path: '/store',
     title: 'Store',
     description: 'Os melhores produtos para produtividade e dia a dia.',
-    image: '/share-store.png',
+    image: DEFAULT_IMAGE,
   },
   MENTORSHIP: {
     path: '/mentor',
     title: 'Mentor',
     description: 'Mentoria para profissionais de TI se destacarem no mercado.',
-    image: '/share-mentor.png',
+    image: DEFAULT_IMAGE,
   },
-  POSTS: {
-    path: '/blog',
+  CONTACT: {
+    path: '/contact',
     description:
-      'Dicas, tutoriais e insights sobre programação, carreira de tecnologia e produtividade.',
-    title: 'Blog',
+      'Let’s talk about your next project — Or just say hello. I’m looking forward to hearing from you.',
+    title: 'Contact',
+    image: DEFAULT_IMAGE,
+  },
+  TOOLS: {
+    path: '/tools',
+    description:
+      'Free tools to test and audit web apps for SEO, AI readiness, performance, security, accessibility, and more.',
+    title: 'Tools',
+    image: DEFAULT_IMAGE,
   },
   LEGAL: {
     path: '/legal',
     title: 'Privacy Policy & Terms of Service',
-    description: 'Legal information about website lucasmaues.com',
+    description:
+      'Legal information about the website lucasmaues.com, including privacy policy and terms of service.',
     image: DEFAULT_IMAGE,
   },
 }

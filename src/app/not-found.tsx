@@ -19,8 +19,7 @@ export default function PageNotFound() {
             <h1>Page not found</h1>
 
             <p className="description">
-              The page you are looking for does not exist. The other pages are
-              fully operational, feel free to return safely.
+              Getting lost is also a path — Clarice Lispector
             </p>
 
             <Button url="/">Back to homepage</Button>

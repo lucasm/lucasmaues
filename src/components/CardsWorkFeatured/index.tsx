@@ -1,67 +1,46 @@
-'use client'
-
 import styles from './CardsWorkFeatured.module.css'
-import { IProjects, projects } from '../../data/projects'
+import { projects } from '../../data/projects'
 import { ROUTES } from '../../routes/routes'
 import Link from 'next/link'
-import { useEffect, useRef } from 'react'
 
 const CardsWorkFeatured = () => {
-  const Projects = projects?.filter((project: IProjects) => project.active)
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const breakpoints = [600, 900]
-    let currentBreakpoint = breakpoints.findIndex(
-      (bp) => window.innerWidth < bp
-    )
-    if (currentBreakpoint === -1) currentBreakpoint = breakpoints.length
-
-    const handleResize = () => {
-      const newBreakpoint = breakpoints.findIndex(
-        (bp) => window.innerWidth < bp
-      )
-      const finalBreakpoint =
-        newBreakpoint === -1 ? breakpoints.length : newBreakpoint
-
-      if (finalBreakpoint !== currentBreakpoint) {
-        currentBreakpoint = finalBreakpoint
-        // Restart animations by toggling style
-        if (containerRef.current) {
-          const icons = containerRef.current.querySelectorAll('a')
-          icons.forEach((icon) => {
-            const svg = icon.querySelector('svg')
-            icon.style.animation = 'none'
-            if (svg) svg.style.animation = 'none'
-            icon.offsetHeight // Force reflow
-            icon.style.animation = ''
-            if (svg) svg.style.animation = ''
-          })
-        }
-      }
-    }
-
-    window.addEventListener('resize', handleResize)
-    return () => window.removeEventListener('resize', handleResize)
-  }, [])
+  const activeProjects = projects.filter((project) => project.active)
+  const logoRows = [0, 1].map((rowIndex) => {
+    const offset = Math.floor((activeProjects.length / 2) * rowIndex)
+    return [...activeProjects.slice(offset), ...activeProjects.slice(0, offset)]
+  })
 
   return (
-    <div className={styles.container}>
-      <div className={styles.iconContainer} ref={containerRef}>
-        {Projects.filter((project) => project.active).map((item, index) => (
-          <Link
-            key={index}
-            className={styles.icon}
-            href={ROUTES.WORK.path}
-            aria-label={'My work on ' + item?.name}>
-            {item?.icon}
-            {/* <span>{item?.name}</span> */}
-          </Link>
+    <div className={styles.container} role="region" aria-label="Project logos">
+      <div className={styles.iconContainer}>
+        {logoRows.map((row, rowIndex) => (
+          <div className={styles.iconRow} key={rowIndex}>
+            <div className={styles.iconTrack}>
+              {[false, true].map((isDuplicate) => (
+                <div
+                  className={styles.iconSet}
+                  key={String(isDuplicate)}
+                  aria-hidden={isDuplicate}>
+                  {row.map((project) => (
+                    <Link
+                      key={project.name}
+                      className={styles.icon}
+                      href={ROUTES.WORK.path}
+                      aria-label={
+                        isDuplicate
+                          ? undefined
+                          : `My work on ${project.name}`
+                      }
+                      tabIndex={isDuplicate ? -1 : undefined}>
+                      {project.icon}
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
-      <div className={styles.textContainer}>teste</div>
     </div>
   )
 }

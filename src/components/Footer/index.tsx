@@ -1,10 +1,8 @@
 import ButtonCookies from '@/components/ButtonCookies'
-import ButtonLanguage from '@/components/ButtonLanguage'
 import ButtonTheme from '@/components/ButtonTheme'
 import { IconLucasmdev } from '@/components/Svgs'
 import Link from 'next/link'
 import { ROUTES } from '../../routes/routes'
-import LinksSocial from '../LinksSocial'
 import styles from './Footer.module.css'
 
 export default function Footer() {
@@ -14,16 +12,20 @@ export default function Footer() {
       <div className={styles.container}>
         <ul className={styles.footerLinks}>
           <li>
-            <div className={styles.linkSvg}>
-              <IconLucasmdev />
-            </div>
             <div>
-              <Link href={ROUTES.HOME.path}>{ROUTES.HOME.title}</Link>
+              <div className={styles.linkSvg}>
+                <IconLucasmdev />
+              </div>
+              Copyright © {getYear}{' '}
+              <Link href={ROUTES.HOME.path}>{ROUTES.HOME.title}</Link>. All
+              rights reserved.
             </div>
-            Copyright © {getYear}. All rights reserved.
           </li>
           <li>
-            <Link href={ROUTES.POSTS.path}>{ROUTES.POSTS.title}</Link>
+            <Link href="/">{ROUTES.ABOUT.title}</Link>
+          </li>
+          <li>
+            <Link href={ROUTES.WORK.path}>{ROUTES.WORK.title}</Link>
           </li>
           <li>
             <Link href={ROUTES.STORE.path}>{ROUTES.STORE.title}</Link>
@@ -32,23 +34,22 @@ export default function Footer() {
             <Link href={ROUTES.MENTORSHIP.path}>{ROUTES.MENTORSHIP.title}</Link>
           </li>
           <li>
-            <Link href={ROUTES.WORK.path}>{ROUTES.WORK.title}</Link>
+            <Link href={ROUTES.TOOLS.path}>{ROUTES.TOOLS.title}</Link>
           </li>
           <li>
-            <Link href="/">{ROUTES.ABOUT.title}</Link>
+            <Link href={ROUTES.CONTACT.path}>{ROUTES.CONTACT.title}</Link>
           </li>
           <li>
             <Link href={ROUTES.LEGAL.path}>{ROUTES.LEGAL.title}</Link>
           </li>
+          <li>
+            <ButtonCookies />
+          </li>
+
+          <li>
+            <ButtonTheme />
+          </li>
         </ul>
-
-        <LinksSocial />
-
-        <div className={styles.footerButtons}>
-          <ButtonCookies />
-          <ButtonLanguage />
-          <ButtonTheme />
-        </div>
       </div>
     </footer>
   )

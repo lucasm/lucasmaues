@@ -1,24 +1,29 @@
 .posts {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
-  margin: 5rem auto 0;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 3rem auto 0;
   padding: 0;
   list-style: none;
-  flex-wrap: wrap;
 }
 .posts li {
   color: var(--color-b);
   padding: 0;
-  width: 100%;
-  margin-bottom: 3rem;
+  min-width: 0;
 }
-.posts div {
+.posts li > div {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.25rem;
   align-items: start;
+  height: 100%;
+  padding: 1.5rem;
   text-align: left;
+  background: var(--color-translucent);
+  border-radius: var(--radius);
 }
 .posts h2 {
   font-size: var(--font-size-4);
@@ -31,6 +36,9 @@
 .posts p {
   font-size: var(--font-size-6);
   padding: 0;
+}
+.posts li > div > :last-child {
+  margin-top: auto;
 }
 .posts span {
   position: relative;
@@ -64,5 +72,11 @@
   }
   .posts p {
     font-size: var(--font-size-5);
+  }
+}
+
+@media only screen and (max-width: 699px) {
+  .posts {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

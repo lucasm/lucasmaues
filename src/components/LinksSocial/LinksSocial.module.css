@@ -1,31 +1,59 @@
 .container {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 2.5rem auto;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 2.5rem 0 0;
 }
 .links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  width: 100%;
   list-style: none;
   padding: 0;
-  justify-content: center;
+  margin: 0;
 }
 .links li {
   padding: 0;
-  /* width: 100%; */
 }
-.links a {
+.links a,
+.buttonMore button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   width: 100%;
+  min-height: 5rem;
+  box-sizing: border-box;
+  text-align: left;
+  background: var(--color-translucent);
+  color: var(--color-b);
+  border: 1px solid transparent;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
 }
-.links a svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--color-b-fixed);
+.links a svg,
+.buttonMore button svg {
+  flex: 0 0 auto;
+  width: clamp(2rem, 3vw, 3rem);
+  height: clamp(2rem, 3vw, 3rem);
+  color: var(--color-b);
 }
 
-.buttonMore svg {
-  color: var(--color-b-fixed);
+.links a span,
+.buttonMore button span {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--color-b);
+  font-size: var(--font-size-6);
+  line-height: var(--line-height);
+  overflow-wrap: anywhere;
+}
+
+.buttonMore button {
+  color: var(--color-b);
+  cursor: pointer;
 }

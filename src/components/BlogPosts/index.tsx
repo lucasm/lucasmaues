@@ -25,7 +25,7 @@ export default function Posts(): JSX.Element {
     const fetchData = async (): Promise<void> => {
       try {
         const response = await fetch(
-          `https://dev.to/api/articles?username=lucasm&per_page=5`,
+          `https://dev.to/api/articles?username=lucasm&per_page=4`,
           {
             cache: 'no-store',
             signal: abortController.signal,
@@ -35,7 +35,7 @@ export default function Posts(): JSX.Element {
           throw new Error(`HTTP error! status: ${response.status}`)
         }
         const result: BlogPost[] = await response.json()
-        setData(result)
+        setData(result.slice(0, 4))
       } catch (err) {
         if (err instanceof Error && err.name !== 'AbortError') {
           setError(err)

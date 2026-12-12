@@ -1,13 +1,14 @@
 export const productsBR = [
   {
-    title: 'Logitech MX Vertical Mouse',
+    title: 'Lift Vertical Mouse',
     manufacturer: 'Logitech',
-    stars: 4.7,
+    stars: 4.8,
     description:
-      'O melhor mouse ergonômico criado pela indústria. A pegada é superior ao MX Master (minha mão é grande). Você vai dizer "adeus dores no pulso" e me agradecer. Conexão Bluetooth, USB-C, botões personalizáveis e bateria recarregável. A Logitech pesquisou a ergonomia da mão humana para encontrar o design perfeito, e desenvolveu um mouse super prático e confortável. Funciona em qualquer superfície, e até 3 dispositivos conectados. Compatível com macOS, Windows, Linux, iPadOS e Android.',
-    url: 'https://amzn.to/3Q2pxHV',
-    url_2: 'https://mercadolivre.com/sec/1ffSj1x',
-    image: 'https://m.media-amazon.com/images/I/71P5QJEcfRL._AC_SX679_.jpg',
+      'Mouse ergonômico e Bluetooth, porém mais compacto que o MX Master. Recomendado para quem tem mãos menores.',
+    url: 'https://amzn.to/3HKL5VS',
+    url_2: 'https://mercadolivre.com/sec/25EAYdg',
+    image:
+      'https://m.media-amazon.com/images/I/61OkuiCWbDL.__AC_SX300_SY300_QL70_ML2_.jpg',
     category: 'Mouse',
   },
   {
@@ -208,17 +209,17 @@ export const productsBR = [
     category: 'Mouse',
   },
   {
-    title: 'Lift Vertical Mouse',
+    title: 'Logitech MX Vertical Mouse',
     manufacturer: 'Logitech',
-    stars: 4.8,
+    stars: 4.7,
     description:
-      'Mouse ergonômico e Bluetooth, porém mais compacto que o MX Master. Recomendado para quem tem mãos menores.',
-    url: 'https://amzn.to/3HKL5VS',
-    url_2: 'https://mercadolivre.com/sec/25EAYdg',
-    image:
-      'https://m.media-amazon.com/images/I/61OkuiCWbDL.__AC_SX300_SY300_QL70_ML2_.jpg',
+      'O melhor mouse ergonômico criado pela indústria. A pegada é superior ao MX Master (minha mão é grande). Você vai dizer "adeus dores no pulso" e me agradecer. Conexão Bluetooth, USB-C, botões personalizáveis e bateria recarregável. A Logitech pesquisou a ergonomia da mão humana para encontrar o design perfeito, e desenvolveu um mouse super prático e confortável. Funciona em qualquer superfície, e até 3 dispositivos conectados. Compatível com macOS, Windows, Linux, iPadOS e Android.',
+    url: 'https://amzn.to/3Q2pxHV',
+    url_2: 'https://mercadolivre.com/sec/1ffSj1x',
+    image: 'https://m.media-amazon.com/images/I/71P5QJEcfRL._AC_SX679_.jpg',
     category: 'Mouse',
   },
+
   {
     title: 'Mini Projetor Portatil 4K Full HD 5G WiFi 6 BT 5.0 8000 Lumens',
     manufacturer: 'Magcubic',

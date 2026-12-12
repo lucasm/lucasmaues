@@ -1,0 +1,129 @@
+.checker {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0 0 3rem;
+  text-align: left;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 45rem;
+  margin-bottom: 1rem;
+  justify-content: flex-end;
+}
+
+.form input {
+  flex: 1 1 18rem;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--color-b);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--color-b);
+  font-size: var(--font-size-6);
+}
+
+.form input:focus-visible,
+.form button:focus-visible {
+  outline: 2px solid var(--color-b);
+  outline-offset: -2px;
+}
+
+.form button {
+  min-height: 3.25rem;
+  padding: 0 3rem;
+  border-radius: 2rem;
+  background: var(--color-b);
+  color: var(--color-w-text);
+  font-size: var(--font-size-5);
+}
+
+.form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.services {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.subcategory {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  padding: 0 0 2rem;
+}
+
+.subcategory h2 {
+  flex: 0 0 12rem;
+  font-size: var(--font-size-5);
+  margin: 0;
+  padding: 0;
+}
+
+.serviceList {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.error {
+  margin: -0.75rem 0 0;
+  padding: 0;
+  color: #a32020;
+  font-size: 0.95rem;
+}
+
+.emptyState {
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.75rem;
+  border-radius: 1rem;
+  background: var(--color-translucent);
+  font-size: 1rem;
+  text-align: left;
+}
+
+.visuallyHidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 700px) {
+  .subcategory {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .subcategory h2 {
+    flex: none;
+    font-size: var(--font-size-3);
+  }
+
+  .serviceList {
+    flex: none;
+    width: 100%;
+  }
+
+  .services {
+    width: 100%;
+  }
+}

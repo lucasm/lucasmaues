@@ -27,6 +27,18 @@
   color: currentColor;
 }
 
+.button.small {
+  padding: 1rem;
+  height: 1.75rem;
+  font-size: var(--font-size-6);
+  font-weight: 500;
+}
+
+.button.small svg {
+  width: 1rem;
+  height: 1rem;
+}
+
 .black {
   background: var(--color-b);
   color: var(--color-w-text);
@@ -40,12 +52,8 @@
 
 .blackBorder {
   background: transparent;
-  color: var(--color-b-fixed);
-  border-color: var(--color-b-fixed);
-}
-
-.small {
-  /* Small modifier: keep the smaller dimensions even on larger screens */
+  color: var(--color-b);
+  border-color: var(--color-b);
 }
 
 .fullWidth {
@@ -62,10 +70,5 @@
     padding: 0 2.5rem;
     height: var(--height-max);
     font-size: var(--font-size-5);
-  }
-  .small {
-    padding: 0 2rem;
-    height: var(--height-min);
-    font-size: var(--font-size-6);
   }
 }

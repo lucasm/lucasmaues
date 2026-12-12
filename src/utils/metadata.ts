@@ -10,6 +10,7 @@ export function getPageMetadata(
     | 'WORK'
     | 'LEGAL'
     | 'CONTACT'
+    | 'TOOLS'
 ): Metadata {
   const route = ROUTES[routeKey as keyof typeof ROUTES] as any
 

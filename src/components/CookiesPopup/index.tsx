@@ -56,18 +56,18 @@ const CookiesPopup = () => {
       </p>
       <div className={styles.buttonGroup}>
         <button
-          data-testid="accept-button"
-          type="button"
-          className={`${styles.btn} ${styles.btnAccept}`}
-          onClick={() => handleClose(accept)}>
-          Accept
-        </button>
-        <button
           data-testid="reject-button"
           type="button"
           className={`${styles.btn} ${styles.btnReject}`}
           onClick={() => handleClose(reject)}>
           Reject
+        </button>
+        <button
+          data-testid="accept-button"
+          type="button"
+          className={`${styles.btn} ${styles.btnAccept}`}
+          onClick={() => handleClose(accept)}>
+          Accept
         </button>
       </div>
     </div>

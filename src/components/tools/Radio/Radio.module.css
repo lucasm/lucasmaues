@@ -1,0 +1,42 @@
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  background: var(--color-translucent);
+  color: var(--color-b);
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.radio:hover {
+  border-color: var(--color-b);
+}
+
+.radio[data-state='checked'] {
+  border-color: var(--color-b);
+  background: var(--color-b);
+  color: var(--color-w-text);
+}
+
+.radio:focus-visible {
+  outline: 2px solid var(--color-b);
+  outline-offset: 3px;
+}
+
+.indicator {
+  flex: 0 0 0.625rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: currentColor;
+}

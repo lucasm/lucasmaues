@@ -1,8 +1,9 @@
 'use client'
 
 import Button from '@/components/Button'
-import { IconCookies } from '@/components/Svgs'
 import { useCookiesConsent } from '@/contexts/CookiesConsentContext'
+
+import { IconCookie } from '@tabler/icons-react'
 
 export default function ButtonCookies() {
   const { isAccepted, isHydrated, openPopup } = useCookiesConsent()
@@ -17,7 +18,7 @@ export default function ButtonCookies() {
 
   return (
     <Button variant="blackBorder" size="small" onClick={openPopup}>
-      <IconCookies />
+      <IconCookie />
       Cookies: {statusLabel}
     </Button>
   )

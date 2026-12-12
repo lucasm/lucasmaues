@@ -1,3 +1,4 @@
+import BlogPosts from '@/components/BlogPosts'
 import Button from '@/components/Button'
 import PageWrapper from '@/components/PageWrapper'
 import PatreonCheck from '@/components/PatreonCheck'
@@ -9,14 +10,12 @@ import { getPageMetadata } from '@/utils/metadata'
 export const metadata = getPageMetadata('MENTORSHIP')
 
 export default function PageMentor() {
-  const title = ROUTES.MENTORSHIP.title
-
   return (
     <PageWrapper>
       <section>
         <div className="page">
           <div className="container ">
-            <h1>{title}</h1>
+            <h1>{ROUTES.MENTORSHIP.title}</h1>
 
             <p className="description">
               Com mais de {new Date().getFullYear() - 2016} anos de experiência
@@ -44,33 +43,33 @@ export default function PageMentor() {
               qualidades.
             </p>
 
-            <h3>Metodologia 1xL:</h3>
-
-            <code>
-              1. Primeiro, desenhe a solução do problema. <br />
-              2. Com IA automatize o código e todo trabalho manual.
-              <br />
-              3. Então, repita.
-              <br />
-              <br />— Lucas Maués (inspirado em John Johnson)
-            </code>
+            <h3>Metodologia 1XL:</h3>
 
             <p>
               Quando você compra cursos e não faz, ou quando você tenta fazer
-              tudo ao mesmo tempo, você está tentando ser 10x. Mas na verdade
-              precisa ser 1x e level up. Essa é a minha filosofia. Eu chamo de
-              "método 1xL" o conjunto de práticas e técnicas que eu desenvolvi
-              ao longo dos anos para me tornar um profissional mais produtivo, e
-              com qualidade de vida.{' '}
+              tudo ao mesmo tempo, você está tentando ser 10X ou multifuncional.
+              Mas na verdade precisa ser 1X + iterar. Essa é a minha filosofia
+              de trabalho. Eu chamo de "1XL" o conjunto de práticas e técnicas
+              que eu desenvolvi ao longo dos anos para me tornar um profissional
+              mais produtivo, e com qualidade de vida.{' '}
             </p>
 
             <p>
-              Não é sobre fórmulas mágicas. 1x significa fazer uma vez e fazer
-              bem feito. L significa leve up, automatizar e escalar. É sobre
-              resultados baseado em ações assertivas. É sobre fazer o que
-              precisa ser feito. Com calma, foco, disciplina, consistência e
-              analisando os dados.
+              Não é sobre fórmulas mágicas. 1X significa fazer uma vez e fazer
+              bem feito. L significa "level up", ou seja, aumentar o nível,
+              automatizar e escalar. É sobre resultados baseado em ações
+              assertivas. É sobre fazer o que precisa ser feito. Com calma,
+              foco, disciplina, consistência e analisando os dados e o ambiente
+              de negócios ao seu redor.
             </p>
+
+            <code>
+              "Qualquer organização que projete um sistema, produzirá um projeto
+              cuja estrutura é uma cópia da estrutura de comunicação da
+              organização."
+              <br />
+              <br />— Lei de Conway (1967)
+            </code>
 
             <h3>Como funciona?</h3>
             <p>
@@ -114,14 +113,14 @@ export default function PageMentor() {
               <br />- Independência (fase final da mentoria)
             </p>
 
-            <h3>Agende a sua mentoria:</h3>
+            <h3>Agende uma sessão:</h3>
 
             <p>
               <strong></strong>
               <br />
               Duração: 45m
               <br />
-              Formato: Videocall ao vivo + Plano de ação personalizado
+              Formato: Videochamada ao vivo + Plano de ação personalizado
               <br />
               Pagamento: Patreon
               <br />
@@ -130,7 +129,7 @@ export default function PageMentor() {
 
             <Button variant="black" url={CONTACTS?.patreon?.url} isExternal>
               <>
-                Agendar no {CONTACTS?.patreon?.icon}
+                Agendar via {CONTACTS?.patreon?.icon}
                 {CONTACTS?.patreon?.title}{' '}
               </>
             </Button>
@@ -138,6 +137,14 @@ export default function PageMentor() {
             <PatreonCheck />
           </article>
         </div>
+      </section>
+
+      <section>
+        <div>
+          <article></article>
+        </div>
+
+        <BlogPosts />
       </section>
     </PageWrapper>
   )

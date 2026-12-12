@@ -2,9 +2,9 @@ import Button from '@/components/Button'
 import CardsWork from '@/components/CardsWork'
 import PageHeader from '@/components/PageHeader'
 import PageWrapper from '@/components/PageWrapper'
-import { CONTACTS } from '@/data/contacts'
 import { ROUTES } from '@/routes/routes'
 import { getPageMetadata } from '@/utils/metadata'
+import { IconArrowRight } from '@tabler/icons-react'
 
 export const metadata = getPageMetadata('WORK')
 
@@ -27,45 +27,12 @@ export default function PageWork() {
           {/* <h2 className="subtitle">Contact</h2> */}
 
           <div className="aboutContainer">
-            <div>
-              <h2>Let's talk about your project</h2>
-            </div>
+            <h2>Let's talk about your project</h2>
 
-            <div
-              translate="no"
-              style={{ display: 'flex', gap: '1rem', flexDirection: 'column' }}>
-              <Button
-                variant="black"
-                url={CONTACTS?.whatsapp?.url}
-                isExternal
-                fullWidth>
-                <>
-                  {CONTACTS?.whatsapp?.icon}
-                  {CONTACTS?.whatsapp?.title}
-                </>
-              </Button>
-
-              <Button
-                variant="black"
-                url={'mailto:' + CONTACTS?.email?.url}
-                fullWidth>
-                <>
-                  {CONTACTS?.email?.icon}
-                  {CONTACTS?.email?.title}
-                </>
-              </Button>
-
-              <Button
-                variant="black"
-                url={CONTACTS?.linkedin?.url}
-                isExternal
-                fullWidth>
-                <>
-                  {CONTACTS?.linkedin?.icon}
-                  {CONTACTS?.linkedin?.title}
-                </>
-              </Button>
-            </div>
+            <Button variant="black" url={ROUTES.CONTACT.path} fullWidth>
+              Get in touch
+              <IconArrowRight />
+            </Button>
           </div>
         </div>
       </section>

@@ -1,5 +1,4 @@
 import PageWrapper from '@/components/PageWrapper'
-import { CONTACTS } from '@/data/contacts'
 import { ROUTES } from '@/routes/routes'
 import { getPageMetadata } from '@/utils/metadata'
 
@@ -25,8 +24,6 @@ export default function PageLegal() {
             services, you agree to the terms of this {ROUTES.LEGAL.title}. If
             you do not agree with this policy, please do not use our services.
           </p>
-
-          <p>Last updated: May 22, 2026.</p>
 
           <h2>1. Applicable Legislation</h2>
 
@@ -315,7 +312,7 @@ export default function PageLegal() {
 
           <p>
             If you have questions, suggestions, or want to exercise your privacy
-            rights, please contact us at {CONTACTS?.emailLegal?.url}.
+            rights, please contact us at legal@lucasmaues.com.
           </p>
 
           <p>
@@ -336,6 +333,8 @@ export default function PageLegal() {
             <br />
             Copyright © {getYear()} {ROUTES.HOME.title}. All rights reserved.
           </p>
+
+          <p>Last updated: May 22, 2026.</p>
         </article>
       </section>
     </PageWrapper>

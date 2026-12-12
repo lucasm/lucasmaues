@@ -1,0 +1,773 @@
+{
+  "categories": [
+    {
+      "url": "domain-info-checker",
+      "active": true,
+      "subcategories": [
+        {
+          "title": "Domain WHOIS Information Lookup",
+          "services": [
+            {
+              "name": "Who.is",
+              "url": "https://who.is/whois/"
+            },
+            {
+              "name": "URLVoid",
+              "url": "https://www.urlvoid.com/scan/"
+            },
+            {
+              "name": "Whois.com",
+              "url": "https://www.whois.com/whois/"
+            },
+            {
+              "name": "Godaddy",
+              "url": "https://godaddy.com/whois/results.aspx?domain="
+            },
+            {
+              "name": "DomainTools",
+              "url": "https://whois.domaintools.com/"
+            },
+            {
+              "name": "IANA",
+              "url": "https://www.iana.org/whois?q="
+            },
+            {
+              "name": "ICANN",
+              "url": "https://lookup.icann.org/whois/en?q="
+            }
+          ]
+        },
+        {
+          "title": "Domain Registration",
+          "services": [
+            {
+              "name": "Cloudlfare Registrar",
+              "url": "https://www.cloudflare.com/products/registrar/"
+            },
+            {
+              "name": "GoDaddy",
+              "url": "https://www.godaddy.com/domains/domain-name-search"
+            },
+            {
+              "name": "Namecheap",
+              "url": "https://www.namecheap.com/domains/registration/results/?domain="
+            },
+            {
+              "name": "Bluehost",
+              "url": "https://www.bluehost.com/domains"
+            },
+            {
+              "name": "HostGator",
+              "url": "https://www.hostgator.com/domains"
+            },
+            {
+              "name": "Domain.com",
+              "url": "https://www.domain.com/domains/search"
+            }
+          ]
+        },
+        {
+          "title": "Domain DNS Records Lookup",
+          "services": [
+            {
+              "name": "DNSChecker",
+              "url": "https://dnschecker.org/all-dns-records-of-domain.php?query="
+            },
+            {
+              "name": "NsLookup",
+              "url": "https://www.nslookup.io/domains/lucasm.dev/dns-propagation/a/"
+            }
+          ]
+        },
+        {
+          "title": "Domain IP Address Lookup",
+          "services": [
+            {
+              "name": "NsLookup",
+              "url": "https://www.nslookup.io/domains/"
+            },
+            {
+              "name": "DNSChecker",
+              "url": "https://dnschecker.org/domain-ip-lookup.php?query="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "security-vulnerability-scanner",
+      "active": true,
+      "subcategories": [
+        {
+          "title": "Malware",
+          "services": [
+            {
+              "name": "Sucuri SiteCheck",
+              "url": "https://sitecheck.sucuri.net/results/"
+            },
+
+            {
+              "name": "Google Safe Browsing",
+              "url": "https://transparencyreport.google.com/safe-browsing/search?url="
+            },
+            {
+              "name": "VirusTotal",
+              "url": "https://www.virustotal.com/gui/domain/"
+            },
+            {
+              "name": "Quttera",
+              "url": "https://quttera.com/detailed_report/"
+            }
+          ]
+        },
+        {
+          "title": "HTTP Headers",
+          "services": [
+            {
+              "name": "SecurityHeaders.com",
+              "url": "https://securityheaders.com/?q="
+            },
+            {
+              "name": "Mozilla Observatory",
+              "url": "https://observatory.mozilla.org/analyze/"
+            },
+            {
+              "name": "Google CSP Evaluator",
+              "url": "https://csp-evaluator.withgoogle.com/"
+            }
+          ]
+        },
+        {
+          "title": "SSL Certificate",
+          "services": [
+            {
+              "name": "SSL Labs",
+              "url": "https://www.ssllabs.com/ssltest/analyze.html?d="
+            },
+            {
+              "name": "DigiCert SSL",
+              "url": "https://www.digicert.com/help/"
+            }
+          ]
+        },
+        {
+          "title": "Subresource Integrity",
+          "services": [
+            {
+              "name": "SRI Hash Generator",
+              "url": "https://www.srihash.org/"
+            }
+          ]
+        },
+        {
+          "title": "HSTS Preload",
+          "services": [
+            {
+              "name": "HSTSPreload.org",
+              "url": "https://hstspreload.org/?domain="
+            }
+          ]
+        },
+        {
+          "title": "CORS Policy",
+          "services": [
+            {
+              "name": "CORS Tester",
+              "url": "https://cors-test.codehappy.dev/?url=",
+              "encode": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "web-performance",
+      "active": true,
+      "subcategories": [
+        {
+          "title": "Speed",
+          "services": [
+            {
+              "name": "Google PageSpeed Insights",
+              "url": "https://pagespeed.web.dev/analysis?url="
+            },
+            {
+              "name": "WebPageTest.org",
+              "url": "https://www.webpagetest.org/result/"
+            },
+            {
+              "name": "GTmetrix",
+              "url": "https://gtmetrix.com/reports/"
+            },
+            {
+              "name": "Pingdom",
+              "url": "https://tools.pingdom.com/"
+            }
+          ]
+        },
+        {
+          "title": "Server Ping",
+          "services": [
+            {
+              "name": "CheckHost",
+              "url": "https://check-host.net/check-ping?host="
+            },
+            {
+              "name": "Atatus",
+              "url": "https://www.atatus.com/tools/ping#domainname="
+            }
+          ]
+        },
+        {
+          "title": "Resources Size",
+          "services": [
+            {
+              "name": "SEOptimer Webpage Size",
+              "url": "https://www.seoptimer.com/web-page-size-check/"
+            },
+            {
+              "name": "DebugBear HTML Size",
+              "url": "https://www.debugbear.com/html-size-analyzer?url="
+            }
+          ]
+        },
+
+        {
+          "title": "Browser Resource Hints",
+          "services": [
+            {
+              "name": "DebugBear",
+              "url": "https://www.debugbear.com/resource-hint-validator?url="
+            }
+          ]
+        },
+        {
+          "title": "Compression",
+          "services": [
+            {
+              "name": "GiftOfSpeed",
+              "url": "https://www.giftofspeed.com/gzip-test/"
+            },
+            {
+              "name": "KeyCDN",
+              "url": "https://tools.keycdn.com/brotli-test/"
+            },
+            {
+              "name": "WhatsMyIP",
+              "url": "https://www.whatsmyip.org/http-compression-test/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "accessibility-ux-checker",
+      "active": true,
+      "subcategories": [
+        {
+          "title": "Core Web Vitals",
+          "services": [
+            {
+              "name": "Google PageSpeed Insights",
+              "url": "https://pagespeed.web.dev/analysis/?url=https%3A%2F%2Fglobo.com%2F"
+            },
+            {
+              "name": "Google Search Console",
+              "url": "https://search.google.com/search-console/page-experience?resource_id=sc-domain%3A"
+            },
+            {
+              "name": "Chrome UX Report Visualizer",
+              "url": "https://cruxvis.withgoogle.com/#/"
+            },
+            {
+              "name": "Calibre",
+              "url": "https://calibreapp.com/tools/core-web-vitals-checker/"
+            }
+          ]
+        },
+        {
+          "title": "WCAG (Web Content Accessibility Guidelines)",
+          "services": [
+            {
+              "name": "Accessibility Checker",
+              "url": "https://www.accessibilitychecker.org/audit/?website="
+            },
+            {
+              "name": "WAVE",
+              "url": "https://wave.webaim.org/report#/"
+            },
+            {
+              "name": "Axe by Deque",
+              "url": "https://www.deque.com/axe/devtools/"
+            }
+          ]
+        },
+        {
+          "title": "Internationalization",
+          "services": [
+            {
+              "name": "W3C i18n Checker",
+              "url": "https://validator.w3.org/i18n-checker/check?uri="
+            }
+          ]
+        },
+        {
+          "title": "Typography",
+          "services": [
+            {
+              "name": "Type Scale",
+              "url": "https://type-scale.com/"
+            }
+          ]
+        },
+        {
+          "title": "Responsive Design",
+          "services": [
+            {
+              "name": "Responsive Design Checker",
+              "url": "https://responsivedesignchecker.com/checker.php?url="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "technology-stack-detector",
+      "active": true,
+      "subcategories": [
+        {
+          "services": [
+            {
+              "name": "BuiltWith",
+              "url": "https://builtwith.com/"
+            },
+            {
+              "name": "Wappalyzer",
+              "url": "https://www.wappalyzer.com/lookup/"
+            },
+            {
+              "name": "W3Techs",
+              "url": "https://w3techs.com/sites/info/"
+            },
+            {
+              "name": "WhatCMS.org",
+              "url": "https://whatcms.org/"
+            },
+            {
+              "name": "WebTechSurvey",
+              "url": "https://webtechsurvey.com/website/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "web-standards-structured-data-validator",
+      "active": true,
+      "subcategories": [
+        {
+          "title": "Standards",
+          "services": [
+            {
+              "name": "Schema.org",
+              "url": "https://validator.schema.org/#url="
+            },
+            {
+              "name": "W3C HTML",
+              "url": "https://validator.w3.org/nu/?doc=",
+              "protocol": true
+            },
+            {
+              "name": "W3C CSS",
+              "url": "https://jigsaw.w3.org/css-validator/validator?uri="
+            },
+            {
+              "name": "W3C RSS",
+              "url": "https://validator.w3.org/feed/check.cgi?url="
+            },
+            {
+              "name": "W3C RDF",
+              "url": "https://www.w3.org/RDF/Validator/rdfval?URI="
+            }
+          ]
+        },
+        {
+          "title": "JSON-LD Structured Data",
+          "services": [
+            {
+              "name": "Google Rich Results Test",
+              "url": "https://search.google.com/test/rich-results/result?url="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "seo-meta-tags-checker",
+      "active": true,
+      "subcategories": [
+        {
+          "title": "SEO (Search Engine Optimization)",
+          "services": [
+            {
+              "name": "SEOptimer",
+              "url": "https://www.seoptimer.com/"
+            },
+            {
+              "name": "Neil Patel SEO Analyzer",
+              "url": "https://neilpatel.com/br/seo-analyzer/analise/?website="
+            },
+            {
+              "name": "Ahrefs SEO Checker",
+              "url": "https://ahrefs.com/seo-checker"
+            },
+            {
+              "name": "Moz SEO Tools",
+              "url": "https://moz.com/free-seo-tools"
+            }
+          ]
+        },
+        {
+          "title": "Meta Tags & Open Graph",
+          "services": [
+            {
+              "name": "HEY META",
+              "url": "https://www.heymeta.com/results?url="
+            },
+            {
+              "name": "Nuxt SEO",
+              "url": "https://nuxtseo.com/tools/meta-tag-checker?url="
+            },
+            {
+              "name": "MetaTags.io",
+              "url": "https://metatags.io/?url="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "api-endpoint-tester",
+      "active": true,
+      "subcategories": [
+        {
+          "title": "REST",
+          "services": [
+            {
+              "name": "Hoppscotch",
+              "url": "https://hoppscotch.io/?url="
+            },
+            {
+              "name": "HTTPie",
+              "url": "https://httpie.io/app?url="
+            },
+            {
+              "name": "ReqBin",
+              "url": "https://reqbin.com/?url="
+            },
+            {
+              "name": "Postman",
+              "url": "https://www.postman.com/postman/workspace/published-postman-templates/request/create?url="
+            }
+          ]
+        },
+        {
+          "title": "GraphQL",
+          "services": [
+            {
+              "name": "Hasura Cloud",
+              "url": "https://cloud.hasura.io/public/graphiql?header=content-type:application/json&header=Authorization:bearer%20%3Center%20your%20token%20here%3E&endpoint=https://lucasm.dev/"
+            },
+            {
+              "name": "Apollo Studio",
+              "url": "https://studio.apollographql.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "pwa-checker",
+      "active": true,
+      "subcategories": [
+        {
+          "services": [
+            {
+              "name": "Microsoft PWA Builder",
+              "url": "https://www.pwabuilder.com/reportcard?site=",
+              "protocol": true
+            },
+            {
+              "name": "Google Lighthouse",
+              "url": "https://developers.google.com/web/tools/lighthouse",
+              "unavailable": false
+            },
+            {
+              "name": "SEOReviewTools",
+              "url": "https://www.seoreviewtools.com/pwa-testing-tool/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "traffic-market-analyzer",
+      "active": true,
+      "subcategories": [
+        {
+          "services": [
+            {
+              "name": "SimilarWeb",
+              "url": "https://www.similarweb.com/website/"
+            },
+            {
+              "name": "Moz",
+              "url": "https://moz.com/domain-analysis?site="
+            },
+            {
+              "name": "Semrush",
+              "url": "https://www.semrush.com/analytics/organic-research/positions/?searchType=domain&q="
+            },
+            {
+              "name": "Ahrefs",
+              "url": "https://ahrefs.com/site-explorer/overview/v2/subdomains/fresh?target="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "privacy-compliance-checker",
+      "active": true,
+      "subcategories": [
+        {
+          "services": [
+            {
+              "name": "Enzuzo",
+              "url": "https://enzuzo.com/privacy-compliance-scanner/results/?url="
+            },
+            {
+              "name": "Osano Privacy Monitor",
+              "url": "https://www.privacymonitor.com/score/?q="
+            },
+            {
+              "name": "Cookiebot",
+              "url": "https://www.cookiebot.com/"
+            },
+            {
+              "name": "OneTrust",
+              "url": "https://www.onetrust.com/"
+            },
+            {
+              "name": "TrustArc",
+              "url": "https://www.trustarc.com/"
+            },
+            {
+              "name": "Termly",
+              "url": "https://termly.io/"
+            },
+            {
+              "name": "Iubenda",
+              "url": "https://www.iubenda.com/"
+            },
+            {
+              "name": "gdprwise",
+              "url": "https://gdprwise.eu/policy-checker/?q=https://globo.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "green-energy-carbon-footprint-analyzer",
+      "active": true,
+      "subcategories": [
+        {
+          "services": [
+            {
+              "name": "Website Carbon",
+              "url": "https://www.websitecarbon.com/website/"
+            },
+            {
+              "name": "Green Web Foundation",
+              "url": "https://www.thegreenwebfoundation.org/green-web-check/?url="
+            },
+            {
+              "name": "Ecograder",
+              "url": "https://ecograder.com/scanning/"
+            },
+            {
+              "name": "GreenPixie",
+              "url": "https://greenpixie.com/sites/"
+            },
+            {
+              "name": "EcoPing",
+              "url": "https://www.ecoping.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "ai-content-detector",
+      "active": true,
+      "subcategories": [
+        {
+          "services": [
+            {
+              "name": "Copyscape",
+              "url": "https://www.copyscape.com/?q=",
+              "protocol": true
+            },
+            {
+              "name": "Writer",
+              "url": "https://writer.com/ai-content-detector/"
+            },
+            {
+              "name": "Grammarly",
+              "url": "https://www.grammarly.com/plagiarism-checker"
+            },
+            {
+              "name": "Plagiarism Checker",
+              "url": "https://www.plagiarismchecker.com/"
+            },
+            {
+              "name": "Quetext",
+              "url": "https://www.quetext.com/"
+            },
+            {
+              "name": "Unicheck",
+              "url": "https://unicheck.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "url-broken-links",
+      "active": true,
+      "subcategories": [
+        {
+          "services": [
+            {
+              "name": "W3C Link Checker",
+              "url": "https://validator.w3.org/checklink?uri="
+            },
+            {
+              "name": "Broken Link Checker",
+              "url": "https://www.brokenlinkcheck.com/"
+            },
+            {
+              "name": "Dead Link Checker",
+              "url": "https://www.deadlinkchecker.com/"
+            },
+            {
+              "name": "Dr. Link Check",
+              "url": "https://www.drlinkcheck.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "internationalization",
+      "active": true
+    },
+    {
+      "url": "status-uptime",
+      "active": true,
+      "subcategories": [
+        {
+          "services": [
+            {
+              "name": "UpTime.com",
+              "url": "https://uptime.com/freetools/global-uptime-test/786630/lucasm.dev"
+            },
+            {
+              "name": "Freshworks Monitoring",
+              "url": "https://www.freshworks.com/website-monitoring/is-it-down/"
+            },
+            {
+              "name": "UptimeRobot",
+              "url": "https://stats.uptimerobot.com/"
+            },
+            {
+              "name": "Pingdom",
+              "url": "https://www.pingdom.com/"
+            },
+            {
+              "name": "Site24x7",
+              "url": "https://www.site24x7.com/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "website-history-archive",
+      "active": true,
+      "subcategories": [
+        {
+          "services": [
+            {
+              "name": "Wayback Machine",
+              "url": "https://web.archive.org/web/20240000000000*/"
+            },
+            {
+              "name": "Archive.is",
+              "url": "https://archive.is/"
+            },
+            {
+              "name": "Memento Time Travel",
+              "url": "https://timetravel.mementoweb.org/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "image-extractor",
+      "active": true,
+      "subcategories": [
+        {
+          "services": [
+            {
+              "name": "Extract.pics",
+              "url": "https://extract.pics/?url="
+            },
+            {
+              "name": "Image Extractor",
+              "url": "https://www.image-extractor.com/"
+            },
+            {
+              "name": "SmallSEOTools Image Extractor",
+              "url": "https://smallseotools.com/image-extractor/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "font-typeface-checker",
+      "active": true,
+      "subcategories": [
+        {
+          "services": [
+            {
+              "name": "Web Aloha",
+              "url": "https://webaloha.co/tools/website-font-checker/?url=google.com"
+            },
+            {
+              "name": "WhatFontIs",
+              "url": "https://www.whatfontis.com/"
+            },
+            {
+              "name": "Fonts Ninja",
+              "url": "https://www.fonts.ninja/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
