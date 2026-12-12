@@ -13,10 +13,8 @@ export default function ExternalLinks({ links }: { links: ExternalLink[] }) {
       {links.map((link) => (
         <li key={link.url}>
           <Button url={link.url} isExternal size="medium">
-            <>
-              {link.text}
-              <IconArrowUpRight size={16} />
-            </>
+            {link.text}
+            <IconArrowUpRight size={16} />
           </Button>
         </li>
       ))}

@@ -17,7 +17,11 @@ export default function ButtonCookies() {
         : 'Not set'
 
   return (
-    <Button variant="blackBorder" size="small" onClick={openPopup}>
+    <Button
+      variant="blackBorder"
+      size="small"
+      onClick={openPopup}
+      translate="no">
       <IconCookie />
       Cookies: {statusLabel}
     </Button>

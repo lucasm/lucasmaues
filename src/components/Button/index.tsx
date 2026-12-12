@@ -1,22 +1,43 @@
 import Link from 'next/link'
-import { JSX, ReactNode } from 'react'
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  JSX,
+  MouseEventHandler,
+  ReactNode,
+} from 'react'
 import Styles from './Button.module.css'
 
 type ButtonVariant = 'yellow' | 'black' | 'whiteBorder' | 'blackBorder'
 
 type ButtonSize = 'small' | 'medium'
 
-type Props = {
+type CustomProps = {
   url?: string
   children: ReactNode
   variant?: ButtonVariant
   size?: ButtonSize
   isExternal?: boolean
-  title?: string
-  onClick?: () => void
-  onMouseEnter?: () => void
   fullWidth?: boolean
 }
+
+type ButtonProps = CustomProps &
+  Omit<
+    ButtonHTMLAttributes<HTMLButtonElement>,
+    'children' | 'onClick' | 'size'
+  > & {
+    onClick: MouseEventHandler<HTMLButtonElement>
+  }
+
+type LinkButtonProps = CustomProps &
+  Omit<
+    AnchorHTMLAttributes<HTMLAnchorElement>,
+    'children' | 'href' | 'onClick' | 'size'
+  > & {
+    onClick?: never
+  }
+
+type Props = ButtonProps | LinkButtonProps
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   yellow: Styles.yellow,
@@ -25,35 +46,70 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   blackBorder: Styles.blackBorder,
 }
 
-export default function Button(props: Readonly<Props>): JSX.Element {
-  const variant = props.variant ?? 'yellow'
-  const size = props.size ?? 'medium'
-  const className = `${Styles.button} ${VARIANT_CLASS[variant]} ${
-    size === 'small' ? Styles.small : ''
-  } ${props.fullWidth ? Styles.fullWidth : ''}`
+function getClassName(
+  variant: ButtonVariant,
+  size: ButtonSize,
+  fullWidth: boolean | undefined,
+  customClassName: string | undefined
+) {
+  return [
+    Styles.button,
+    VARIANT_CLASS[variant],
+    size === 'small' ? Styles.small : '',
+    fullWidth ? Styles.fullWidth : '',
+    customClassName ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+}
 
-  if (props.onClick) {
+export default function Button(props: Readonly<Props>): JSX.Element {
+  if ('onClick' in props && props.onClick) {
+    const {
+      children,
+      url: _url,
+      variant = 'yellow',
+      size = 'medium',
+      isExternal: _isExternal,
+      fullWidth,
+      className: customClassName,
+      onClick,
+      ...buttonProps
+    } = props
+
+    void _url
+    void _isExternal
+
     return (
       <button
-        type="button"
-        className={className}
-        title={props.title}
-        onMouseEnter={props.onMouseEnter}
-        onClick={props.onClick}>
-        {props.children}
+        {...buttonProps}
+        type={buttonProps.type ?? 'button'}
+        className={getClassName(variant, size, fullWidth, customClassName)}
+        onClick={onClick}>
+        {children}
       </button>
     )
   }
 
+  const {
+    url,
+    children,
+    variant = 'yellow',
+    size = 'medium',
+    isExternal,
+    fullWidth,
+    className: customClassName,
+    ...linkProps
+  } = props
+
   return (
     <Link
-      href={props.url || '#'}
-      className={className}
-      target={props.isExternal ? '_blank' : '_self'}
-      rel={props.isExternal ? 'noopener noreferrer' : ''}
-      title={props.title}
-      onMouseEnter={props.onMouseEnter}>
-      {props.children}
+      {...linkProps}
+      href={url || '#'}
+      className={getClassName(variant, size, fullWidth, customClassName)}
+      target={linkProps.target ?? (isExternal ? '_blank' : '_self')}
+      rel={linkProps.rel ?? (isExternal ? 'noopener noreferrer' : '')}>
+      {children}
     </Link>
   )
 }

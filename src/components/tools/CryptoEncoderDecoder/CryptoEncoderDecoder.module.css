@@ -1,0 +1,175 @@
+.encoder {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0 0 3rem;
+  text-align: left;
+}
+
+.encoder [role='radiogroup'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tool {
+  width: 100%;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.panelTitle {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.panelActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.panelButton {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-b);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--color-b);
+  font-size: 0.8rem;
+}
+
+.panelButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.panel textarea {
+  width: 100%;
+  min-height: 16rem;
+  padding: 1rem;
+  border: 1px solid var(--color-b);
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--color-b);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.panel textarea[readonly] {
+  background: var(--color-translucent);
+}
+
+.panelButton:focus-visible,
+.panel textarea:focus-visible,
+.secretField input:focus-visible,
+.operationToggle button:focus-visible {
+  outline: 2px solid var(--color-b);
+  outline-offset: 3px;
+}
+
+.actions button:focus-visible {
+  outline: 2px solid var(--color-b);
+  outline-offset: 3px;
+}
+
+.secretField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.secretField input {
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--color-b);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--color-b);
+  font: inherit;
+}
+
+.operationToggle {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 2rem;
+  background: var(--color-translucent);
+}
+
+.operationToggle button {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--color-b);
+  font-size: 0.875rem;
+}
+
+.operationToggle button[aria-pressed='true'] {
+  background: var(--color-b);
+  color: var(--color-w-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.actions button {
+  min-height: 3rem;
+  padding: 0 2rem;
+  border-radius: 2rem;
+  background: var(--color-b);
+  color: var(--color-w-text);
+  font-size: 1rem;
+}
+
+.error {
+  margin: 1rem 0 0;
+  padding: 0;
+  color: #a32020;
+  font-size: 0.95rem;
+}
+
+.clipboardStatus {
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.notice {
+  margin: 1rem 0 0;
+  padding: 0;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}

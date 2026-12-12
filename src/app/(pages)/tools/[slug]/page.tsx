@@ -2,6 +2,7 @@ import PageHeader from '@/components/PageHeader'
 import PageWrapper from '@/components/PageWrapper'
 import CategoryIcon from '@/components/tools/CategoryIcon'
 import categoryIconStyles from '@/components/tools/CategoryIcon/CategoryIcon.module.css'
+import CryptoEncoderDecoder from '@/components/tools/CryptoEncoderDecoder'
 import InputUrl from '@/components/tools/InputUrl'
 import ToolDetails from '@/components/tools/ToolDetails'
 import { getTool, TOOLS } from '@/components/tools/data/categories'
@@ -50,7 +51,11 @@ export default async function ToolPage({ params }: ToolPageProps) {
             }
             description={tool.description}
           />
-          <InputUrl subcategories={getToolSubcategories(tool.slug)} />
+          {tool.slug === 'crypto-encoder-decoder' ? (
+            <CryptoEncoderDecoder />
+          ) : (
+            <InputUrl subcategories={getToolSubcategories(tool.slug)} />
+          )}
           <ToolDetails slug={tool.slug} />
         </div>
       </section>
