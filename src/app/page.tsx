@@ -34,9 +34,9 @@ export default function PageHome() {
                 <IconArrowRight />
               </Button>
 
-              {/* <Button variant="whiteBorder" url={ROUTES.CONTACT.path}>
+              <Button variant="whiteBorder" url={ROUTES.CONTACT.path}>
                 <>Get in touch</>
-              </Button> */}
+              </Button>
             </div>
           </div>
           <CardsWorkFeatured />

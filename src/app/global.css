@@ -82,6 +82,8 @@ body {
 section {
   width: 100%;
   padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .container {
@@ -269,7 +271,6 @@ article blockquote {
   /* text-wrap: balance; */
   text-align: left;
   padding-bottom: 2rem;
-  max-width: 1100px;
   margin: 0 auto;
 }
 
@@ -340,7 +341,7 @@ code {
 /* Tablet */
 @media only screen and (min-width: 700px) {
   .home {
-    min-height: 50vh;
+    margin-bottom: 10vh;
   }
 
   footer {
