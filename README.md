@@ -24,11 +24,12 @@ My personal portfolio featuring my work, social links, mentorship, and web apps 
 
 Made with:
 
-- AI
-- React
+- My AI automation tools with GitHub Copilot
+- React with Next.js Framework
 - TypeScript
 - CSS Modules
-- Next.js Framework
+- Open Web APIs
+- Special thanks to free Tools partners, Vercel, Cloudflare, Amazon, Mercado Livre, Aliexpress, Google, and Microsoft for their free services.
 
 ## Lighthouse Score
 
