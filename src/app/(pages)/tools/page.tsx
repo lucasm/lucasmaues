@@ -4,7 +4,17 @@ import ToolCatalog from '@/components/tools/ToolCatalog'
 import { ROUTES } from '@/routes/routes'
 import { getPageMetadata } from '@/utils/metadata'
 
-export const metadata = getPageMetadata('TOOLS')
+export const metadata = {
+  ...getPageMetadata('TOOLS'),
+  metadataBase: new URL('https://lucasmaues.com'),
+  alternates: {
+    canonical: `https://lucasmaues.com${ROUTES.TOOLS.path}`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+}
 
 export default function ToolsPage() {
   return (

@@ -10,7 +10,7 @@ export const ROUTES = {
     path: '/',
     title: 'Lucas Maués',
     description:
-      'Lucas Maués is a Brazilian Tech Lead, Senior Software Engineer, and Founder with 10+ years of experience building AI products, Frontend systems, and Banking platforms.',
+      'Lucas Maués is a Brazilian Founder, Tech Lead, and Senior Software Engineer with 10+ years of experience specializing in AI, Frontend, and Banking platforms.',
     seo: 'Tech Lead & Senior AI Software Engineer',
     image: DEFAULT_IMAGE,
   },

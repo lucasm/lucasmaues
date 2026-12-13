@@ -7,6 +7,7 @@ import InputUrl from '@/components/tools/InputUrl'
 import ToolDetails from '@/components/tools/ToolDetails'
 import { getTool, TOOLS } from '@/components/tools/data/categories'
 import { getToolSubcategories } from '@/components/tools/data/sources'
+import { ROUTES } from '@/routes/routes'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
@@ -26,9 +27,31 @@ export async function generateMetadata({
 
   if (!tool) notFound()
 
+  const canonical = `https://lucasmaues.com/tools/${tool.slug}`
+  const socialTitle = `${tool.title} — ${ROUTES.HOME.title}`
+
   return {
+    metadataBase: new URL('https://lucasmaues.com'),
     title: tool.title,
     description: tool.description,
+    alternates: {
+      canonical,
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
+    openGraph: {
+      title: socialTitle,
+      description: tool.description,
+      url: canonical,
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: socialTitle,
+      description: tool.description,
+    },
   }
 }
 
