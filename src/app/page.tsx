@@ -56,7 +56,7 @@ export default function PageHome() {
             </p>
 
             <p>
-              Since 2017, I have been architecting web applications, e-commerce
+              Since 2017, I have been working on web applications, e-commerce
               platforms, mission-critical financial systems, legacy
               modernizations, and AI-driven products. My approach combines deep
               business understanding with UX, accessibility, security, automated
@@ -65,9 +65,9 @@ export default function PageHome() {
             </p>
 
             <p>
-              Today, I lead teams building AI-powered banking platforms, mentor
-              developers to accelerate their careers, and share knowledge
-              through talks, writing, and open-source initiatives.
+              Today, I lead AI-driven banking product teams, mentor developers
+              to grow their careers, and share knowledge through talks, content
+              creation, and open-source initiatives.
             </p>
 
             <p>Let's build!</p>

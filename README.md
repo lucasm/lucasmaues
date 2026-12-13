@@ -18,7 +18,7 @@ Previously: <a href="https://lucasm.dev/?utm_source=github" target="_blank">luca
 <a href="https://github.com/lucasm/lucasmaues" target="_blank"><img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/lucasm/lucasmaues?label=size&color=ffe897&logo=github&logoColor=white"></a>
 </p>
 
-My personal portfolio featuring my work, social links, mentorship, and web apps testing tools.
+Personal portfolio featuring my work, social links, mentorship, and web apps testing tools.
 
 ## Tech Stack
 
@@ -29,7 +29,7 @@ Made with:
 - TypeScript
 - CSS Modules
 - Open Web APIs
-- Special thanks to free Tools partners, Vercel, Cloudflare, Amazon, Mercado Livre, Aliexpress, Google, and Microsoft for their free services.
+- Special thanks to Tools partners, Vercel, Cloudflare, Amazon, Mercado Livre, Aliexpress, Google, and Microsoft for their free services.
 
 ## Lighthouse Score
 

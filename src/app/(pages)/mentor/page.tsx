@@ -19,11 +19,10 @@ export default function PageMentor() {
 
             <p className="description" style={{ textAlign: 'center' }}>
               Com mais de {new Date().getFullYear() - 2016} anos de experiência
-              no mercado de tecnologia, atuo hoje como Tech Lead liderando times
-              em desenvolvimento com AI engineering, arquitetura técnica e
-              criação de produtos no setor bancário. Nesta mentoria, ajudo
-              estudantes e profissionais de TI a destravar os próximos passos da
-              carreira com direção, prática e foco.
+              em tecnologia, lidero hoje times como Tech Lead em arquitetura, AI
+              engineering e construção de produtos no setor bancário. Nesta
+              mentoria, ajudo profissionais e estudantes de TI a destravar os
+              próximos passos da carreira com direção e prática.
             </p>
           </div>
         </div>

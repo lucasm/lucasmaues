@@ -23,7 +23,7 @@
   color: var(--color-b-fixed);
   line-height: 1;
   letter-spacing: -0.02em;
-  background: var(--color-translucent);
+  background: var(--color-y);
   position: fixed;
   top: 1.25rem;
   left: 1.25rem;
