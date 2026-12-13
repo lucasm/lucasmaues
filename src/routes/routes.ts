@@ -54,9 +54,9 @@ export const ROUTES = {
   },
   LEGAL: {
     path: '/legal',
-    title: 'Privacy Policy & Terms of Service',
+    title: 'Privacy Policy & Terms of Use',
     description:
-      'Legal information about the website lucasmaues.com, including privacy policy and terms of service.',
+      'Legal information about the website lucasmaues.com, including privacy policy and terms of use.',
     image: DEFAULT_IMAGE,
   },
 }
