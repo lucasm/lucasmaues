@@ -31,11 +31,15 @@
     "links": [
       {
         "url": "https://www.icann.org/en/beginners",
-        "text": "ICANN"
+        "text": "ICANN (global regulator)"
+      },
+      {
+        "url": "https://www.iana.org/",
+        "text": "IANA (global operator)"
       },
       {
         "url": "https://registro.br/",
-        "text": "Registro.br"
+        "text": "NIC.br Registro.br"
       },
       {
         "url": "https://www.cloudflare.com/domains/",
@@ -104,7 +108,7 @@
     ]
   },
   "performance-speed-tester": {
-    "title": "What is web performance?",
+    "title": "What is web performance is all about?",
     "paragraphs": [
       "Web performance is the speed at which web pages are downloaded and displayed in a browser. Faster website speeds have been shown to increase sales and visitor engagement.",
       "Website performance optimization involves a combination of front-end and back-end improvements. Use the services above to check a website and explore these resources."

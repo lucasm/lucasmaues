@@ -113,6 +113,10 @@
   .logo {
     padding: 0.5rem 1rem;
   }
+  .nav a svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
 }
 
 @media only screen and (min-width: 900px) {
@@ -152,18 +156,15 @@
     border-radius: 0;
     box-shadow: var(--shadow);
   }
-
   .nav ul {
     flex-direction: column;
     justify-content: center;
     gap: 0;
     padding: 0;
   }
-
   .nav li {
     flex: none;
   }
-
   .nav a {
     flex-direction: row;
     justify-content: flex-start;
@@ -171,10 +172,5 @@
     height: auto;
     padding: 1rem 3vw;
     font-size: 1.5rem;
-  }
-  .nav a svg {
-    width: 1.75rem;
-    height: 1.75rem;
-    flex: none;
   }
 }

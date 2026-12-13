@@ -14,7 +14,7 @@ import {
   IconPalette,
   IconPhotoDown,
   IconSearch,
-  IconShieldCheck,
+  IconShield,
   IconSparkles,
   IconStack2,
   IconTrendingUp,
@@ -33,9 +33,9 @@ export interface Tool {
 export const TOOLS: Tool[] = [
   {
     slug: 'domain-info-checker',
-    title: 'Domain Information Checker',
+    title: 'Domain Info Checker',
     description:
-      'Inspect domain name details, WHOIS records, DNS settings, IP addresses, and availability.',
+      'Inspect domain name details, WHOIS information, DNS records, IP addresses, and registration availability.',
     icon: <IconWorld />,
   },
   {
@@ -43,7 +43,7 @@ export const TOOLS: Tool[] = [
     title: 'Security & Vulnerability Scanner',
     description:
       'Scan HTTP security headers, SSL certificates, malware, and more web vulnerabilities.',
-    icon: <IconShieldCheck />,
+    icon: <IconShield />,
   },
   {
     slug: 'performance-speed-tester',

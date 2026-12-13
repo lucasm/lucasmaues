@@ -6,6 +6,7 @@ export interface ToolService {
   protocol?: boolean
   unavailable?: boolean
   encode?: boolean
+  additional?: string
 }
 
 export interface ToolSubcategory {

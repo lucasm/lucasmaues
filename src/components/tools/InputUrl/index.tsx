@@ -47,13 +47,16 @@ export default function InputUrl({ subcategories }: InputUrlProps) {
       return ''
     }
 
-    const serviceValue = selectedService.protocol
-      ? normalizedUrl
-      : normalizedUrl.replace(/^https?:\/\//i, '')
+    const serviceValue = (
+      selectedService.protocol
+        ? normalizedUrl
+        : normalizedUrl.replace(/^https?:\/\//i, '')
+    ).replace(/\/+$/, '')
 
     return (
       selectedService.url +
-      (selectedService.encode ? encodeURIComponent(serviceValue) : serviceValue)
+      (selectedService.encode ? encodeURIComponent(serviceValue) : serviceValue) +
+      (selectedService.additional ?? '')
     )
   }, [selectedService, value])
 

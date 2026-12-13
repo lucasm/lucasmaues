@@ -5,8 +5,12 @@
       "active": true,
       "subcategories": [
         {
-          "title": "Domain WHOIS Information Lookup",
+          "title": "WHOIS",
           "services": [
+            {
+              "name": "Whois.com",
+              "url": "https://www.whois.com/whois/"
+            },
             {
               "name": "Who.is",
               "url": "https://who.is/whois/"
@@ -15,33 +19,26 @@
               "name": "URLVoid",
               "url": "https://www.urlvoid.com/scan/"
             },
-            {
-              "name": "Whois.com",
-              "url": "https://www.whois.com/whois/"
-            },
-            {
-              "name": "Godaddy",
-              "url": "https://godaddy.com/whois/results.aspx?domain="
-            },
+
             {
               "name": "DomainTools",
               "url": "https://whois.domaintools.com/"
             },
             {
-              "name": "IANA",
-              "url": "https://www.iana.org/whois?q="
-            },
-            {
               "name": "ICANN",
               "url": "https://lookup.icann.org/whois/en?q="
+            },
+            {
+              "name": "Registro.br",
+              "url": "https://registro.br/tecnologia/ferramentas/whois?search="
             }
           ]
         },
         {
-          "title": "Domain Registration",
+          "title": "Registrars",
           "services": [
             {
-              "name": "Cloudlfare Registrar",
+              "name": "Cloudlfare",
               "url": "https://www.cloudflare.com/products/registrar/"
             },
             {
@@ -53,8 +50,8 @@
               "url": "https://www.namecheap.com/domains/registration/results/?domain="
             },
             {
-              "name": "Bluehost",
-              "url": "https://www.bluehost.com/domains"
+              "name": "Hostinger",
+              "url": "https://www.hostinger.com/br/domain-name-results?domain="
             },
             {
               "name": "HostGator",
@@ -67,24 +64,26 @@
           ]
         },
         {
-          "title": "Domain DNS Records Lookup",
+          "title": "DNS Records",
           "services": [
+            {
+              "name": "NsLookup",
+              "url": "https://www.nslookup.io/domains/",
+              "additional": "dns-records/"
+            },
             {
               "name": "DNSChecker",
               "url": "https://dnschecker.org/all-dns-records-of-domain.php?query="
-            },
-            {
-              "name": "NsLookup",
-              "url": "https://www.nslookup.io/domains/lucasm.dev/dns-propagation/a/"
             }
           ]
         },
         {
-          "title": "Domain IP Address Lookup",
+          "title": "IP Addresses",
           "services": [
             {
               "name": "NsLookup",
-              "url": "https://www.nslookup.io/domains/"
+              "url": "https://www.nslookup.io/domains/",
+              "additional": "webservers/"
             },
             {
               "name": "DNSChecker",
@@ -117,6 +116,27 @@
             {
               "name": "Quttera",
               "url": "https://quttera.com/detailed_report/"
+            },
+            {
+              "name": "Malwarebytes",
+              "url": "https://www.malwarebytes.com/scam-check/link#/results?url=http%3A%2F%2F"
+            }
+          ]
+        },
+        {
+          "title": "Pentest",
+          "services": [
+            {
+              "name": "RedSentinel",
+              "url": "https://redsentinel.fr/en/scanner?url="
+            },
+            {
+              "name": "Pentest-Tools.com",
+              "url": "https://pentest-tools.com/website-vulnerability-scanning/website-scanner?url= "
+            },
+            {
+              "name": "Barrion",
+              "url": "https://barrion.io/tools/penetration-test-check?url=google.com"
             }
           ]
         },
@@ -128,12 +148,8 @@
               "url": "https://securityheaders.com/?q="
             },
             {
-              "name": "Mozilla Observatory",
+              "name": "Mozilla HTTP Observatory",
               "url": "https://observatory.mozilla.org/analyze/"
-            },
-            {
-              "name": "Google CSP Evaluator",
-              "url": "https://csp-evaluator.withgoogle.com/"
             }
           ]
         },
@@ -173,7 +189,8 @@
           "services": [
             {
               "name": "CORS Tester",
-              "url": "https://cors-test.codehappy.dev/?url=",
+              "url": "https://cors-test.codehappy.dev/?url=https%3A%2F%2F",
+              "additional": "&origin=https%3A%2F%2Fcors-test.codehappy.dev%2F&method=get",
               "encode": true
             }
           ]
