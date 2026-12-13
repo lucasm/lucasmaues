@@ -15,7 +15,7 @@ export default function PageHome() {
           <div className="home">
             <div>
               <h1>
-                Tech Lead, Founder and Senior Software Engineer building AI
+                Founder, Tech Lead, and Senior Software Engineer building AI
                 products and banking platforms.
               </h1>
             </div>
@@ -47,31 +47,30 @@ export default function PageHome() {
             <h2>Hello,</h2>
 
             <p>
-              I'm Lucas Maués, a Brazilian Tech Lead, Senior Software Engineer
-              and Founder. I empower teams to deliver high-performing products
-              that drive measurable business growth. I take pride in building
-              services that reach millions of users daily and power millions in
-              BRL transactions every day.
+              I'm Lucas Maués, a Brazilian Founder, Tech Lead, and Senior
+              Software Engineer with deep expertise in architecture, AI, and
+              banking. I empower engineering and product teams to deliver
+              high-performing services and platforms that reach millions of
+              users, power millions in BRL transactions every day, and drive
+              measurable growth.
             </p>
 
             <p>
-              Since 2017, I have been creating web applications, e-commerce
+              Since 2017, I have been architecting web applications, e-commerce
               platforms, mission-critical financial systems, legacy
-              modernization, and today, AI-driven solutions and experiences. My
-              approach centers on deep business understanding, crisp
-              communication, accessibility, security, quality, architecture, and
-              pragmatic engineering — eliminating unnecessary complexity to
-              build software thats reliable and scalable.
+              modernizations, and AI-driven products. My approach combines deep
+              business understanding with UX, accessibility, security, automated
+              testing, performance, and pragmatic engineering—turning complex
+              business problems into reliable, scalable software.
             </p>
 
             <p>
-              I'm currently leading teams to build AI banking platforms and
-              products, mentoring developers to grow in their careers, and
-              sharing my knowledge through talks, social media and founding open
-              source initiatives.
+              Today, I lead teams building AI-powered banking platforms, mentor
+              developers to accelerate their careers, and share knowledge
+              through talks, writing, and open-source initiatives.
             </p>
 
-            <p>Let's make!</p>
+            <p>Let's build!</p>
           </div>
         </div>
       </section>

@@ -994,6 +994,19 @@ export const IconAspiral = (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"
+    fillRule="evenodd"
+    clipRule="evenodd"
+    strokeLinejoin="round"
+    strokeMiterlimit="2"
+    viewBox="0 0 32 32"
+    fill="currentColor">
+    <path d="M4.798 4.571c10.033 2.967 19.263 8.602 26.47 16.192A15.9 15.9 0 0 0 31.981 16c0-8.829-7.153-16-16-16A15.94 15.94 0 0 0 4.799 4.571M2.286 7.747A15.97 15.97 0 0 0 0 16c0 8.829 7.154 16 16 16 5.74 0 10.765-3.019 13.592-7.572C22.3 16.366 12.79 10.538 2.286 7.747" />
+  </svg>
+)
+export const IconAgenticOut = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    xmlSpace="preserve"
     fill="currentColor"
     fillRule="evenodd"
     clipRule="evenodd"
@@ -1013,7 +1026,7 @@ export const IconAspiral = (
     />
   </svg>
 )
-export const IconAgenticOut = (
+export const IconFindto = (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     xmlSpace="preserve"

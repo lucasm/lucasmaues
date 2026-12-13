@@ -5,6 +5,7 @@ import {
   IconBancoBmg,
   IconCacba,
   IconChecktest,
+  IconFindto,
   IconGlobo,
   IconMdn,
   IconMicrosoft,
@@ -30,6 +31,23 @@ export interface IProjects {
 }
 
 export const projects: IProjects[] = [
+  {
+    name: 'Aspiral',
+    url: 'https://aspiral.app/',
+    description:
+      'Open source decentralized search assistant for the Web and AI.',
+    tags: [
+      'Open Source',
+      'PWA',
+      'TypeScript',
+      'React',
+      'Next.js',
+      'CSS',
+      'APIs',
+    ],
+    icon: IconAspiral,
+    active: true,
+  },
   {
     name: 'Banco Bmg',
     url: 'https://www.bancobmg.com.br/',
@@ -67,23 +85,6 @@ export const projects: IProjects[] = [
       'Docker',
     ],
     icon: IconGlobo,
-    active: true,
-  },
-  {
-    name: 'Aspiral',
-    url: 'https://aspiral.app/',
-    description:
-      'Open source decentralized search assistant for the Web and AI.',
-    tags: [
-      'Open Source',
-      'PWA',
-      'TypeScript',
-      'React',
-      'Next.js',
-      'CSS',
-      'APIs',
-    ],
-    icon: IconAspiral,
     active: true,
   },
   {
@@ -128,6 +129,14 @@ export const projects: IProjects[] = [
       'IT Consultant and Specialist in Frontend technologies for stand out companies.',
     tags: ['IT', 'Consultant', 'Specialist', 'Frontend'],
     icon: IconActDigital,
+    active: true,
+  },
+  {
+    name: 'Findto',
+    url: 'https://findto.app/',
+    description: 'AI search tool.',
+    tags: ['AI', 'Frontend', 'Web Apps'],
+    icon: IconFindto,
     active: true,
   },
   {

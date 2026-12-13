@@ -19,11 +19,11 @@ export default function PageMentor() {
 
             <p className="description">
               Com mais de {new Date().getFullYear() - 2016} anos de experiência
-              em tecnologia, hoje trabalho como Líder Técnico em times de
-              desenvolvedores e produtos, guiando Arquitetura, Frontend e AI
-              Engineering para o setor Bancário. A mentoria é destinada para
-              estudantes e profissionais de TI que buscam orientação para
-              crescimento na carreira, mas não sabem por onde começar.
+              em tecnologia, atuo hoje como Tech Lead liderando times de
+              engenharia e produto em arquitetura, frontend e AI engineering no
+              setor bancário. Nesta mentoria, ajudo estudantes e profissionais
+              de TI a destravar os próximos passos da carreira com direção
+              prática e foco no mercado real.
             </p>
           </div>
         </div>

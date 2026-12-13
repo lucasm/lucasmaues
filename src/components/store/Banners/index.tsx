@@ -1,5 +1,6 @@
+import { IconRosetteDiscountCheck } from '@tabler/icons-react'
 import { ReactElement } from 'react'
-import { IconGift, IconShield } from '../../Svgs'
+import { IconGift } from '../../Svgs'
 import Style from './Banners.module.css'
 
 interface BannerProps {
@@ -17,15 +18,15 @@ export default function Banners() {
       external: false,
       title: 'Compra segura',
       subtitle:
-        'Produtos bem avaliados, com garantia e entregues pelas lojas Mercado Livre, Amazon ou AliExpress.',
-      image: <IconShield />,
+        'Produtos com garantia. Entregues por Amazon, Mercado Livre ou AliExpress. Além disso, você pode solicitar reembolso caso o produto não chegue ou seja diferente do anunciado. ',
+      image: <IconRosetteDiscountCheck />,
     },
     {
-      link: 'https://www.meliuz.com.br/i/ref_lucasmauess',
+      link: 'https://www.meliuz.com.br/i/ref_lucasmauess?ref_source=2',
       external: true,
-      title: 'Receba R$ 5,00',
+      title: 'Receba R$ 5,00 de bônus',
       subtitle:
-        'Ainda não recebe cashback? Ative o Méliuz e ganhe dinheiro de volta nas compras!',
+        'Ainda não recebe cashback nas compras online? Ative o Méliuz e ganhe dinheiro de volta em milhares de lojas. Ganhe R$ 5,00 de bônus na primeira compra, com meu link de indicação!',
       image: <IconGift />,
     },
   ]

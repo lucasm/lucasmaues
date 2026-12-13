@@ -89,7 +89,7 @@ export default function StorePageClient() {
         <div className="container">
           <PageHeader
             title={ROUTES.STORE.title}
-            // description={ROUTES.STORE.description}
+            description={ROUTES.STORE.description}
             children={
               <SearchFilter
                 currentCategory={category}

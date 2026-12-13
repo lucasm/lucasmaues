@@ -10,8 +10,8 @@ export const ROUTES = {
     path: '/',
     title: 'Lucas Maués',
     description:
-      'Lucas Maués de Menezes is a Brazilian Founder, Tech Lead, Senior Frontend & AI Engineer, with 10+ years of experience.',
-    seo: 'Tech Lead and Senior Software Engineer',
+      'Lucas Maués is a Brazilian Tech Lead, Senior Software Engineer, and Founder with 10+ years of experience building AI products, Frontend systems, and Banking platforms.',
+    seo: 'Tech Lead & Senior AI Software Engineer',
     image: DEFAULT_IMAGE,
   },
   ABOUT: {
@@ -28,7 +28,8 @@ export const ROUTES = {
   STORE: {
     path: '/store',
     title: 'Store',
-    description: 'Os melhores produtos para produtividade e dia a dia.',
+    description:
+      'Minha seleção de produtos e livros essenciais. Compre com segurança e confiança.',
     image: DEFAULT_IMAGE,
   },
   MENTORSHIP: {
@@ -40,14 +41,14 @@ export const ROUTES = {
   CONTACT: {
     path: '/contact',
     description:
-      'Let’s talk about your next project — Or just say hello. I’m looking forward to hearing from you.',
+      'Let’s talk about your next project—or just say hello. I’m looking forward to hearing from you.',
     title: 'Contact',
     image: DEFAULT_IMAGE,
   },
   TOOLS: {
     path: '/tools',
     description:
-      'Free tools to test and audit websites and web apps for SEO, AI readiness, performance, security, accessibility, and more.',
+      'Test and audit websites and web apps for AI readiness, SEO, performance, security, accessibility, and more.',
     title: 'Tools',
     image: DEFAULT_IMAGE,
   },
