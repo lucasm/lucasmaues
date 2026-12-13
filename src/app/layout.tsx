@@ -68,29 +68,14 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '64x64', type: 'image/x-icon' },
-      { url: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
+      '/favicon.ico?v=4',
+      '/icon-192x192.png?v=4',
+      '/icon-512x512.png?v=4',
+      'icon.svg?v=4',
     ],
-    shortcut: '/favicon.ico',
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
-    other: [
-      {
-        rel: 'icon',
-        url: '/icon-192x192.png',
-        sizes: '192x192',
-        type: 'image/png',
-      },
-      {
-        rel: 'icon',
-        url: '/icon-512x512.png',
-        sizes: '512x512',
-        type: 'image/png',
-      },
-    ],
+    apple: '/apple-touch-icon.png?v=4',
   },
-  manifest: '/manifest.json',
+  manifest: '/manifest.webmanifest?v=4',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',

@@ -1,7 +1,7 @@
-import { useState, useEffect, useMemo } from 'react'
 import debounce from 'lodash/debounce'
-import StyleProductCard from '../ProductCard/ProductCard.module.css'
+import { useEffect, useMemo, useState } from 'react'
 import { IconAmazon } from '../../Svgs'
+import StyleProductCard from '../ProductCard/ProductCard.module.css'
 import SearchNotFound from '../SearchNotFound'
 
 interface AmazonSearchProps {
@@ -55,7 +55,7 @@ const AmazonSearch = ({ keyword, onReset }: AmazonSearchProps) => {
     }
   }, [keyword, debouncedFetchItems])
 
-  if (loading) return <p>Carregando...</p>
+  if (loading) return <p style={{ marginTop: '2rem' }}>Carregando...</p>
   if (error) return <SearchNotFound onReset={onReset} />
 
   return (

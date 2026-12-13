@@ -29,7 +29,7 @@ export const ROUTES = {
     path: '/store',
     title: 'Store',
     description:
-      'Minha seleção de produtos e livros essenciais. Compre com segurança e confiança.',
+      'Produtos e livros essenciais. Compre com segurança e confiança.',
     image: DEFAULT_IMAGE,
   },
   MENTORSHIP: {
@@ -48,7 +48,7 @@ export const ROUTES = {
   TOOLS: {
     path: '/tools',
     description:
-      'Test and audit websites and web apps for AI readiness, SEO, performance, security, accessibility, and more.',
+      'Tools to test and audit websites and web apps for AI readiness, SEO, performance, security, accessibility, and more.',
     title: 'Tools',
     image: DEFAULT_IMAGE,
   },

@@ -11,7 +11,6 @@ interface SearchFilterProps {
   currentCategory: string
   currentBrand: string
   categories: string[]
-  brands: string[]
   onCategoryChange: (category: string) => void
   onBrandChange: (brand: string) => void
   onSearchChange: (searchTerm: string) => void
@@ -22,50 +21,65 @@ export default function SearchFilter({
   currentCategory,
   currentBrand,
   categories,
-  brands,
   onCategoryChange,
   onBrandChange,
   onSearchChange,
   isEmptySearch,
 }: SearchFilterProps) {
   const [searchTerm, setSearchTerm] = useState('')
-  const [isResetVisible, setIsResetVisible] = useState(false)
-  const [isButtonVisible, setIsButtonVisible] = useState(false)
   const refInput = useRef<HTMLInputElement | null>(null)
+  const hasActiveCategory =
+    currentCategory !== STORE_FILTER_LABELS.ALL_CATEGORIES
+  const hasActiveBrand = currentBrand !== STORE_FILTER_LABELS.ALL_BRANDS
+  const hasActiveFilters =
+    searchTerm !== '' || hasActiveCategory || hasActiveBrand
 
   const focusInput = () => {
     refInput.current?.focus()
   }
-  const handleCategoryChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    onCategoryChange(event.target.value)
-    setIsResetVisible(true) // Ativa o botão de reset
+
+  const updateSearchUrl = (newSearchTerm: string) => {
+    const url = new URL(window.location.href)
+    url.pathname = '/store'
+    if (newSearchTerm) {
+      url.searchParams.set('q', newSearchTerm)
+    } else {
+      url.searchParams.delete('q')
+    }
+    window.history.replaceState(null, '', url.toString())
   }
 
-  const handleBrandChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    onBrandChange(event.target.value)
-    setIsResetVisible(true)
+  const handleCategoryChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    onCategoryChange(event.target.value)
+  }
+
+  const clearSearch = () => {
+    setSearchTerm('')
+    onSearchChange('')
+    updateSearchUrl('')
+  }
+
+  const clearActiveFilter = () => {
+    if (searchTerm !== '') {
+      clearSearch()
+      return
+    }
+
+    if (hasActiveCategory) {
+      onCategoryChange(STORE_FILTER_LABELS.ALL_CATEGORIES)
+      return
+    }
+
+    if (hasActiveBrand) {
+      onBrandChange(STORE_FILTER_LABELS.ALL_BRANDS)
+    }
   }
 
   const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
     const newSearchTerm = event.target.value
     setSearchTerm(newSearchTerm)
     onSearchChange(newSearchTerm)
-
-    // Atualiza a URL sem navegar — mantém histórico limpo
-    try {
-      const url = new URL(window.location.href)
-      if (newSearchTerm) {
-        // Use /store so direct links like /store?q=... work on the server
-        url.pathname = '/store'
-        url.searchParams.set('q', newSearchTerm)
-      } else {
-        url.pathname = '/store'
-        url.searchParams.delete('q')
-      }
-      window.history.replaceState(null, '', url.toString())
-    } catch (e) {
-      // ignore
-    }
+    updateSearchUrl(newSearchTerm)
 
     // Scrolla para o topo da página somente se houver um termo de busca
     if (newSearchTerm !== '' && window.scrollY > 200) {
@@ -91,17 +105,7 @@ export default function SearchFilter({
     onSearchChange('')
     onCategoryChange(STORE_FILTER_LABELS.ALL_CATEGORIES)
     onBrandChange(STORE_FILTER_LABELS.ALL_BRANDS)
-    setIsResetVisible(false) // Desativa o botão de reset
-
-    // Remove query da URL
-    try {
-      const url = new URL(window.location.href)
-      url.pathname = '/store'
-      url.searchParams.delete('q')
-      window.history.replaceState(null, '', url.toString())
-    } catch (e) {
-      // ignore
-    }
+    updateSearchUrl('')
   }
 
   // Limpa o debounce ao desmontar o componente para evitar possíveis vazamentos de memória
@@ -111,47 +115,15 @@ export default function SearchFilter({
     }
   }, [debouncedScrollToTop])
 
-  // Ao montar, lê `q` da URL e popula o campo de busca
+  // Ao montar, lê `q` da URL e popula o campo de busca.
   useEffect(() => {
-    try {
-      const params = new URL(window.location.href).searchParams
-      const q = params.get('q') || ''
-      if (q) {
-        setSearchTerm(q)
-        onSearchChange(q)
-        setIsResetVisible(true)
-      }
-    } catch (e) {
-      // ignore
+    const q = new URL(window.location.href).searchParams.get('q') || ''
+    if (q) {
+      setSearchTerm(q)
+      onSearchChange(q)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  // Ativa o botão de reset se há uma categoria ou termo de busca
-  useEffect(() => {
-    if (
-      currentCategory !== STORE_FILTER_LABELS.ALL_CATEGORIES ||
-      currentBrand !== STORE_FILTER_LABELS.ALL_BRANDS ||
-      searchTerm !== ''
-    ) {
-      setIsResetVisible(true)
-    } else {
-      setIsResetVisible(false)
-    }
-  }, [currentBrand, currentCategory, searchTerm])
-
-  // Oculta o ícone de busca se há um termo de busca ou categoria
-  useEffect(() => {
-    if (
-      searchTerm !== '' ||
-      currentCategory !== STORE_FILTER_LABELS.ALL_CATEGORIES ||
-      currentBrand !== STORE_FILTER_LABELS.ALL_BRANDS
-    ) {
-      setIsButtonVisible(false)
-    } else {
-      setIsButtonVisible(true)
-    }
-  }, [searchTerm, currentBrand, currentCategory])
 
   return (
     <div className={Style.container} id="products">
@@ -169,82 +141,51 @@ export default function SearchFilter({
               className={Style.searchInput}
             />
 
-            {isButtonVisible && (
-              <button
-                className={Style.buttonSearch}
-                onClick={focusInput}
-                aria-label="Buscar">
-                <IconSearch />
-              </button>
-            )}
-
-            {isResetVisible && (
-              <button
-                className={Style.buttonClear}
-                onClick={resetAll}
-                aria-label="Limpar">
-                <IconClose />
-              </button>
-            )}
+            <button
+              className={Style.buttonSearch}
+              onClick={focusInput}
+              aria-label="Buscar">
+              <IconSearch />
+            </button>
           </div>
         </div>
 
         {!isEmptySearch && (
-          <>
-            {/* Categories */}
-            <div className={Style.containerSelect}>
-              <div
-                className={`${Style.dropdown} ${currentCategory !== STORE_FILTER_LABELS.ALL_CATEGORIES ? Style.dropdownActive : ''}`}>
-                <label htmlFor="category" className={Style.label}>
-                  Selecione a categoria:
-                </label>
-                <select
-                  translate="no"
-                  value={currentCategory}
-                  onChange={handleCategoryChange}
-                  className={Style.select}
-                  id="category">
-                  <option value={STORE_FILTER_LABELS.ALL_CATEGORIES}>
-                    {STORE_FILTER_LABELS.ALL_CATEGORIES}
+          <div className={Style.containerSelect}>
+            <div
+              className={`${Style.dropdown} ${currentCategory !== STORE_FILTER_LABELS.ALL_CATEGORIES ? Style.dropdownActive : ''}`}>
+              <label htmlFor="category" className={Style.label}>
+                Selecione a categoria:
+              </label>
+              <select
+                translate="no"
+                value={currentCategory}
+                onChange={handleCategoryChange}
+                className={Style.select}
+                id="category">
+                <option value={STORE_FILTER_LABELS.ALL_CATEGORIES}>
+                  {STORE_FILTER_LABELS.ALL_CATEGORIES}
+                </option>
+                {categories.map((categoryName) => (
+                  <option key={categoryName} value={categoryName}>
+                    {categoryName}
                   </option>
-                  {categories.map((categoryName) => (
-                    <option key={categoryName} value={categoryName}>
-                      {categoryName}
-                    </option>
-                  ))}
-                </select>
+                ))}
+              </select>
 
-                <IconChevronDown />
-              </div>
+              <IconChevronDown />
             </div>
+          </div>
+        )}
 
-            {/* Brands */}
-            <div className={Style.containerSelect}>
-              <div
-                className={`${Style.dropdown} ${currentBrand !== STORE_FILTER_LABELS.ALL_BRANDS ? Style.dropdownActive : ''}`}>
-                <label htmlFor="brand" className={Style.label}>
-                  Selecione a marca:
-                </label>
-                <select
-                  translate="no"
-                  value={currentBrand}
-                  onChange={handleBrandChange}
-                  className={Style.select}
-                  id="brand">
-                  <option value={STORE_FILTER_LABELS.ALL_BRANDS}>
-                    {STORE_FILTER_LABELS.ALL_BRANDS}
-                  </option>
-                  {brands.map((brandName) => (
-                    <option key={brandName} value={brandName}>
-                      {brandName}
-                    </option>
-                  ))}
-                </select>
-
-                <IconChevronDown />
-              </div>
-            </div>
-          </>
+        {hasActiveFilters && (
+          <button
+            className={Style.clearFilters}
+            onClick={clearActiveFilter}
+            aria-label={searchTerm !== '' ? 'Limpar busca' : 'Limpar filtro'}>
+            <IconClose />
+            {searchTerm !== '' ? 'Limpar busca' : 'Limpar filtro'}
+          </button>
         )}
       </div>
 

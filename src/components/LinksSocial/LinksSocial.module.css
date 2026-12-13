@@ -4,7 +4,7 @@
   align-items: stretch;
   justify-content: flex-start;
   width: 100%;
-  margin: 2.5rem 0 0;
+  margin: 0 auto;
 }
 .links {
   display: grid;
@@ -25,7 +25,7 @@
   align-items: center;
   gap: 1rem;
   width: 100%;
-  min-height: 5rem;
+  min-height: 4rem;
   box-sizing: border-box;
   text-align: left;
   background: var(--color-translucent);
@@ -56,4 +56,11 @@
 .buttonMore button {
   color: var(--color-b);
   cursor: pointer;
+}
+
+@media only screen and (min-width: 700px) {
+  .links a,
+  .buttonMore button {
+    min-height: 5rem;
+  }
 }

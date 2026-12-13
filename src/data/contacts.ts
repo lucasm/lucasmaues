@@ -59,19 +59,19 @@ export const CONTACTS: Contacts = {
     active: true,
     icon: createElement(IconLinkedin),
   },
-  x: {
-    id: 'x',
-    title: 'X',
-    url: 'https://x.com/lucasmmau',
-    active: true,
-    icon: createElement(IconX),
-  },
   github: {
     id: 'github',
     title: 'GitHub',
     url: 'https://github.com/lucasm',
     active: true,
     icon: createElement(IconGithub),
+  },
+  x: {
+    id: 'x',
+    title: 'X',
+    url: 'https://x.com/lucasmmau',
+    active: true,
+    icon: createElement(IconX),
   },
   youtube: {
     id: 'youtube',

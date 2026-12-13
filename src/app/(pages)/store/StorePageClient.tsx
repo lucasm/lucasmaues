@@ -32,18 +32,6 @@ export default function StorePageClient() {
     ).sort((a, b) => a.localeCompare(b, 'pt-BR'))
   }, [])
 
-  const availableBrands = useMemo(() => {
-    return Array.from(
-      new Set(
-        productsBR
-          .map((product) => product.manufacturer)
-          .filter((manufacturer): manufacturer is string =>
-            Boolean(manufacturer)
-          )
-      )
-    ).sort((a, b) => a.localeCompare(b, 'pt-BR'))
-  }, [])
-
   const filteredProducts = productsBR.filter((product) => {
     const matchesCategory =
       category === STORE_FILTER_LABELS.ALL_CATEGORIES ||
@@ -95,7 +83,6 @@ export default function StorePageClient() {
                 currentCategory={category}
                 currentBrand={brand}
                 categories={availableCategories}
-                brands={availableBrands}
                 onCategoryChange={handleCategoryChange}
                 onBrandChange={setBrand}
                 onSearchChange={handleSearchChange}

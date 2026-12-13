@@ -1,7 +1,7 @@
 .footer {
   width: 100%;
   margin: 4rem auto 0;
-  padding: 2rem 1.5rem;
+  padding: 1.5rem;
   display: flex;
   text-align: left;
 }
@@ -11,7 +11,7 @@
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 2.5rem 2.5rem;
+  padding: 1.5rem;
   border-radius: var(--radius-big);
   display: inline-block;
   position: relative;
@@ -65,5 +65,8 @@
 @media only screen and (min-width: 700px) {
   .footer {
     padding: 5vw;
+  }
+  .container {
+    padding: 2.5rem;
   }
 }

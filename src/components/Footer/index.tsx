@@ -1,6 +1,6 @@
 import ButtonCookies from '@/components/ButtonCookies'
 import ButtonTheme from '@/components/ButtonTheme'
-import { IconLucasmdev } from '@/components/Svgs'
+import { IconLucasMaues } from '@/components/Svgs'
 import Link from 'next/link'
 import { ROUTES } from '../../routes/routes'
 import styles from './Footer.module.css'
@@ -14,11 +14,10 @@ export default function Footer() {
           <li>
             <div>
               <div className={styles.linkSvg}>
-                <IconLucasmdev />
+                <IconLucasMaues />
               </div>
-              Copyright © {getYear}{' '}
-              <Link href={ROUTES.HOME.path}>{ROUTES.HOME.title}</Link>. All
-              rights reserved.
+              <Link href={ROUTES.HOME.path}>{ROUTES.HOME.title}</Link> Copyright
+              © {getYear}. All rights reserved.
             </div>
           </li>
           <li>

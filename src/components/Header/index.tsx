@@ -55,13 +55,11 @@ export default function Header() {
   return (
     <>
       <header className={Style.header}>
-        <div className={Style.headerContainer}>
-          <Link href="/" className={Style.logo}>
-            {ROUTES.HOME.title}
-          </Link>
+        <Link href="/" className={Style.logo}>
+          {ROUTES.HOME.title}
+        </Link>
 
-          <ProfilePhoto />
-        </div>
+        <ProfilePhoto />
       </header>
 
       <nav className={Style.nav} aria-label="Main navigation">

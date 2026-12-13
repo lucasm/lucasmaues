@@ -14,16 +14,16 @@ export default function PageMentor() {
     <PageWrapper>
       <section>
         <div className="page">
-          <div className="container ">
+          <div className="container">
             <h1>{ROUTES.MENTORSHIP.title}</h1>
 
-            <p className="description">
+            <p className="description" style={{ textAlign: 'center' }}>
               Com mais de {new Date().getFullYear() - 2016} anos de experiência
-              em tecnologia, atuo hoje como Tech Lead liderando times de
-              engenharia e produto em arquitetura, frontend e AI engineering no
-              setor bancário. Nesta mentoria, ajudo estudantes e profissionais
-              de TI a destravar os próximos passos da carreira com direção
-              prática e foco no mercado real.
+              no mercado de tecnologia, atuo hoje como Tech Lead liderando times
+              em desenvolvimento com AI engineering, arquitetura técnica e
+              criação de produtos no setor bancário. Nesta mentoria, ajudo
+              estudantes e profissionais de TI a destravar os próximos passos da
+              carreira com direção, prática e foco.
             </p>
           </div>
         </div>
@@ -43,7 +43,7 @@ export default function PageMentor() {
               qualidades.
             </p>
 
-            <h3>Metodologia 1XL:</h3>
+            <h3>Metodologia 1XL</h3>
 
             <p>
               Quando você compra cursos e não faz, ou quando você tenta fazer
@@ -116,8 +116,6 @@ export default function PageMentor() {
             <h3>Agende uma sessão:</h3>
 
             <p>
-              <strong></strong>
-              <br />
               Duração: 45m
               <br />
               Formato: Videochamada ao vivo + Plano de ação personalizado

@@ -1,7 +1,7 @@
 .container {
   position: fixed;
-  top: calc(1.5rem + env(safe-area-inset-top));
-  right: calc(1.5rem + env(safe-area-inset-right));
+  top: 1.5rem;
+  right: 1.5rem;
   z-index: 1;
 }
 
@@ -38,7 +38,7 @@
   position: absolute;
   top: 50%;
   right: calc(100% + 0.75rem);
-  padding: 0.85rem 1.25rem;
+  padding: 0.75rem 1.25rem;
   border-radius: 999px;
   background: var(--color-w);
   box-shadow: var(--shadow);
@@ -65,4 +65,19 @@
   opacity: 1;
   visibility: visible;
   transform: translate(0, -50%);
+}
+
+@media only screen and (max-width: 700px) {
+  .container {
+    top: 1.25rem;
+    right: 1.25rem;
+  }
+  .profile {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .profile::after {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
 }

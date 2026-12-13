@@ -908,12 +908,17 @@ export const IconXbox = () => (
 )
 
 // Work
-export const IconLucasmdev = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-    <path
-      fill="currentColor"
-      d="M16,0A16,16,0,1,0,32,16,16,16,0,0,0,16,0Zm6,25H16V13H10V7H22Z"
-    />
+export const IconLucasMaues = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    xmlSpace="preserve"
+    fillRule="evenodd"
+    clipRule="evenodd"
+    strokeLinejoin="round"
+    strokeMiterlimit={2}
+    viewBox="0 0 32 32"
+    fill="currentColor">
+    <path d="M0 16V5.328h10.664V16H32v10.664H10.664v.008H0V16" />
   </svg>
 )
 export const IconBancoBmg = (

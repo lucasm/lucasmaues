@@ -18,15 +18,15 @@ export default function Banners() {
       external: false,
       title: 'Compra segura',
       subtitle:
-        'Produtos com garantia. Entregues por Amazon, Mercado Livre ou AliExpress. Além disso, você pode solicitar reembolso caso o produto não chegue ou seja diferente do anunciado. ',
+        'Produtos com garantia. Entregues por Amazon, Mercado Livre ou AliExpress. Além disso, você pode solicitar reembolso em caso de problemas com o produto.',
       image: <IconRosetteDiscountCheck />,
     },
     {
       link: 'https://www.meliuz.com.br/i/ref_lucasmauess?ref_source=2',
       external: true,
-      title: 'Receba R$ 5,00 de bônus',
+      title: 'Ganhe R$ 5,00',
       subtitle:
-        'Ainda não recebe cashback nas compras online? Ative o Méliuz e ganhe dinheiro de volta em milhares de lojas. Ganhe R$ 5,00 de bônus na primeira compra, com meu link de indicação!',
+        'Ainda não recebe cashback nas compras online? Ative o Méliuz e ganhe dinheiro de volta em milhares de lojas. Ganhe R$ 5,00 de bônus com meu link de indicação!',
       image: <IconGift />,
     },
   ]

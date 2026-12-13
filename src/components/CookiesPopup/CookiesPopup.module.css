@@ -79,7 +79,7 @@
 .btnReject {
   background: transparent;
   color: var(--color-w-text);
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--color-g);
 }
 
 .btnReject:hover {

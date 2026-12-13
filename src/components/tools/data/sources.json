@@ -55,11 +55,11 @@
             },
             {
               "name": "HostGator",
-              "url": "https://www.hostgator.com/domains"
+              "url": "https://www.hostgator.com/checkout/domain/domain-search-results?path=domainFirstFlow&domainName="
             },
             {
-              "name": "Domain.com",
-              "url": "https://www.domain.com/domains/search"
+              "name": "Dynadot",
+              "url": "https://www.dynadot.com/pt?domain="
             }
           ]
         },
