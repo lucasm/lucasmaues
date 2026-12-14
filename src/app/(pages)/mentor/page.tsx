@@ -38,8 +38,8 @@ export default function PageMentor() {
             <p>
               A mentoria é um espaço seguro de crescimento e aprendizado. Você
               sente que se esforça mas não cresce na carreira? Eu te ajudo a se
-              destacar no mercado de trabalho de tecnologia, destacando as suas
-              qualidades.
+              destacar no mercado de trabalho de tecnologia, aproveitando as
+              suas qualidades.
             </p>
 
             <h3>Metodologia 1XL</h3>
@@ -58,8 +58,8 @@ export default function PageMentor() {
               bem feito. L significa "level up", ou seja, aumentar o nível,
               automatizar e escalar. É sobre resultados baseado em ações
               assertivas. É sobre fazer o que precisa ser feito. Com calma,
-              foco, disciplina, consistência e analisando os dados e o ambiente
-              de negócios ao seu redor.
+              foco, disciplina, consistência e analisando os dados de impacto e
+              o ambiente de negócios ao seu redor.
             </p>
 
             <code>
@@ -95,7 +95,7 @@ export default function PageMentor() {
               <br />- Ter comprometimento para executar o plano de ação
             </p> */}
 
-            <h3>Benefícios:</h3>
+            <h3>Pontos chave e benefícios:</h3>
 
             <p>
               - Orientação profissional
@@ -104,9 +104,10 @@ export default function PageMentor() {
               <br />
               - Desenvolvimento comportamental de soft skills
               <br />
-              - Aprendizado técnico de hard skills
+              - Recomendações para aprendizado técnico de hard skills
               <br />
-              - Feedback prático para o seu crescimento
+              - Feedback prático para o seu crescimento (o que você precisa
+              melhorar e como melhorar)
               <br />
               - Avaliação dos resultados alcançados
               <br />- Independência (fase final da mentoria)
@@ -115,9 +116,9 @@ export default function PageMentor() {
             <h3>Agende uma sessão:</h3>
 
             <p>
-              Duração: 45m
+              Duração: 45 minutos
               <br />
-              Formato: Videochamada ao vivo + Plano de ação personalizado
+              Formato: Videochamada + Plano de ação personalizado
               <br />
               Pagamento: Patreon
               <br />

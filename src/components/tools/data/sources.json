@@ -785,6 +785,21 @@
           ]
         }
       ]
+    },
+    {
+      "url": "geo-ai-audit-checker",
+      "active": true,
+      "subcategories": [
+        {
+          "title": "WebMCP",
+          "services": [
+            {
+              "name": "WebMCP-Checker.com",
+              "url": "https://webmcp-checker.com/?websiteUrl=github.com"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

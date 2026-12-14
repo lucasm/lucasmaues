@@ -70,7 +70,7 @@ export const TOOLS: Tool[] = [
     slug: 'geo-ai-audit-checker',
     title: 'GEO & Artificial Intelligence Checker',
     description:
-      'Audit Generative Engine Optimization (GEO) to see how well Artificial Intelligence (AI) models can crawl llms.txt or robots.txt, understand, and cite website content.',
+      'Audit Generative Engine Optimization (GEO) to see how well AI models and agents can discover, crawl, and cite website content via WebMCP, llms.txt, robots.txt, and more.',
     icon: <IconMessageChatbot />,
   },
   {

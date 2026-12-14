@@ -1,26 +1,4 @@
 {
-  "crypto-encoder-decoder": {
-    "title": "Encoding and cryptographic tools",
-    "paragraphs": [
-      "Encode and decode URLs, Base64 UTF-8, and common HTML entities (including numeric references), or inspect a JWT header and payload. JWT decoding does not verify the signature, so treat its claims as untrusted.",
-      "SHA-256 and HMAC-SHA-256 run locally in your browser using the Web Crypto API. HMAC requires a secret key.",
-      "AES-GCM encrypts locally with a key derived from your passphrase using PBKDF2-SHA-256. The generated output includes a random salt and IV so this tool can decrypt it later; keep your passphrase safe."
-    ],
-    "links": [
-      {
-        "text": "Web Crypto API (MDN)",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API"
-      },
-      {
-        "text": "SubtleCrypto (MDN)",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto"
-      },
-      {
-        "text": "JSON Web Token (RFC 7519)",
-        "url": "https://www.rfc-editor.org/rfc/rfc7519"
-      }
-    ]
-  },
   "domain-info-checker": {
     "title": "What is a web domain is important?",
     "paragraphs": [
@@ -52,6 +30,42 @@
       {
         "url": "https://www.namecheap.com/",
         "text": "Namecheap"
+      }
+    ]
+  },
+  "security-vulnerability-scanner": {
+    "title": "Whats web security is important?",
+    "paragraphs": [
+      "Web security protects digital systems and user data from unauthorized access, exposure, tampering, and service disruption.",
+      "For any website or application, strong security practices prevent data breaches, safeguard user privacy, and preserve service availability and trust.",
+      "With AI accelerating both software development and automated reconnaissance, attackers can discover and exploit misconfigurations faster than ever—making continuous auditing essential.",
+      "Industry frameworks like the OWASP Top Ten (from the Open Web Application Security Project) and CWE (Common Weakness Enumeration) catalog the most critical application risks and software vulnerabilities.",
+      "Use the tools on this page to inspect SSL/TLS certificates, HTTP security headers, and common misconfigurations across your domain."
+    ],
+    "links": [
+      {
+        "url": "https://www.owasp.org/",
+        "text": "OWASP"
+      },
+      {
+        "url": "https://cwe.mitre.org/data/index.html",
+        "text": "CWE"
+      },
+      {
+        "url": "https://isc.sans.edu/diaryarchive.html",
+        "text": "SANS ISC"
+      },
+      {
+        "url": "https://developer.mozilla.org/docs/Learn/Server-side/First_steps/Website_security",
+        "text": "MDN"
+      },
+      {
+        "url": "https://www.cloudflare.com/learning/security/what-is-web-application-security/",
+        "text": "Cloudflare"
+      },
+      {
+        "url": "https://soghoian.net/blog/",
+        "text": "Soghoian"
       }
     ]
   },
@@ -174,39 +188,25 @@
       }
     ]
   },
-  "security-vulnerability-scanner": {
-    "title": "Whats web security is so important?",
+  "crypto-encoder-decoder": {
+    "title": "Encoding and cryptographic tools",
     "paragraphs": [
-      "Web security protects digital systems and user data from unauthorized access, exposure, tampering, and service disruption.",
-      "For any website or application, strong security practices prevent data breaches, safeguard user privacy, and preserve service availability and trust.",
-      "With AI accelerating both software development and automated reconnaissance, attackers can discover and exploit misconfigurations faster than ever—making continuous auditing essential.",
-      "Industry frameworks like the OWASP Top Ten (from the Open Web Application Security Project) and CWE (Common Weakness Enumeration) catalog the most critical application risks and software vulnerabilities.",
-      "Use the tools on this page to inspect SSL/TLS certificates, HTTP security headers, and common misconfigurations across your domain."
+      "Encode and decode URLs, Base64 UTF-8, and common HTML entities (including numeric references), or inspect a JWT header and payload. JWT decoding does not verify the signature, so treat its claims as untrusted.",
+      "SHA-256 and HMAC-SHA-256 run locally in your browser using the Web Crypto API. HMAC requires a secret key.",
+      "AES-GCM encrypts locally with a key derived from your passphrase using PBKDF2-SHA-256. The generated output includes a random salt and IV so this tool can decrypt it later; keep your passphrase safe."
     ],
     "links": [
       {
-        "url": "https://www.owasp.org/",
-        "text": "OWASP"
+        "text": "Web Crypto API (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API"
       },
       {
-        "url": "https://cwe.mitre.org/data/index.html",
-        "text": "CWE"
+        "text": "SubtleCrypto (MDN)",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto"
       },
       {
-        "url": "https://isc.sans.edu/diaryarchive.html",
-        "text": "SANS ISC"
-      },
-      {
-        "url": "https://developer.mozilla.org/docs/Learn/Server-side/First_steps/Website_security",
-        "text": "MDN"
-      },
-      {
-        "url": "https://www.cloudflare.com/learning/security/what-is-web-application-security/",
-        "text": "Cloudflare"
-      },
-      {
-        "url": "https://soghoian.net/blog/",
-        "text": "Soghoian"
+        "text": "JSON Web Token (RFC 7519)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7519"
       }
     ]
   },
