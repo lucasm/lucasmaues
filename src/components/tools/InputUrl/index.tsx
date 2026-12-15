@@ -55,7 +55,9 @@ export default function InputUrl({ subcategories }: InputUrlProps) {
 
     return (
       selectedService.url +
-      (selectedService.encode ? encodeURIComponent(serviceValue) : serviceValue) +
+      (selectedService.encode
+        ? encodeURIComponent(serviceValue)
+        : serviceValue) +
       (selectedService.additional ?? '')
     )
   }, [selectedService, value])
@@ -90,7 +92,7 @@ export default function InputUrl({ subcategories }: InputUrlProps) {
     <div className={styles.checker}>
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
         <label className={styles.visuallyHidden} htmlFor="tool-url">
-          Website URL
+          URL
         </label>
         <input
           id="tool-url"
@@ -100,7 +102,7 @@ export default function InputUrl({ subcategories }: InputUrlProps) {
           inputMode="url"
           autoComplete="url"
           required
-          placeholder="Web app URL"
+          placeholder="Enter the URL"
           value={value}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'tool-url-error' : undefined}

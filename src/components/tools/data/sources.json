@@ -39,11 +39,11 @@
           "services": [
             {
               "name": "Cloudlfare",
-              "url": "https://www.cloudflare.com/products/registrar/"
+              "url": "https://www.cloudflare.com/domains/search?q="
             },
             {
               "name": "GoDaddy",
-              "url": "https://www.godaddy.com/domains/domain-name-search"
+              "url": "https://www.godaddy.com/domainsearch/find?domainToCheck="
             },
             {
               "name": "Namecheap",
@@ -64,12 +64,12 @@
           ]
         },
         {
-          "title": "DNS Records",
+          "title": "DNS",
           "services": [
             {
               "name": "NsLookup",
               "url": "https://www.nslookup.io/domains/",
-              "additional": "dns-records/"
+              "additional": "/dns-records/"
             },
             {
               "name": "DNSChecker",
@@ -78,12 +78,12 @@
           ]
         },
         {
-          "title": "IP Addresses",
+          "title": "IP",
           "services": [
             {
               "name": "NsLookup",
               "url": "https://www.nslookup.io/domains/",
-              "additional": "webservers/"
+              "additional": "/webservers/"
             },
             {
               "name": "DNSChecker",
@@ -104,7 +104,6 @@
               "name": "Sucuri SiteCheck",
               "url": "https://sitecheck.sucuri.net/results/"
             },
-
             {
               "name": "Google Safe Browsing",
               "url": "https://transparencyreport.google.com/safe-browsing/search?url="
@@ -136,12 +135,12 @@
             },
             {
               "name": "Barrion",
-              "url": "https://barrion.io/tools/penetration-test-check?url=google.com"
+              "url": "https://barrion.io/tools/penetration-test-check?url="
             }
           ]
         },
         {
-          "title": "HTTP Headers",
+          "title": "HTTP Security Headers",
           "services": [
             {
               "name": "SecurityHeaders.com",
@@ -161,8 +160,8 @@
               "url": "https://www.ssllabs.com/ssltest/analyze.html?d="
             },
             {
-              "name": "DigiCert SSL",
-              "url": "https://www.digicert.com/help/"
+              "name": "Atatus",
+              "url": "https://tools.atatus.net/tools/ssl-certificate#hostname="
             }
           ]
         },
@@ -202,36 +201,32 @@
       "active": true,
       "subcategories": [
         {
-          "title": "Speed",
+          "title": "Load Time",
           "services": [
             {
               "name": "Google PageSpeed Insights",
               "url": "https://pagespeed.web.dev/analysis?url="
             },
             {
-              "name": "WebPageTest.org",
-              "url": "https://www.webpagetest.org/result/"
+              "name": "KeyCDN",
+              "url": "https://tools.keycdn.com/speed?url="
+            },
+            {
+              "name": "SpeedVitals",
+              "url": "https://speedvitals.com/analyze/preview?url=",
+              "additional": "&location=us&device=mobile"
+            },
+            {
+              "name": "LogicMonitor",
+              "url": "https://www.logicmonitor.com/webpagetest/?url="
             },
             {
               "name": "GTmetrix",
-              "url": "https://gtmetrix.com/reports/"
+              "url": "https://gtmetrix.com/?url="
             },
             {
               "name": "Pingdom",
-              "url": "https://tools.pingdom.com/"
-            }
-          ]
-        },
-        {
-          "title": "Server Ping",
-          "services": [
-            {
-              "name": "CheckHost",
-              "url": "https://check-host.net/check-ping?host="
-            },
-            {
-              "name": "Atatus",
-              "url": "https://www.atatus.com/tools/ping#domainname="
+              "url": "https://tools.pingdom.com/?url="
             }
           ]
         },
@@ -259,19 +254,19 @@
           ]
         },
         {
-          "title": "Compression",
+          "title": "Compression (GZIP, Brotli)",
           "services": [
             {
-              "name": "GiftOfSpeed",
-              "url": "https://www.giftofspeed.com/gzip-test/"
+              "name": "Fili",
+              "url": "https://httpcompression.com/?url=https%3A//"
             },
             {
               "name": "KeyCDN",
               "url": "https://tools.keycdn.com/brotli-test/"
             },
             {
-              "name": "WhatsMyIP",
-              "url": "https://www.whatsmyip.org/http-compression-test/"
+              "name": "GiftOfSpeed",
+              "url": "https://www.giftofspeed.com/gzip-test/?url="
             }
           ]
         }
@@ -286,7 +281,7 @@
           "services": [
             {
               "name": "Google PageSpeed Insights",
-              "url": "https://pagespeed.web.dev/analysis/?url=https%3A%2F%2Fglobo.com%2F"
+              "url": "https://pagespeed.web.dev/analysis/?url=https%3A%2F%2F"
             },
             {
               "name": "Google Search Console",
@@ -493,7 +488,7 @@
           "services": [
             {
               "name": "Hasura Cloud",
-              "url": "https://cloud.hasura.io/public/graphiql?header=content-type:application/json&header=Authorization:bearer%20%3Center%20your%20token%20here%3E&endpoint=https://lucasm.dev/"
+              "url": "https://cloud.hasura.io/public/graphiql?header=content-type:application/json&header=Authorization:bearer%20%3Center%20your%20token%20here%3E&endpoint=https://"
             },
             {
               "name": "Apollo Studio",
@@ -589,7 +584,7 @@
             },
             {
               "name": "gdprwise",
-              "url": "https://gdprwise.eu/policy-checker/?q=https://globo.com"
+              "url": "https://gdprwise.eu/policy-checker/?q=https://"
             }
           ]
         }
@@ -691,30 +686,50 @@
       "active": true
     },
     {
-      "url": "status-uptime",
+      "url": "uptime-status-checker",
       "active": true,
       "subcategories": [
         {
+          "title": "Availability",
           "services": [
             {
-              "name": "UpTime.com",
-              "url": "https://uptime.com/freetools/global-uptime-test/786630/lucasm.dev"
+              "name": "IsItDownRightNow",
+              "url": "https://www.isitdownrightnow.com/",
+              "additional": ".html"
             },
             {
-              "name": "Freshworks Monitoring",
-              "url": "https://www.freshworks.com/website-monitoring/is-it-down/"
-            },
-            {
-              "name": "UptimeRobot",
-              "url": "https://stats.uptimerobot.com/"
-            },
-            {
-              "name": "Pingdom",
-              "url": "https://www.pingdom.com/"
+              "name": "OnlineOrNot",
+              "url": "https://onlineornot.com/website-down-checker?url=https%3A%2F%2F"
             },
             {
               "name": "Site24x7",
-              "url": "https://www.site24x7.com/"
+              "url": "https://www.site24x7.com/tools/check-website-availability.html"
+            }
+          ]
+        },
+        {
+          "title": "Ping",
+          "services": [
+            {
+              "name": "Check-Host.net",
+              "url": "https://check-host.net/check-ping?host="
+            },
+            {
+              "name": "Atatus",
+              "url": "https://tools.atatus.net/tools/ping#domainname="
+            }
+          ]
+        },
+        {
+          "title": "Traceroute",
+          "services": [
+            {
+              "name": "Bunny",
+              "url": "https://tools.bunny.net/traceroute?query="
+            },
+            {
+              "name": "Registro.br",
+              "url": "https://registro.br/tecnologia/ferramentas/traceroute/?url="
             }
           ]
         }
@@ -772,7 +787,7 @@
           "services": [
             {
               "name": "Web Aloha",
-              "url": "https://webaloha.co/tools/website-font-checker/?url=google.com"
+              "url": "https://webaloha.co/tools/website-font-checker/?url="
             },
             {
               "name": "WhatFontIs",

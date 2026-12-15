@@ -26,10 +26,6 @@
       {
         "url": "https://www.godaddy.com/",
         "text": "GoDaddy"
-      },
-      {
-        "url": "https://www.namecheap.com/",
-        "text": "Namecheap"
       }
     ]
   },
@@ -66,6 +62,99 @@
       {
         "url": "https://soghoian.net/blog/",
         "text": "Soghoian"
+      }
+    ]
+  },
+  "performance-speed-tester": {
+    "title": "Why is web performance important?",
+    "paragraphs": [
+      "Web performance is the speed at which web pages are downloaded and displayed in a browser or even on agents. Faster website speeds have been shown to increase conversion rates, sales and visitor engagement.",
+      "Website performance optimization involves a combination of front-end and back-end improvements. Use the services above to check a website and explore these resources."
+    ],
+    "links": [
+      {
+        "text": "Why does speed matter? (web.dev)",
+        "url": "https://web.dev/learn/performance/why-speed-matters"
+      },
+      {
+        "text": "Web performance (MDN Web Docs)",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Web/Performance"
+      },
+      {
+        "text": "How to speed up websites (Cloudflare)",
+        "url": "https://www.cloudflare.com/learning/performance/speed-up-a-website/"
+      }
+    ]
+  },
+  "uptime-status-checker": {
+    "title": "Why is website uptime and status important?",
+    "paragraphs": [
+      "Website uptime is the amount of time a website is available and accessible to users. Downtime can result in lost revenue, decreased user trust, and negative impacts on search engine rankings.",
+      "Monitoring website uptime and status helps identify issues quickly, allowing for timely resolution and minimizing downtime.",
+      "Use the services above to check your website's uptime and status, and explore these resources for more information."
+    ],
+    "links": [
+      {
+        "text": "Down For Everyone Or Just Me",
+        "url": "https://downforeveryoneorjustme.com/"
+      },
+      {
+        "text": "Outage Report",
+        "url": "https://outage.report/"
+      },
+      {
+        "text": "Is Down App",
+        "url": "https://isdown.app/search"
+      },
+      {
+        "text": "StatusGator",
+        "url": "https://statusgator.com/search"
+      },
+      {
+        "text": "Uptime",
+        "url": "https://uptime.com/status"
+      },
+      {
+        "text": "DownDetector",
+        "url": "https://downdetector.com.br/"
+      }
+    ]
+  },
+  "accessibility-ux-checker": {
+    "title": "Why is user experience and web accessibility important?",
+    "paragraphs": [
+      "User experience (UX) and web accessibility (A11y) help create a positive experience for users. Making websites accessible to more people can increase an audience, improve conversions, and make applications more inclusive.",
+      "UX focuses on how users interact with a website, while accessibility helps ensure that people with disabilities can access and use it effectively. Both are important for inclusive, user-friendly web applications.",
+      "Use the services above to check your website's UX and accessibility, and explore these resources for more information."
+    ],
+    "links": [
+      {
+        "text": "Laws of UX",
+        "url": "https://lawsofux.com/"
+      },
+      {
+        "text": "Web Accessibility Initiative (WAI)",
+        "url": "https://www.w3.org/WAI/"
+      },
+      {
+        "text": "Web Content Accessibility Guidelines (WCAG)",
+        "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
+      },
+      {
+        "text": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/"
+      },
+      {
+        "text": "UX Collective",
+        "url": "https://uxdesign.cc/"
+      },
+      {
+        "text": "WebAIM",
+        "url": "https://webaim.org/"
+      },
+      {
+        "text": "Web Accessibility Tools List (W3C)",
+        "url": "https://www.w3.org/WAI/test-evaluate/tools/list/"
       }
     ]
   },
@@ -118,27 +207,6 @@
       {
         "url": "https://www.epa.gov/carbon-footprint-calculator/",
         "text": "EPA Carbon Footprint Calculator"
-      }
-    ]
-  },
-  "performance-speed-tester": {
-    "title": "What is web performance is all about?",
-    "paragraphs": [
-      "Web performance is the speed at which web pages are downloaded and displayed in a browser. Faster website speeds have been shown to increase sales and visitor engagement.",
-      "Website performance optimization involves a combination of front-end and back-end improvements. Use the services above to check a website and explore these resources."
-    ],
-    "links": [
-      {
-        "text": "Why does speed matter? (web.dev)",
-        "url": "https://web.dev/learn/performance/why-speed-matters"
-      },
-      {
-        "text": "Web performance (MDN Web Docs)",
-        "url": "https://developer.mozilla.org/pt-BR/docs/Web/Performance"
-      },
-      {
-        "text": "How to speed up websites (Cloudflare)",
-        "url": "https://www.cloudflare.com/learning/performance/speed-up-a-website/"
       }
     ]
   },
@@ -207,51 +275,6 @@
       {
         "text": "JSON Web Token (RFC 7519)",
         "url": "https://www.rfc-editor.org/rfc/rfc7519"
-      }
-    ]
-  },
-  "ux-accessibility": {
-    "title": "Why do user experience and accessibility matter?",
-    "paragraphs": [
-      "User experience (UX) and web accessibility help create a positive experience for users. Making websites accessible to more people can increase an audience, improve conversions, and make applications more inclusive.",
-      "UX focuses on how users interact with a website, while accessibility helps ensure that people with disabilities can access and use it effectively. Both are important for inclusive, user-friendly web applications."
-    ],
-    "links": [
-      {
-        "text": "Laws of UX",
-        "url": "https://lawsofux.com/"
-      },
-      {
-        "text": "Web Accessibility Initiative (WAI)",
-        "url": "https://www.w3.org/WAI/"
-      },
-      {
-        "text": "Web Content Accessibility Guidelines (WCAG)",
-        "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
-      },
-      {
-        "text": "UX Association (UXPA)",
-        "url": "https://uxpa.org/"
-      },
-      {
-        "text": "Nielsen Norman Group",
-        "url": "https://www.nngroup.com/"
-      },
-      {
-        "text": "A11Y Project",
-        "url": "https://www.a11yproject.com/"
-      },
-      {
-        "text": "UX Collective",
-        "url": "https://uxdesign.cc/"
-      },
-      {
-        "text": "WebAIM",
-        "url": "https://webaim.org/"
-      },
-      {
-        "text": "Web Accessibility Tools List (W3C)",
-        "url": "https://www.w3.org/WAI/ER/tools/"
       }
     ]
   }

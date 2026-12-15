@@ -37,8 +37,8 @@
 .links a svg,
 .buttonMore button svg {
   flex: 0 0 auto;
-  width: clamp(2rem, 3vw, 3rem);
-  height: clamp(2rem, 3vw, 3rem);
+  width: clamp(2rem, 3vw, 2.75rem);
+  height: clamp(2rem, 3vw, 2.75rem);
   color: var(--color-b);
 }
 

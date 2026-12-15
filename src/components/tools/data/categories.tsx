@@ -49,8 +49,15 @@ export const TOOLS: Tool[] = [
     slug: 'performance-speed-tester',
     title: 'Performance & Speed Tester',
     description:
-      'Measure page load time, Core Web Vitals, and asset optimization opportunities.',
+      'Measure page load time on browsers and agents, Core Web Vitals, and optimization opportunities.',
     icon: <IconGauge />,
+  },
+  {
+    slug: 'uptime-status-checker',
+    title: 'Uptime & Status Checker',
+    description:
+      'Check real-time website and services availability, HTTP response codes, and global latency.',
+    icon: <IconClock />,
   },
   {
     slug: 'accessibility-ux-checker',
@@ -121,13 +128,6 @@ export const TOOLS: Tool[] = [
     description:
       'Verify Progressive Web App (PWA) readiness, including icons, web manifest, service worker, offline support, screenshots, installation capabilities, and more.',
     icon: <IconDevices />,
-  },
-  {
-    slug: 'uptime-status-checker',
-    title: 'Uptime & Status Checker',
-    description:
-      'Check real-time website availability, HTTP response codes, and global latency.',
-    icon: <IconClock />,
   },
   {
     slug: 'broken-links-checker',
