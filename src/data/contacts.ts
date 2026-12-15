@@ -108,12 +108,12 @@ export const CONTACTS: Contacts = {
     active: true,
     icon: createElement(IconBluesky),
   },
-  discord: {
-    id: 'discord',
-    title: 'Discord',
-    url: 'https://discord.com/users/lucasmmau',
+  mastodon: {
+    id: 'mastodon',
+    title: 'Mastodon',
+    url: 'https://mastodon.social/@lucasmaues',
     active: true,
-    icon: createElement(IconDiscord),
+    icon: createElement(IconMastodon),
   },
   substack: {
     id: 'substack',
@@ -128,6 +128,13 @@ export const CONTACTS: Contacts = {
     url: 'https://dev.to/lucasm',
     active: true,
     icon: createElement(IconDev),
+  },
+  discord: {
+    id: 'discord',
+    title: 'Discord',
+    url: 'https://discord.com/users/lucasmmau',
+    active: true,
+    icon: createElement(IconDiscord),
   },
   spotify: {
     id: 'spotify',
@@ -149,13 +156,6 @@ export const CONTACTS: Contacts = {
     url: 'https://letterboxd.com/lucasmaues',
     active: true,
     icon: createElement(IconLetterboxd),
-  },
-  mastodon: {
-    id: 'mastodon',
-    title: 'Mastodon',
-    url: 'https://mastodon.social/@lucasmezs',
-    active: true,
-    icon: createElement(IconMastodon),
   },
   threads: {
     id: 'threads',
