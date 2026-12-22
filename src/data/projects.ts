@@ -32,20 +32,21 @@ export interface IProjects {
 
 export const projects: IProjects[] = [
   {
-    name: 'Aspiral',
-    url: 'https://aspiral.app/',
+    name: 'Talito',
+    url: 'https://talito.com.br/',
     description:
-      'Open source decentralized search assistant for the Web and AI.',
+      'AI-powered financial data platform for Brazilian B2C and B2B audiences.',
     tags: [
-      'Open Source',
-      'PWA',
-      'TypeScript',
+      'AI',
+      'MCP',
+      'API',
+      'PostgreSQL',
+      'Frontend',
+      'Backend',
+      '.NET',
       'React',
-      'Next.js',
-      'CSS',
-      'APIs',
     ],
-    icon: IconAspiral,
+    icon: IconTalito,
     active: true,
   },
   {
@@ -88,12 +89,20 @@ export const projects: IProjects[] = [
     active: true,
   },
   {
-    name: 'Talito',
-    url: 'https://talito.com.br/',
+    name: 'Aspiral',
+    url: 'https://aspiral.app/',
     description:
-      'AI-powered financial data platform for Brazilian B2C and B2B audiences.',
-    tags: ['AI', 'APIs', 'PostgreSQL', 'Frontend', 'React'],
-    icon: IconTalito,
+      'Open source decentralized search assistant for the Web and AI.',
+    tags: [
+      'Open Source',
+      'PWA',
+      'TypeScript',
+      'React',
+      'Next.js',
+      'CSS',
+      'APIs',
+    ],
+    icon: IconAspiral,
     active: true,
   },
   {

@@ -1,14 +1,9 @@
-import {
-  IconAbout,
-  IconContent,
-  IconMentor,
-  IconStore,
-} from '@/components/Svgs'
+import { IconContent, IconMentor, IconStore } from '@/components/Svgs'
 import Link from 'next/link'
 import type { ReactElement } from 'react'
 import { ROUTES } from '../../routes/routes'
 
-import { IconHash, IconSparkle } from '@tabler/icons-react'
+import { IconHash, IconSparkle, IconUser } from '@tabler/icons-react'
 import ProfilePhoto from '../ProfilePhoto'
 import Style from './Header.module.css'
 
@@ -22,7 +17,7 @@ const HeaderLinks: HeaderLink[] = [
   {
     url: '/',
     text: ROUTES.ABOUT.title,
-    icon: <IconAbout />,
+    icon: <IconUser />,
   },
   {
     url: ROUTES.WORK.path,
