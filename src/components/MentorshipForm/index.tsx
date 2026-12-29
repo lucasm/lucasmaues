@@ -13,6 +13,7 @@ import {
   type MentorshipAnswers,
 } from '@/data/mentorship'
 import { ROUTES } from '@/routes/routes'
+import { applyPhoneMask, PHONE_PATTERN } from '@/utils/phone'
 import { IconArrowLeft, IconArrowRight, IconCheck } from '@tabler/icons-react'
 import Link from 'next/link'
 import {
@@ -234,7 +235,7 @@ export default function MentorshipForm({
             </h2>
 
             <label className={styles.label}>
-              Nome
+              Nome *
               <input
                 className={styles.field}
                 type="text"
@@ -250,7 +251,7 @@ export default function MentorshipForm({
             </label>
 
             <label className={styles.label}>
-              E-mail
+              Email *
               <input
                 className={styles.field}
                 type="email"
@@ -264,17 +265,19 @@ export default function MentorshipForm({
             </label>
 
             <label className={styles.label}>
-              WhatsApp com DDD (opcional)
+              WhatsApp (opcional)
               <input
                 className={styles.field}
                 type="tel"
                 name="whatsapp"
                 autoComplete="tel"
-                pattern="(\D*\d){10,15}\D*"
-                title="Número com DDD, por exemplo 11 91234-5678"
+                pattern={PHONE_PATTERN}
+                title="Número com DDD, por exemplo (11) 91234-5678"
                 maxLength={30}
                 value={answers.whatsapp}
-                onChange={(event) => setAnswer('whatsapp', event.target.value)}
+                onChange={(event) =>
+                  setAnswer('whatsapp', applyPhoneMask(event.currentTarget))
+                }
               />
             </label>
 

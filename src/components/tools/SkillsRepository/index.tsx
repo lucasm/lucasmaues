@@ -8,7 +8,7 @@ export default function SkillsRepository() {
     <div className={styles.repository}>
       <IconSparkle size={28} aria-hidden="true" />
       <p>
-        Each tool has a matching AI skill, free and open source at{' '}
+        Install every tool as a free AI skill from{' '}
         <a
           href={SKILLS_REPOSITORY.url}
           target="_blank"
@@ -16,7 +16,7 @@ export default function SkillsRepository() {
           translate="no">
           github.com/{SKILLS_REPOSITORY.name}
         </a>
-        . Install them in your AI agent:
+        :
       </p>
       <CommandCopy command={SKILLS_REPOSITORY.installCommand} />
     </div>
