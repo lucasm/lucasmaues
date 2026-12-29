@@ -18,7 +18,7 @@ interface HubLink {
 const HUB_LINKS: HubLink[] = [
   {
     url: WHATSAPP_PROJECT_URL,
-    title: 'WhatsApp',
+    title: 'Chat on WhatsApp',
     icon: CONTACTS.whatsapp.icon,
     isExternal: true,
   },
@@ -41,7 +41,7 @@ const HUB_LINKS: HubLink[] = [
   },
   {
     url: ROUTES.TOOLS.path,
-    title: 'Web Apps Audit Tools',
+    title: 'AI Skills & Web Apps Tools',
     icon: <IconSparkle />,
   },
   {

@@ -1,0 +1,36 @@
+/* Yellow container. Same colors in both themes */
+.repository {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+  /* Less space below: the copy message already keeps a line free there */
+  padding: var(--space-l) var(--space-l) var(--space-xs);
+  border-radius: var(--radius-big);
+  background: var(--color-y);
+  color: var(--color-b-fixed);
+}
+
+/* "div" is there to outweigh the paragraph styles of PageHeader */
+div.repository p {
+  color: inherit;
+}
+
+/* The gap already separates them */
+div.repository p + div {
+  margin-top: 0;
+}
+
+.repository a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Desktop: second column of PageHeader, next to the title and description */
+@media only screen and (min-width: 900px) {
+  div.repository {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-top: 0;
+  }
+}

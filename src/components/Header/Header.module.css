@@ -1,4 +1,4 @@
-/* Mobile: floating yellow bar, in both themes */
+/* Mobile: floating yellow bar that follows the page, in both themes */
 .header {
   position: sticky;
   top: var(--header-gap);
@@ -83,6 +83,8 @@
   border: none;
   background: var(--color-y);
   color: var(--color-b-fixed);
+  /* Focused when it opens: the links inside keep their own focus ring */
+  outline: none;
   overflow-y: auto;
   opacity: 1;
   transition: opacity 0.2s ease;
@@ -143,43 +145,19 @@
 }
 
 @media only screen and (min-width: 700px) {
-  /* Same size and position at rest and while scrolling: only colors change */
+  /* Wide screens: plain bar that stays at the top of the page */
   .header {
+    position: static;
     margin: var(--header-gap) 0 0;
     padding: 0 var(--gutter);
     border-radius: 0;
     background: transparent;
-    pointer-events: none;
-  }
-
-  .bar {
-    position: relative;
-    pointer-events: auto;
-  }
-
-  /* Yellow floating shape, wider than the bar so the text never moves */
-  .bar::before {
-    content: '';
-    position: absolute;
-    inset: 0 -1.25rem;
-    z-index: -1;
-    border-radius: var(--radius-big);
-    background: var(--color-y);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-
-  .scrolled .bar::before {
-    opacity: 1;
   }
 
   .logo {
     --logo-padding: clamp(0.6rem, 1.4vw, 1rem);
     color: var(--color-b);
     font-size: var(--font-size-4);
-    transition:
-      background 0.2s ease,
-      color 0.4s ease;
   }
 
   .logo:hover {
@@ -209,20 +187,16 @@
   }
 
   .nav a {
-    --nav-padding: clamp(0.6rem, 1.4vw, 1rem);
-    position: relative;
     display: flex;
     align-items: center;
     height: var(--height-min);
-    padding: 0 var(--nav-padding);
+    padding: 0 clamp(0.6rem, 1.4vw, 1rem);
     border-radius: var(--radius-big);
     color: var(--color-b);
     font-size: var(--font-size-5);
     font-weight: 500;
     line-height: 1;
-    transition:
-      background 0.3s ease,
-      color 0.4s ease;
+    transition: background 0.3s ease;
   }
 
   .nav a:hover {
@@ -234,48 +208,11 @@
     background: var(--color-y);
     color: var(--color-b-fixed);
   }
-
-  /* Line below the open page, as wide as its text. Hidden until the page scrolls */
-  .nav a[aria-current]:not([href='/'])::after {
-    content: '';
-    position: absolute;
-    right: var(--nav-padding);
-    bottom: 0.4rem;
-    left: var(--nav-padding);
-    height: 2px;
-    border-radius: 2px;
-    background: var(--color-b-fixed);
-    transform: scaleX(0);
-    transition: transform 0.25s ease;
-  }
-
-  .scrolled .logo,
-  .scrolled .nav a {
-    color: var(--color-b-fixed);
-  }
-
-  .scrolled .logo:hover,
-  .scrolled .nav a:hover {
-    background: var(--color-y-light);
-  }
-
-  /* The highlight melts into the yellow bar while the line grows from the center */
-  .scrolled .nav a[aria-current]:not([href='/']) {
-    background: transparent;
-  }
-
-  .scrolled .nav a[aria-current]:not([href='/'])::after {
-    transform: scaleX(1);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bar::before,
   .logo,
   .nav a,
-  .nav a[aria-current]:not([href='/'])::after,
-  .scrolled .nav a[aria-current]:not([href='/'])::after,
   .menu {
     transition: none;
   }

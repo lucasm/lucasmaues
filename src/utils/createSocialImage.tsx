@@ -1,3 +1,4 @@
+import { ROUTES } from '@/routes/routes'
 import { IconSparkle } from '@tabler/icons-react'
 import { ImageResponse } from 'next/og'
 
@@ -65,7 +66,7 @@ export function createSocialImage(title: string, description: string) {
             fontWeight: 600,
             color: '#77746b',
           }}>
-          lucasmaues.com/tools
+          lucasmaues.com{ROUTES.TOOLS.path}
         </div>
       </div>
     </div>,

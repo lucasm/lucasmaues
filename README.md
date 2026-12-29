@@ -16,7 +16,7 @@
 <a href="https://github.com/lucasm/lucasmaues" target="_blank"><img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/lucasm/lucasmaues?label=size&color=ffe897&logo=github&logoColor=white"></a>
 </p>
 
-My personal portfolio — featuring my work, social links, recommended products, IT career mentorship, and free web testing tools.
+My personal portfolio — featuring my work, social links, recommended products, IT career mentorship, and free [AI skills](https://github.com/lucasm/skills) & web testing tools.
 
 ## Tech Stack
 
@@ -26,7 +26,7 @@ My personal portfolio — featuring my work, social links, recommended products,
 - APIs & Tooling: Open Web APIs & GitHub Copilot
 - Infrastructure: Vercel, Cloudflare, Microsoft, and Google
 
-Special thanks to partners featured on [Tools](https://lucasmaues.com/tools?utm_source=github) and marketplaces from [Shop](https://lucasmaues.com/shop?utm_source=github).
+Special thanks to partners featured on [AI Skills & Tools](https://lucasmaues.com/tools?utm_source=github) and marketplaces from [Shop](https://lucasmaues.com/shop?utm_source=github).
 
 ## Lighthouse Report
 

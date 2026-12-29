@@ -48,8 +48,8 @@ export const ROUTES = {
   TOOLS: {
     path: '/tools',
     description:
-      'Free tools to audit Web Apps for AI readiness, SEO, performance, security, accessibility, and more.',
-    title: 'Tools',
+      'Free skills & tools to audit Web Apps for AI readiness, SEO, performance, security, accessibility, and more.',
+    title: 'AI Skills & Tools',
     image: DEFAULT_IMAGE,
   },
   LEGAL: {

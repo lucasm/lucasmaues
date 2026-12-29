@@ -9,6 +9,8 @@
 }
 
 .catalog li {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 0;
 }
@@ -19,7 +21,7 @@
   flex-direction: column;
   align-items: start;
   gap: 2.5rem;
-  height: 100%;
+  flex: 1;
   min-height: 9rem;
   padding: var(--space-l);
   border-radius: var(--radius-big);
@@ -71,4 +73,27 @@
   font-size: var(--font-size-5);
   font-weight: 400;
   line-height: var(--line-height);
+}
+
+/* Skill of the tool, below its card */
+.skill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+  min-height: var(--height-min);
+  margin: 0 var(--space-l);
+  font-size: var(--font-size-6);
+}
+
+.skill:hover,
+.skill:focus-visible {
+  text-decoration: underline;
+}
+
+/* Desktop */
+@media only screen and (min-width: 900px) {
+  .title {
+    font-size: var(--font-size-3);
+  }
 }

@@ -6,6 +6,7 @@ import categoryIconStyles from '@/components/tools/CategoryIcon/CategoryIcon.mod
 import CryptoEncoderDecoder from '@/components/tools/CryptoEncoderDecoder'
 import InputUrl from '@/components/tools/InputUrl'
 import ToolDetails from '@/components/tools/ToolDetails'
+import ToolSkill from '@/components/tools/ToolSkill'
 import { getTool, TOOLS } from '@/components/tools/data/categories'
 import { getToolSubcategories } from '@/components/tools/data/sources'
 import { ROUTES } from '@/routes/routes'
@@ -28,7 +29,7 @@ export async function generateMetadata({
 
   if (!tool) notFound()
 
-  const canonical = `https://lucasmaues.com/tools/${tool.slug}`
+  const canonical = `https://lucasmaues.com${ROUTES.TOOLS.path}/${tool.slug}`
   const socialTitle = `${tool.title} — ${ROUTES.HOME.title}`
 
   return {
@@ -91,6 +92,7 @@ export default async function ToolPage({ params }: ToolPageProps) {
               subcategories={getToolSubcategories(tool.slug)}
             />
           )}
+          <ToolSkill slug={tool.slug} />
           <ToolDetails slug={tool.slug} />
         </div>
       </section>

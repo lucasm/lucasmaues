@@ -656,7 +656,7 @@
       ]
     },
     {
-      "url": "url-broken-links",
+      "url": "broken-links-checker",
       "active": true,
       "subcategories": [
         {
@@ -667,15 +667,15 @@
             },
             {
               "name": "Broken Link Checker",
-              "url": "https://www.brokenlinkcheck.com/"
+              "url": "https://www.brokenlinkcheck.com/?url="
             },
             {
               "name": "Dead Link Checker",
-              "url": "https://www.deadlinkchecker.com/"
+              "url": "https://www.deadlinkchecker.com/?url="
             },
             {
               "name": "Dr. Link Check",
-              "url": "https://www.drlinkcheck.com/"
+              "url": "https://www.drlinkcheck.com/?url="
             }
           ]
         }
@@ -796,6 +796,38 @@
             {
               "name": "Fonts Ninja",
               "url": "https://www.fonts.ninja/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "color-palette-extractor",
+      "active": true,
+      "subcategories": [
+        {
+          "title": "Color Palette",
+          "services": [
+            {
+              "name": "Project Wallace",
+              "url": "https://www.projectwallace.com/design-tokens?url="
+            },
+            {
+              "name": "Web Aloha",
+              "url": "https://webaloha.co/tools/website-color-palette-extractor/?url="
+            }
+          ]
+        },
+        {
+          "title": "Color Contrast",
+          "services": [
+            {
+              "name": "WebAIM Contrast Checker",
+              "url": "https://webaim.org/resources/contrastchecker/?url="
+            },
+            {
+              "name": "Adobe Color",
+              "url": "https://color.adobe.com/create/color-contrast-analyzer?url="
             }
           ]
         }

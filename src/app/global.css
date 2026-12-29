@@ -13,6 +13,7 @@
   --radius: 1.5rem;
   --radius-big: 2rem;
   --font: inherit, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --font-size-1: 3.5rem;
   --font-size-2: 2.5rem;
   --font-size-3: 1.5rem;
@@ -352,6 +353,11 @@ code {
     --header-height: 3.25rem;
     --header-gap: 0.75rem;
     --gutter: 5vw;
+  }
+
+  /* The header does not follow the page here */
+  html {
+    scroll-padding-top: var(--header-gap);
   }
 
   footer {

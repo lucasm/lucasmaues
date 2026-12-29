@@ -35,10 +35,10 @@ export default function Footer() {
             <Link href={ROUTES.MENTORSHIP.path}>{ROUTES.MENTORSHIP.title}</Link>
           </li>
           <li>
-            <Link href={ROUTES.TOOLS.path}>{ROUTES.TOOLS.title}</Link>
+            <Link href={ROUTES.CONTACT.path}>{ROUTES.CONTACT.title}</Link>
           </li>
           <li>
-            <Link href={ROUTES.CONTACT.path}>{ROUTES.CONTACT.title}</Link>
+            <Link href={ROUTES.TOOLS.path}>{ROUTES.TOOLS.title}</Link>
           </li>
           <li>
             <Link href={ROUTES.LEGAL.path}>{ROUTES.LEGAL.title}</Link>

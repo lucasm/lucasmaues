@@ -13,7 +13,7 @@ import {
 } from '@tabler/icons-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState, type ReactElement } from 'react'
+import { useEffect, useRef, type ReactElement } from 'react'
 import Style from './Header.module.css'
 
 interface HeaderLink {
@@ -59,7 +59,13 @@ const LINKS: HeaderLink[] = [
 export default function Header() {
   const pathname = usePathname()
   const menuRef = useRef<HTMLDialogElement>(null)
-  const [isScrolled, setIsScrolled] = useState(false)
+
+  // showModal() focuses the first link (the logo), and iOS Safari then draws its
+  // focus ring even after a tap. Focus the menu itself instead
+  const openMenu = () => {
+    menuRef.current?.showModal()
+    menuRef.current?.focus()
+  }
 
   const closeMenu = () => menuRef.current?.close()
 
@@ -74,15 +80,6 @@ export default function Header() {
       ? 'page'
       : undefined
 
-  // On wide screens the header turns into a floating bar once the page scrolls
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 8)
-
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
   // The menu is hidden on wide screens: close it so the page is not left inert
   useEffect(() => {
     const wideScreen = window.matchMedia('(min-width: 700px)')
@@ -91,7 +88,7 @@ export default function Header() {
   }, [])
 
   return (
-    <header className={`${Style.header} ${isScrolled ? Style.scrolled : ''}`}>
+    <header className={Style.header}>
       <div className={Style.bar}>
         <Link href={ROUTES.HOME.path} className={Style.logo} translate="no">
           {ROUTES.HOME.title}
@@ -104,8 +101,7 @@ export default function Header() {
                 <Link
                   href={link.url}
                   aria-current={getCurrent(link.url)}
-                  onClick={() => handleLinkClick(link.url)}
-                  translate="no">
+                  onClick={() => handleLinkClick(link.url)}>
                   {link.text}
                 </Link>
               </li>
@@ -118,12 +114,16 @@ export default function Header() {
           className={Style.menuButton}
           aria-label="Open menu"
           aria-haspopup="dialog"
-          onClick={() => menuRef.current?.showModal()}>
+          onClick={openMenu}>
           <IconMenu2 />
         </button>
       </div>
 
-      <dialog ref={menuRef} className={Style.menu} aria-label="Menu">
+      <dialog
+        ref={menuRef}
+        className={Style.menu}
+        aria-label="Menu"
+        tabIndex={-1}>
         <div className={Style.bar}>
           <Link
             href={ROUTES.HOME.path}
