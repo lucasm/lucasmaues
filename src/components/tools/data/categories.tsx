@@ -32,18 +32,18 @@ export interface Tool {
 
 export const TOOLS: Tool[] = [
   {
-    slug: 'domain-info-checker',
-    title: 'Domain Info Checker',
-    description:
-      'Inspect domain name details, WHOIS information, DNS records, IP addresses, and registration availability.',
-    icon: <IconWorld />,
-  },
-  {
     slug: 'security-vulnerability-scanner',
     title: 'Security & Vulnerability Scanner',
     description:
       'Scan HTTP security headers, SSL certificates, malware, and more web vulnerabilities.',
     icon: <IconShield />,
+  },
+  {
+    slug: 'domain-info-checker',
+    title: 'Domain Info Checker',
+    description:
+      'Inspect domain name details, WHOIS information, DNS records, IP addresses, and registration availability.',
+    icon: <IconWorld />,
   },
   {
     slug: 'performance-speed-tester',

@@ -116,7 +116,7 @@ export default function InputUrl({ header, subcategories }: InputUrlProps) {
             inputMode="url"
             autoComplete="url"
             required
-            placeholder="Enter the URL"
+            placeholder="Web App URL"
             value={value}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? 'tool-url-error' : undefined}

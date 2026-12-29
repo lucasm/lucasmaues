@@ -98,6 +98,32 @@
       "active": true,
       "subcategories": [
         {
+          "title": "HTTP Security Headers",
+          "services": [
+            {
+              "name": "SecurityHeaders.com",
+              "url": "https://securityheaders.com/?q="
+            },
+            {
+              "name": "Mozilla HTTP Observatory",
+              "url": "https://observatory.mozilla.org/analyze/"
+            }
+          ]
+        },
+        {
+          "title": "SSL Certificate",
+          "services": [
+            {
+              "name": "SSL Labs",
+              "url": "https://www.ssllabs.com/ssltest/analyze.html?d="
+            },
+            {
+              "name": "Atatus",
+              "url": "https://tools.atatus.net/tools/ssl-certificate#hostname="
+            }
+          ]
+        },
+        {
           "title": "Malware",
           "services": [
             {
@@ -122,6 +148,7 @@
             }
           ]
         },
+
         {
           "title": "Pentest",
           "services": [
@@ -136,32 +163,6 @@
             {
               "name": "Barrion",
               "url": "https://barrion.io/tools/penetration-test-check?url="
-            }
-          ]
-        },
-        {
-          "title": "HTTP Security Headers",
-          "services": [
-            {
-              "name": "SecurityHeaders.com",
-              "url": "https://securityheaders.com/?q="
-            },
-            {
-              "name": "Mozilla HTTP Observatory",
-              "url": "https://observatory.mozilla.org/analyze/"
-            }
-          ]
-        },
-        {
-          "title": "SSL Certificate",
-          "services": [
-            {
-              "name": "SSL Labs",
-              "url": "https://www.ssllabs.com/ssltest/analyze.html?d="
-            },
-            {
-              "name": "Atatus",
-              "url": "https://tools.atatus.net/tools/ssl-certificate#hostname="
             }
           ]
         },
