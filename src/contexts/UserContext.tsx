@@ -5,6 +5,7 @@ import {
   useContext,
   useState,
   useEffect,
+  useLayoutEffect,
   ReactNode,
 } from 'react'
 
@@ -44,33 +45,14 @@ export function UserContextProvider({
     return currentTheme
   }
 
-  // Apply theme CSS variables
+  // Apply theme (the colors for each data-theme live in global.css)
   const applyTheme = (currentTheme: ThemeType): void => {
     const effective = getEffectiveTheme(currentTheme)
     setEffectiveTheme(effective)
 
     if (typeof window === 'undefined') return
 
-    const root = document.documentElement
-
-    root.style.setProperty(
-      '--color-b',
-      effective === 'dark' ? 'var(--color-w)' : 'var(--color-b-dark)'
-    )
-    root.style.setProperty(
-      '--color-w-text',
-      effective === 'dark' ? 'var(--color-b-dark)' : 'var(--color-w)'
-    )
-    root.style.setProperty(
-      '--color-background',
-      effective === 'dark' ? 'var(--color-b-dark)' : 'var(--color-w)'
-    )
-    root.style.setProperty(
-      '--color-translucent',
-      effective === 'dark' ? 'rgb(255 255 255 / 5%)' : 'rgb(0 0 0 / 5%)'
-    )
-
-    root.style.setProperty('color-scheme', effective)
+    document.documentElement.setAttribute('data-theme', effective)
   }
 
   // Wrapper para setTheme que persiste no localStorage
@@ -95,8 +77,9 @@ export function UserContextProvider({
     return () => mediaQuery.removeEventListener('change', handleChange)
   }, [theme])
 
-  // Initialize theme from localStorage on mount
-  useEffect(() => {
+  // Initialize theme from localStorage on mount. The script in app/layout.tsx
+  // already set data-theme; this syncs React state with it before paint
+  useLayoutEffect(() => {
     if (typeof window === 'undefined') return
 
     const storedTheme = window.localStorage.getItem('theme') as ThemeType | null

@@ -35,3 +35,20 @@
     height: 1.5rem;
   }
 }
+
+/* Larger next to the title of the tool page */
+@media (min-width: 900px) {
+  .heading {
+    gap: 1.5rem;
+  }
+
+  .heading .icon {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .heading .icon svg {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}

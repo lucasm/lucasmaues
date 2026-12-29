@@ -1,0 +1,203 @@
+.mentor {
+  /* Tighter than the rest of the site: the page is short and has one goal */
+  --space-section: clamp(4rem, 8vw, 7rem);
+}
+
+.mentor p,
+.mentor li {
+  text-wrap: pretty;
+}
+
+/* Section titles. The form has its own, smaller one */
+.sectionTitle {
+  padding-bottom: var(--space-l);
+  font-size: clamp(var(--font-size-3), 8vw, var(--font-size-2));
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero {
+  padding-top: var(--space-l);
+}
+
+/* Mobile: the form comes right after the headline */
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-l);
+}
+
+.intro h1 {
+  padding-bottom: var(--space-m);
+  font-size: clamp(var(--font-size-2), 6vw, var(--font-size-1));
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 48ch;
+  padding: 0;
+}
+
+.form {
+  scroll-margin-top: var(--space-m);
+}
+
+.author {
+  display: flex;
+  /* Stays below the headline while the form changes its height */
+  align-self: start;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.author img {
+  width: 4.5rem;
+}
+
+.photo {
+  position: relative;
+  flex: none;
+}
+
+/* Online dot, on the edge of the photo. An img can't have ::after */
+.photo::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--color-background);
+  border-radius: 50%;
+  background: var(--color-y);
+}
+
+.author p {
+  max-width: 44ch;
+  padding: 0;
+  font-size: var(--font-size-5);
+  line-height: 1.4;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  padding: var(--space-l);
+  border-radius: var(--radius);
+  background: var(--color-translucent);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: var(--space-m);
+  border-radius: 50%;
+  background: var(--color-y);
+  color: var(--color-b-fixed);
+  font-size: var(--font-size-5);
+  font-weight: bold;
+}
+
+.steps h3 {
+  padding-bottom: 0.5rem;
+  font-size: var(--font-size-4);
+  line-height: var(--line-height-min);
+}
+
+.steps p {
+  padding: 0;
+  font-size: var(--font-size-5);
+}
+
+.details {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.benefits {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefits li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0;
+  font-size: var(--font-size-4);
+  line-height: var(--line-height);
+}
+
+.benefits svg {
+  flex: none;
+  width: 1.5rem;
+  height: calc(1em * var(--line-height));
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+  margin-top: var(--space-xl);
+  padding: var(--space-l);
+  border-radius: var(--radius-big);
+  background: var(--color-translucent);
+}
+
+.cta p {
+  max-width: 48ch;
+  padding: 0;
+}
+
+@media only screen and (min-width: 900px) {
+  .heroGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .intro h1 {
+    font-size: clamp(var(--font-size-2), 4vw, var(--font-size-1));
+  }
+
+  .form {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cta a {
+    flex: none;
+  }
+}

@@ -1,6 +1,6 @@
 const DEFAULT_IMAGE = 'https://lucasmaues.com/share.png'
 
-export const STORE_FILTER_LABELS = {
+export const SHOP_FILTER_LABELS = {
   ALL_CATEGORIES: 'Categorias',
   ALL_BRANDS: 'Marcas',
 } as const
@@ -25,16 +25,16 @@ export const ROUTES = {
       'Leading teams in building scalable AI products and platforms.',
     image: DEFAULT_IMAGE,
   },
-  STORE: {
-    path: '/store',
-    title: 'Store',
+  SHOP: {
+    path: '/shop',
+    title: 'Shop',
     description:
-      'Produtos e livros essenciais. Compre com segurança e confiança.',
+      'Meus produtos e livros recomendados, para você comprar com segurança e confiança.',
     image: DEFAULT_IMAGE,
   },
   MENTORSHIP: {
     path: '/mentor',
-    title: 'Mentor',
+    title: 'Mentoria',
     description: 'Mentoria para profissionais de TI se destacarem no mercado.',
     image: DEFAULT_IMAGE,
   },
@@ -48,7 +48,7 @@ export const ROUTES = {
   TOOLS: {
     path: '/tools',
     description:
-      'Free tools to test and audit websites and web apps for AI readiness, SEO, performance, security, accessibility, and more.',
+      'Free tools to test and audit  Web Apps for AI readiness, SEO, performance, security, accessibility, and more.',
     title: 'Tools',
     image: DEFAULT_IMAGE,
   },

@@ -33,6 +33,17 @@ const nextConfig = {
   },
   productionBrowserSourceMaps: false,
 
+  // The shop used to live at /store
+  async redirects() {
+    return [
+      {
+        source: '/store',
+        destination: '/shop',
+        permanent: true,
+      },
+    ]
+  },
+
   // Otimizar headers para assets estáticos
   async headers() {
     return [

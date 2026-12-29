@@ -5,18 +5,16 @@ import PageWrapper from '@/components/PageWrapper'
 import Banners from '@/components/store/Banners'
 import ProductCard from '@/components/store/ProductCard'
 import StyleCard from '@/components/store/ProductCard/ProductCard.module.css'
-import ProductPopup from '@/components/store/ProductPopup'
 import SearchFilter from '@/components/store/SearchFilter'
 import { productsBR } from '@/data/productsBR'
-import { ROUTES, STORE_FILTER_LABELS } from '@/routes/routes'
-import { useMemo, useRef, useState } from 'react'
+import { ROUTES, SHOP_FILTER_LABELS } from '@/routes/routes'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
-export default function StorePageClient() {
-  const [selectedProduct, setSelectedProduct] = useState(null)
+export default function ShopPageClient() {
   const [category, setCategory] = useState<string>(
-    STORE_FILTER_LABELS.ALL_CATEGORIES
+    SHOP_FILTER_LABELS.ALL_CATEGORIES
   )
-  const [brand, setBrand] = useState<string>(STORE_FILTER_LABELS.ALL_BRANDS)
+  const [brand, setBrand] = useState<string>(SHOP_FILTER_LABELS.ALL_BRANDS)
   const [searchTerm, setSearchTerm] = useState('')
   const containerProductsRef = useRef<HTMLDivElement>(null)
 
@@ -34,10 +32,10 @@ export default function StorePageClient() {
 
   const filteredProducts = productsBR.filter((product) => {
     const matchesCategory =
-      category === STORE_FILTER_LABELS.ALL_CATEGORIES ||
+      category === SHOP_FILTER_LABELS.ALL_CATEGORIES ||
       product.category === category
     const matchesBrand =
-      brand === STORE_FILTER_LABELS.ALL_BRANDS || product.manufacturer === brand
+      brand === SHOP_FILTER_LABELS.ALL_BRANDS || product.manufacturer === brand
     const manufacturer = product.manufacturer || ''
     const matchesSearchTerm =
       product.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -63,21 +61,23 @@ export default function StorePageClient() {
     setSearchTerm(newSearchTerm)
   }
 
-  const handleOpenProductPopup = (product: any): void => {
-    setSelectedProduct(product)
-  }
-
-  const handleCloseProductPopup = () => {
-    setSelectedProduct(null)
-  }
+  // Restores the category when coming back from a product page
+  useEffect(() => {
+    const urlCategory = new URL(window.location.href).searchParams.get(
+      'category'
+    )
+    if (urlCategory && availableCategories.includes(urlCategory)) {
+      setCategory(urlCategory)
+    }
+  }, [availableCategories])
 
   return (
     <PageWrapper>
       <section ref={containerProductsRef}>
         <div className="container">
           <PageHeader
-            title={ROUTES.STORE.title}
-            description={ROUTES.STORE.description}
+            title={ROUTES.SHOP.title}
+            description={ROUTES.SHOP.description}
             children={
               <SearchFilter
                 currentCategory={category}
@@ -95,12 +95,8 @@ export default function StorePageClient() {
         {!isEmptySearch && (
           <div className="container">
             <ul className={StyleCard.container}>
-              {filteredProducts.map((product, index) => (
-                <ProductCard
-                  product={product}
-                  handleOnClick={handleOpenProductPopup}
-                  key={index}
-                />
+              {filteredProducts.map((product) => (
+                <ProductCard product={product} key={product.slug} />
               ))}
             </ul>
           </div>
@@ -110,13 +106,6 @@ export default function StorePageClient() {
           <Banners />
         </div>
       </section>
-
-      {selectedProduct && (
-        <ProductPopup
-          product={selectedProduct}
-          onClose={handleCloseProductPopup}
-        />
-      )}
     </PageWrapper>
   )
 }

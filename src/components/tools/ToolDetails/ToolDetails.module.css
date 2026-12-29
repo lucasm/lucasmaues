@@ -1,5 +1,10 @@
 .details {
-  margin: 10vw auto 0;
+  max-width: none;
+  margin: var(--space-section) 0 0;
+}
+
+.details p {
+  max-width: 68ch;
 }
 
 .details h2 {
@@ -7,5 +12,5 @@
 }
 
 .details h3 {
-  padding-top: 1rem;
+  padding: 2rem 0 var(--space-m);
 }

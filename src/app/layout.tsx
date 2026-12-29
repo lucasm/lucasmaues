@@ -27,6 +27,10 @@ export const viewport: Viewport = {
 
 const HOME = ROUTES.HOME as any
 
+// Runs before the first paint, so the dark theme doesn't flash white on load.
+// Keep in sync with getEffectiveTheme in contexts/UserContext.tsx
+const THEME_SCRIPT = `(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})()`
+
 export const metadata: Metadata = {
   title: {
     default: `${HOME.title} — ${HOME.seo}`,
@@ -71,7 +75,7 @@ export const metadata: Metadata = {
       '/favicon.ico?v=4',
       '/icon-192x192.png?v=4',
       '/icon-512x512.png?v=4',
-      'icon.svg?v=4',
+      '/icon.svg?v=4',
     ],
     apple: '/apple-touch-icon.png?v=4',
   },
@@ -95,8 +99,13 @@ export default function RootLayout({
     process.env.NEXT_PUBLIC_ENV_LUCASMDEV === 'production'
 
   return (
-    <html lang="en-US" className={font.className} data-scroll-behavior="smooth">
+    <html
+      lang="en-US"
+      className={font.className}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {isProduction && (
           <>
             <Script

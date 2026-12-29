@@ -9,7 +9,7 @@
   border-radius: 2rem;
   background: var(--color-translucent);
   color: var(--color-b);
-  font-size: 0.9rem;
+  font-size: var(--font-size-6);
   text-align: left;
   cursor: pointer;
   transition:

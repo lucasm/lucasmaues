@@ -1,0 +1,12 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  /* Leaves room for the rating, which sticks out of the photo */
+  margin: 0 0 var(--space-xl);
+  font-size: var(--font-size-5);
+}
+
+.back:hover {
+  text-decoration: underline;
+}

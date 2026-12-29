@@ -20,7 +20,7 @@
 
 .figure1 svg text {
   fill: transparent;
-  font-size: 2.5rem;
+  font-size: var(--font-size-2);
   font-weight: bold;
 }
 .figure1 svg:hover text {
@@ -54,6 +54,6 @@
     width: 200px;
   }
   .figure1 svg text {
-    font-size: 3rem;
+    font-size: var(--font-size-1);
   }
 }

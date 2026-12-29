@@ -1,30 +1,38 @@
 import { projects } from '@/data/projects'
+import { IconArrowUpRight } from '@tabler/icons-react'
 import Style from './CardsWork.module.css'
 
 export default function CardsWork() {
   const workProjects = projects.filter((project) => project.active)
 
   return (
-    <div className={Style.cards}>
-      {workProjects
-        ?.filter((project) => project.active)
-        .map((item, index) => (
-          <div key={index} className={Style.card}>
-            <a
-              href={item.url + '?utm_source=lucasmaues.com'}
-              target="_blank"
-              rel="noopener noreferrer">
-              <figure>{item.icon}</figure>
-            </a>
-
-            <h3>{item.name}</h3>
-            <p>{item.description}</p>
-
-            {item?.tags.map((subItem, subIndex) => (
-              <span key={subIndex}>{subItem}</span>
-            ))}
+    <ul className={Style.cards}>
+      {workProjects.map((project) => (
+        <li key={project.name} className={Style.card}>
+          <div className={Style.top} aria-hidden="true">
+            <span className={Style.logo}>{project.icon}</span>
+            <IconArrowUpRight className={Style.arrow} />
           </div>
-        ))}
-    </div>
+
+          <h2 className={Style.name}>
+            <a
+              href={project.url + '?utm_source=lucasmaues.com'}
+              target="_blank"
+              rel="noopener noreferrer"
+              translate="no">
+              {project.name}
+            </a>
+          </h2>
+
+          <p className={Style.description}>{project.description}</p>
+
+          <ul className={Style.tags} aria-label="Technologies and topics">
+            {project.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
   )
 }

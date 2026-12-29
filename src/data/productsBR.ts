@@ -1,5 +1,25 @@
-export const productsBR = [
+export interface Product {
+  /** Public URL (/shop/slug): keep it when the title changes */
+  slug: string
+  title: string
+  manufacturer?: string
+  stars: number
+  topSale?: boolean
+  description: string
+  /** Amazon */
+  url?: string
+  /** Mercado Livre */
+  url_2?: string
+  /** AliExpress */
+  url_3?: string
+  cupom?: string[]
+  image: string
+  category: string
+}
+
+export const productsBR: Product[] = [
   {
+    slug: 'lift-vertical-mouse',
     title: 'Lift Vertical Mouse',
     manufacturer: 'Logitech',
     stars: 4.8,
@@ -12,6 +32,7 @@ export const productsBR = [
     category: 'Mouse',
   },
   {
+    slug: 'apple-iphone-17-256gb',
     title: 'Apple iPhone 17 256GB',
     manufacturer: 'Apple',
     stars: 4.6,
@@ -23,6 +44,7 @@ export const productsBR = [
     category: 'Smartphone',
   },
   {
+    slug: 'amazon-echo-dot-max',
     title: 'Amazon Echo Dot Max',
     manufacturer: 'Amazon',
     stars: 4.7,
@@ -33,6 +55,7 @@ export const productsBR = [
     category: 'Áudio',
   },
   {
+    slug: 'stanley-aerolight-fast-flow-garrafa-termica',
     title: 'Stanley Aerolight Fast Flow Garrafa Térmica',
     manufacturer: 'Stanley',
     stars: 4.7,
@@ -44,6 +67,7 @@ export const productsBR = [
     category: 'Lyfestyle',
   },
   {
+    slug: 'apple-airpods-pro-3',
     title: 'Apple AirPods Pro 3 ',
     manufacturer: 'Apple',
     stars: 4.7,
@@ -55,6 +79,7 @@ export const productsBR = [
     category: 'Áudio',
   },
   {
+    slug: 'apple-airtag',
     title: 'Apple AirTag',
     manufacturer: 'Apple',
     stars: 4.8,
@@ -66,6 +91,7 @@ export const productsBR = [
     category: 'Acessórios',
   },
   {
+    slug: 'logitech-mx-keys-mini-teclado',
     title: 'Logitech MX Keys Mini Teclado',
     manufacturer: 'Logitech',
     stars: 4.8,
@@ -78,6 +104,7 @@ export const productsBR = [
     category: 'Teclado',
   },
   {
+    slug: 'ipad-pro-m5-11-256gb',
     title: 'iPad Pro M5 11" 256GB',
     manufacturer: 'Apple',
     stars: 4.7,
@@ -89,6 +116,7 @@ export const productsBR = [
     category: 'Tablet',
   },
   {
+    slug: 'entendendo-algoritmos',
     title: 'Entendendo Algoritmos',
     manufacturer: 'Novatec',
     stars: 4.8,
@@ -99,6 +127,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'o-programador-pragmatico',
     title: 'O Programador Pragmático',
     manufacturer: 'Alta Books',
     stars: 4.7,
@@ -109,6 +138,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'logitech-brio-500-webcam',
     title: 'Logitech Brio 500 Webcam',
     manufacturer: 'Logitech',
     stars: 4.8,
@@ -120,6 +150,7 @@ export const productsBR = [
     category: 'Vídeo',
   },
   {
+    slug: 'apple-pencil-pro',
     title: 'Apple Pencil Pro',
     manufacturer: 'Apple',
     stars: 4.7,
@@ -131,6 +162,7 @@ export const productsBR = [
     category: 'Tablet',
   },
   {
+    slug: 'mochila-dell-pro-ecoloop',
     title: 'Mochila Dell Pro EcoLoop ',
     manufacturer: 'Dell',
     stars: 4.8,
@@ -142,6 +174,7 @@ export const productsBR = [
     category: 'Acessórios',
   },
   {
+    slug: 'jbl-charge-6-caixa-de-som-bluetooth',
     title: 'JBL Charge 6 caixa de som Bluetooth',
     manufacturer: 'JBL',
     stars: 4.8,
@@ -154,6 +187,7 @@ export const productsBR = [
     category: 'Áudio',
   },
   {
+    slug: 'iphone-16-pro-256gb-titanio',
     title: 'iPhone 16 Pro 256GB Titânio',
     manufacturer: 'Apple',
     stars: 4.7,
@@ -165,6 +199,7 @@ export const productsBR = [
     category: 'Smartphone',
   },
   {
+    slug: 'macbook-air-m4-13-16gb-256gb',
     title: 'MacBook Air M4 13" 16GB 256GB',
     manufacturer: 'Apple',
     stars: 4.8,
@@ -175,6 +210,7 @@ export const productsBR = [
     category: 'Computador',
   },
   {
+    slug: 'hyperx-solocast-microfone-usb-c',
     title: 'HyperX Solocast microfone USB-C',
     manufacturer: 'HyperX',
     stars: 4.8,
@@ -186,6 +222,7 @@ export const productsBR = [
     category: 'Áudio',
   },
   {
+    slug: 'jbl-go-4-caixa-de-som-bluetooth',
     title: 'JBL Go 4 caixa de som Bluetooth',
     manufacturer: 'JBL',
     stars: 4.8,
@@ -198,6 +235,7 @@ export const productsBR = [
     category: 'Áudio',
   },
   {
+    slug: 'mx-master-4-mouse',
     title: 'MX Master 4 Mouse',
     manufacturer: 'Logitech',
     stars: 4.4,
@@ -209,6 +247,7 @@ export const productsBR = [
     category: 'Mouse',
   },
   {
+    slug: 'logitech-mx-vertical-mouse',
     title: 'Logitech MX Vertical Mouse',
     manufacturer: 'Logitech',
     stars: 4.7,
@@ -221,6 +260,7 @@ export const productsBR = [
   },
 
   {
+    slug: 'mini-projetor-portatil-4k-full-hd-5g-wifi-6-bt-5-0-8000-lumens',
     title: 'Mini Projetor Portatil 4K Full HD 5G WiFi 6 BT 5.0 8000 Lumens',
     manufacturer: 'Magcubic',
     stars: 4.4,
@@ -233,6 +273,7 @@ export const productsBR = [
     category: 'Vídeo',
   },
   {
+    slug: 'headphone-sony-wh-1000xm5-com-anc',
     title: 'Headphone Sony WH-1000XM5 com ANC',
     manufacturer: 'Sony',
     stars: 4.6,
@@ -244,6 +285,7 @@ export const productsBR = [
     category: 'Áudio',
   },
   {
+    slug: 'soundcore-life-q30-fone-de-ouvido-com-anc',
     title: 'Soundcore Life Q30 fone de ouvido com ANC',
     manufacturer: 'Anker',
     stars: 4.7,
@@ -256,6 +298,7 @@ export const productsBR = [
     category: 'Áudio',
   },
   {
+    slug: 'soundcore-space-q45-fone-de-ouvido-com-anc',
     title: 'Soundcore Space Q45 fone de ouvido com ANC',
     manufacturer: 'Anker',
     stars: 4.5,
@@ -267,6 +310,7 @@ export const productsBR = [
     category: 'Áudio',
   },
   {
+    slug: 'filtro-de-linha-5-tomadas',
     title: 'Filtro de linha 5 tomadas',
     manufacturer: 'Clamper',
     stars: 4.9,
@@ -279,6 +323,7 @@ export const productsBR = [
     category: 'Acessórios',
   },
   {
+    slug: 'xiaomi-redmi-note-12-128gb',
     title: 'Xiaomi Redmi Note 12 128GB',
     manufacturer: 'Xiaomi',
     stars: 4.7,
@@ -290,6 +335,7 @@ export const productsBR = [
     category: 'Smartphone',
   },
   {
+    slug: 'fone-de-ouvido-bluetooth-tws-philips',
     title: 'Fone de Ouvido Bluetooth TWS Philips',
     manufacturer: 'Philips',
     stars: 4.3,
@@ -300,6 +346,7 @@ export const productsBR = [
     category: 'Áudio',
   },
   {
+    slug: 'jbl-flip-7-caixa-de-som-bluetooth',
     title: 'JBL Flip 7 caixa de som Bluetooth',
     manufacturer: 'JBL',
     stars: 4.8,
@@ -311,6 +358,7 @@ export const productsBR = [
     category: 'Áudio',
   },
   {
+    slug: 'jbl-tune-110',
     title: 'JBL Tune 110',
     manufacturer: 'JBL',
     stars: 4.6,
@@ -322,6 +370,7 @@ export const productsBR = [
     category: 'Áudio',
   },
   {
+    slug: 'mx-keys-s-teclado',
     title: 'MX Keys S Teclado',
     manufacturer: 'Logitech',
     stars: 4.7,
@@ -333,6 +382,7 @@ export const productsBR = [
     category: 'Teclado',
   },
   {
+    slug: 'adaptador-conversor-usb-c-para-usb-3-0',
     title: 'Adaptador conversor USB-C para USB 3.0',
     manufacturer: 'Ugreen',
     stars: 4.7,
@@ -343,6 +393,7 @@ export const productsBR = [
     category: 'Acessórios',
   },
   {
+    slug: 'luminaria-inteligente-quadrada-18w-led-wi-fi',
     title: 'Luminária Inteligente Quadrada 18W LED Wi-Fi',
     manufacturer: 'Elgin',
     stars: 4.6,
@@ -353,6 +404,7 @@ export const productsBR = [
     category: 'Iluminação',
   },
   {
+    slug: 'lampada-inteligente-15w-led-rgb-wi-fi',
     title: 'Lâmpada Inteligente 15W LED RGB Wi-Fi',
     manufacturer: 'Elgin',
     stars: 4.7,
@@ -363,6 +415,7 @@ export const productsBR = [
     category: 'Iluminação',
   },
   {
+    slug: 'abajur-luminaria-pixar',
     title: 'Abajur Luminária Pixar',
     manufacturer: 'Genérica',
     stars: 4.8,
@@ -374,6 +427,7 @@ export const productsBR = [
     category: 'Iluminação',
   },
   {
+    slug: 'banquinho-apoio-de-pes',
     title: 'Banquinho Apoio de Pés',
     manufacturer: 'Genérica',
     stars: 4.6,
@@ -384,17 +438,18 @@ export const productsBR = [
     category: 'Acessórios',
   },
   {
+    slug: 'tv-55-oled-4k-s85f-samsung-vision-ai',
     title: 'TV 55" OLED 4K S85F Samsung Vision AI',
     manufacturer: 'Samsung',
     stars: 4.6,
     topSale: true,
     description:
       'TV OLED 4K com inteligência artificial. Imagem nítida, cores vibrantes e som imersivo. Ideal para quem busca qualidade de cinema em casa. Com sistema operacional Tizen, acesso a apps de streaming e controle por voz. A melhor TV para assistir filmes, séries e jogar.',
-    url: 'Samsung Vision AI',
     image: 'https://m.media-amazon.com/images/I/61Sa-MU+WmL._AC_SX679_.jpg',
     category: 'Vídeo',
   },
   {
+    slug: 'ar-condicionado-split-inverter-samsung-windfree-connect-12000-btus',
     title:
       'Ar-condicionado Split Inverter Samsung WindFree Connect 12.000 BTUs',
     manufacturer: 'Samsung',
@@ -407,6 +462,7 @@ export const productsBR = [
     category: 'Eletrodoméstico',
   },
   {
+    slug: 'monitores-dell-4k-e-full-hd',
     title: 'Monitores Dell 4K e Full HD',
     manufacturer: 'Dell',
     stars: 4.8,
@@ -418,6 +474,7 @@ export const productsBR = [
     category: 'Vídeo',
   },
   {
+    slug: 'macbook-air-m1-13-8gb-256gb',
     title: 'MacBook Air M1 13" 8GB 256GB',
     manufacturer: 'Apple',
     stars: 4.8,
@@ -430,6 +487,7 @@ export const productsBR = [
     category: 'Computador',
   },
   {
+    slug: 'suporte-para-notebooks',
     title: 'Suporte para Notebooks',
     manufacturer: 'Genérica',
     stars: 4.6,
@@ -440,6 +498,7 @@ export const productsBR = [
     category: 'Computador',
   },
   {
+    slug: 'hub-usb-c-adaptador-baseus',
     title: 'Hub USB-C Adaptador Baseus',
     manufacturer: 'Baseus',
     stars: 4.5,
@@ -451,6 +510,7 @@ export const productsBR = [
     category: 'Acessórios',
   },
   {
+    slug: 'xiaomi-smart-band-9-active-global',
     title: 'Xiaomi Smart Band 9 Active Global',
     manufacturer: 'Xiaomi',
     stars: 4.5,
@@ -463,6 +523,7 @@ export const productsBR = [
     category: 'Relógio',
   },
   {
+    slug: 'apple-watch-se-3-gps-40mm',
     title: 'Apple Watch SE 3 GPS 40mm',
     manufacturer: 'Apple',
     stars: 4.8,
@@ -474,6 +535,7 @@ export const productsBR = [
     category: 'Relógio',
   },
   {
+    slug: 'tablet-galaxy-tab-s10-lite-128gb-10-9-s-pen',
     title: 'Tablet Galaxy Tab S10 Lite 128GB 10.9" + S Pen',
     manufacturer: 'Samsung',
     stars: 4.8,
@@ -485,6 +547,7 @@ export const productsBR = [
     category: 'Tablet',
   },
   {
+    slug: 'apple-ipad-air-5-m1-10-9',
     title: 'Apple iPad Air 5 M1 10.9"',
     manufacturer: 'Apple',
     stars: 4.4,
@@ -495,6 +558,7 @@ export const productsBR = [
     category: 'Tablet',
   },
   {
+    slug: 'moldura-quadro-a3-30x42',
     title: 'Moldura Quadro A3 30x42',
     manufacturer: 'Genérica',
     stars: 4.7,
@@ -506,6 +570,7 @@ export const productsBR = [
     category: 'Acessórios',
   },
   {
+    slug: 'organizador-de-livros-escritorio-acrimet',
     title: 'Organizador de Livros Escritório Acrimet',
     manufacturer: 'Acrimet',
     stars: 4.9,
@@ -516,6 +581,7 @@ export const productsBR = [
     category: 'Acessórios',
   },
   {
+    slug: 'kindle-16-gb',
     title: 'Kindle 16 GB',
     manufacturer: 'Amazon',
     stars: 4.8,
@@ -527,6 +593,7 @@ export const productsBR = [
     category: 'Tablet',
   },
   {
+    slug: 'oneblade-aparador-e-barbeador-eletrico',
     title: 'OneBlade Aparador e Barbeador Elétrico',
     manufacturer: 'Philips',
     stars: 4.7,
@@ -537,6 +604,7 @@ export const productsBR = [
     category: 'Lyfestyle',
   },
   {
+    slug: 'estruturas-de-dados-e-algoritmos-com-javascript',
     title: 'Estruturas de Dados e Algoritmos com JavaScript',
     manufacturer: 'Novatec',
     stars: 4.9,
@@ -547,6 +615,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'javascript-o-guia-definitivo',
     title: 'JavaScript: O Guia Definitivo',
     manufacturer: 'Alta Books',
     stars: 4.8,
@@ -557,6 +626,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'como-ser-um-programador-melhor',
     title: 'Como ser um Programador Melhor',
     manufacturer: 'Novatec',
     stars: 4.8,
@@ -567,6 +637,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'the-design-of-everyday-things',
     title: 'The Design of Everyday Things',
     manufacturer: 'Basic Books',
     stars: 4.8,
@@ -578,6 +649,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'cracking-the-coding-interview',
     title:
       'Cracking the Coding Interview: 189 programming questions & solutions',
     stars: 4.7,
@@ -588,6 +660,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'thinking-in-systems',
     title: 'Thinking in Systems: A Primer',
     manufacturer: 'Chelsea Green',
     stars: 4.6,
@@ -597,6 +670,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'codigo-limpo',
     title: 'Código Limpo: Habilidades Práticas do Agile Software',
     manufacturer: 'Alta Books',
     stars: 4.9,
@@ -607,6 +681,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'arquitetura-limpa',
     title:
       'Arquitetura Limpa: o Guia do Artesão Para Estrutura e Design de Software',
     stars: 4.9,
@@ -617,6 +692,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'o-mitico-homem-mes',
     title: 'O mítico homem-mês: ensaios sobre engenharia de software',
     manufacturer: 'Alta Books',
     stars: 4.8,
@@ -626,6 +702,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'domain-driven-design',
     title:
       'Domain-Driven Design: Atacando as Complexidades no Coração do Software',
     manufacturer: 'Alta Books',
@@ -637,6 +714,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'refatoracao',
     title: 'Refatoração: Aperfeiçoando o Design de Códigos',
     manufacturer: 'Novatec',
     stars: 4.9,
@@ -646,6 +724,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'design-thinking',
     title:
       'Design Thinking: Uma metodologia poderosa para decretar o fim das velhas ideias',
     stars: 4.7,
@@ -655,6 +734,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'super-thinking',
     title: 'Super Thinking: The big book of mental models',
     manufacturer: 'The Experiment',
     stars: 4.5,
@@ -665,6 +745,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'o-ego-e-seu-inimigo',
     title: 'O ego é seu inimigo: Como dominar seu pior adversário',
     manufacturer: 'Intrínseca',
     stars: 4.7,
@@ -675,6 +756,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'antifragil',
     title: 'Antifrágil: Coisas que se beneficiam com o caos',
     manufacturer: 'BestSeller',
     stars: 4.7,
@@ -685,6 +767,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'cosmos',
     title: 'Cosmos',
     manufacturer: 'Companhia das Letras',
     stars: 4.9,
@@ -695,6 +778,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'sapiens',
     title: 'Sapiens: Uma breve história da humanidade',
     manufacturer: 'Companhia das Letras',
     stars: 4.8,
@@ -705,6 +789,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'ideias-para-adiar-o-fim-do-mundo',
     title: 'Ideias para adiar o fim do mundo',
     manufacturer: 'Companhia das Letras',
     stars: 4.8,
@@ -715,6 +800,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'o-mundo-assombrado-pelos-demonios',
     title: 'O mundo assombrado pelos demônios',
     manufacturer: 'Companhia das Letras',
     stars: 4.8,
@@ -725,6 +811,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'a-navalha-de-ockham',
     title:
       'A navalha de Ockham: O princípio filosófico que libertou a ciência e ajudou a explicar o universo',
     stars: 4.7,
@@ -735,6 +822,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'uma-breve-historia-do-tempo',
     title: 'Uma breve história do tempo',
     manufacturer: 'Intrínseca',
     stars: 4.8,
@@ -745,6 +833,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'se-quiser-mudar-o-mundo',
     title: 'Se quiser mudar o mundo: Um guia político para quem se importa',
     manufacturer: 'Planeta',
     stars: 4.9,
@@ -764,6 +853,7 @@ export const productsBR = [
   //     category: 'Livros',
   //   },
   {
+    slug: 'amor-liquido',
     title: 'Amor líquido: Sobre a fragilidade dos laços humanos',
     manufacturer: 'Zahar',
     stars: 4.7,
@@ -774,6 +864,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'ensaio-sobre-a-cegueira',
     title: 'Ensaio sobre a cegueira',
     manufacturer: 'Companhia das Letras',
     stars: 4.8,
@@ -784,6 +875,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'a-hora-da-estrela',
     title: 'A hora da estrela',
     manufacturer: 'Rocco',
     stars: 4.7,
@@ -794,6 +886,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'o-homem-mais-rico-da-babilonia',
     title: 'O homem mais rico da Babilônia ',
     manufacturer: 'HarperCollins',
     stars: 4.9,
@@ -804,6 +897,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'principios-de-ray-dalio',
     title: 'Princípios de Ray Dalio',
     manufacturer: 'Intrínseca',
     stars: 4.8,
@@ -814,6 +908,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'a-arte-da-guerra',
     title: 'A Arte da Guerra',
     manufacturer: 'Jardim dos Livros',
     stars: 4.6,
@@ -824,6 +919,7 @@ export const productsBR = [
     category: 'Livros',
   },
   {
+    slug: 'box-grandes-mestres-do-estoicismo',
     title: 'Box Grandes Mestres do Estoicismo',
     manufacturer: 'Edipro',
     stars: 4.8,
@@ -834,3 +930,7 @@ export const productsBR = [
     category: 'Livros',
   },
 ]
+
+export function getProduct(slug: string): Product | undefined {
+  return productsBR.find((product) => product.slug === slug)
+}

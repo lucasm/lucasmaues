@@ -4,11 +4,20 @@ import Radio from '@/components/tools/Radio'
 import { useToolUrl } from '@/contexts/ToolUrlContext'
 import { normalizeUrl } from '@/utils/url'
 import * as RadioGroup from '@radix-ui/react-radio-group'
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { IconArrowUpRight, IconExclamationMark } from '@tabler/icons-react'
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from 'react'
 import type { ToolService, ToolSubcategory } from '../data/sources'
 import styles from './InputUrl.module.css'
 
 interface InputUrlProps {
+  header: ReactNode
   subcategories: ToolSubcategory[]
 }
 
@@ -17,7 +26,7 @@ interface ServiceOption {
   service: ToolService
 }
 
-export default function InputUrl({ subcategories }: InputUrlProps) {
+export default function InputUrl({ header, subcategories }: InputUrlProps) {
   const serviceOptions = useMemo<ServiceOption[]>(
     () =>
       subcategories.flatMap((subcategory, subcategoryIndex) =>
@@ -82,53 +91,64 @@ export default function InputUrl({ subcategories }: InputUrlProps) {
 
   if (!hasServices) {
     return (
-      <p className={styles.emptyState}>
-        Online services for this category have not been configured yet.
-      </p>
+      <>
+        {header}
+        <p className={styles.emptyState}>
+          Online services for this category have not been configured yet.
+        </p>
+      </>
     )
   }
 
   return (
     <div className={styles.checker}>
-      <form className={styles.form} onSubmit={handleSubmit} noValidate>
-        <label className={styles.visuallyHidden} htmlFor="tool-url">
-          URL
-        </label>
-        <input
-          id="tool-url"
-          ref={inputRef}
-          type="url"
-          autoFocus
-          inputMode="url"
-          autoComplete="url"
-          required
-          placeholder="Enter the URL"
-          value={value}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? 'tool-url-error' : undefined}
-          onChange={(event) => {
-            setValue(event.target.value)
-            setError('')
-          }}
-        />
-        <button
-          type="submit"
-          disabled={!selectedService || selectedService.unavailable}>
-          Check
-        </button>
-      </form>
+      <div className={styles.main}>
+        {header}
+        <form className={styles.form} onSubmit={handleSubmit} noValidate>
+          <label className={styles.visuallyHidden} htmlFor="tool-url">
+            URL
+          </label>
+          <input
+            id="tool-url"
+            ref={inputRef}
+            type="url"
+            autoFocus
+            inputMode="url"
+            autoComplete="url"
+            required
+            placeholder="Enter the URL"
+            value={value}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? 'tool-url-error' : undefined}
+            onChange={(event) => {
+              setValue(event.target.value)
+              setError('')
+            }}
+          />
+          <button
+            type="submit"
+            disabled={!selectedService || selectedService.unavailable}>
+            Check
+            <span className={styles.visuallyHidden}>(opens in a new tab)</span>
+            <IconArrowUpRight aria-hidden="true" />
+          </button>
+        </form>
 
-      {error && (
-        <p className={styles.error} id="tool-url-error" role="alert">
-          {error}
-        </p>
-      )}
+        {error && (
+          <div className={styles.error} role="alert">
+            <span className={styles.errorIcon} aria-hidden="true">
+              <IconExclamationMark />
+            </span>
+            <p id="tool-url-error">{error}</p>
+          </div>
+        )}
 
-      {selectedService?.unavailable && (
-        <p className={styles.emptyState} role="status">
-          This service is currently unavailable.
-        </p>
-      )}
+        {selectedService?.unavailable && (
+          <p className={styles.emptyState} role="status">
+            This service is currently unavailable.
+          </p>
+        )}
+      </div>
 
       <RadioGroup.Root
         className={styles.services}

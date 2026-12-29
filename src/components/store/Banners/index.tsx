@@ -1,6 +1,5 @@
-import { IconRosetteDiscountCheck } from '@tabler/icons-react'
+import { IconGift, IconRosetteDiscountCheck } from '@tabler/icons-react'
 import { ReactElement } from 'react'
-import { IconGift } from '../../Svgs'
 import Style from './Banners.module.css'
 
 interface BannerProps {

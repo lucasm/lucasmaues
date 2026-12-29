@@ -1,9 +1,9 @@
 'use client'
 
-import { STORE_FILTER_LABELS } from '@/routes/routes'
+import { ROUTES, SHOP_FILTER_LABELS } from '@/routes/routes'
+import { IconChevronDown, IconSearch, IconX } from '@tabler/icons-react'
 import debounce from 'lodash/debounce'
 import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react'
-import { IconChevronDown, IconClose, IconSearch } from '../../Svgs'
 import AmazonSearch from '../AmazonSearch'
 import Style from './SearchFilter.module.css'
 
@@ -29,8 +29,8 @@ export default function SearchFilter({
   const [searchTerm, setSearchTerm] = useState('')
   const refInput = useRef<HTMLInputElement | null>(null)
   const hasActiveCategory =
-    currentCategory !== STORE_FILTER_LABELS.ALL_CATEGORIES
-  const hasActiveBrand = currentBrand !== STORE_FILTER_LABELS.ALL_BRANDS
+    currentCategory !== SHOP_FILTER_LABELS.ALL_CATEGORIES
+  const hasActiveBrand = currentBrand !== SHOP_FILTER_LABELS.ALL_BRANDS
   const hasActiveFilters =
     searchTerm !== '' || hasActiveCategory || hasActiveBrand
 
@@ -38,25 +38,34 @@ export default function SearchFilter({
     refInput.current?.focus()
   }
 
-  const updateSearchUrl = (newSearchTerm: string) => {
+  const updateUrlParam = (name: 'q' | 'category', value: string) => {
     const url = new URL(window.location.href)
-    url.pathname = '/store'
-    if (newSearchTerm) {
-      url.searchParams.set('q', newSearchTerm)
+    url.pathname = ROUTES.SHOP.path
+    if (value) {
+      url.searchParams.set(name, value)
     } else {
-      url.searchParams.delete('q')
+      url.searchParams.delete(name)
     }
     window.history.replaceState(null, '', url.toString())
   }
 
+  // In the URL, so the filter is still there when coming back from a product
+  const changeCategory = (category: string) => {
+    onCategoryChange(category)
+    updateUrlParam(
+      'category',
+      category === SHOP_FILTER_LABELS.ALL_CATEGORIES ? '' : category
+    )
+  }
+
   const handleCategoryChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    onCategoryChange(event.target.value)
+    changeCategory(event.target.value)
   }
 
   const clearSearch = () => {
     setSearchTerm('')
     onSearchChange('')
-    updateSearchUrl('')
+    updateUrlParam('q', '')
   }
 
   const clearActiveFilter = () => {
@@ -66,12 +75,12 @@ export default function SearchFilter({
     }
 
     if (hasActiveCategory) {
-      onCategoryChange(STORE_FILTER_LABELS.ALL_CATEGORIES)
+      changeCategory(SHOP_FILTER_LABELS.ALL_CATEGORIES)
       return
     }
 
     if (hasActiveBrand) {
-      onBrandChange(STORE_FILTER_LABELS.ALL_BRANDS)
+      onBrandChange(SHOP_FILTER_LABELS.ALL_BRANDS)
     }
   }
 
@@ -79,7 +88,7 @@ export default function SearchFilter({
     const newSearchTerm = event.target.value
     setSearchTerm(newSearchTerm)
     onSearchChange(newSearchTerm)
-    updateSearchUrl(newSearchTerm)
+    updateUrlParam('q', newSearchTerm)
 
     // Scrolla para o topo da página somente se houver um termo de busca
     if (newSearchTerm !== '' && window.scrollY > 200) {
@@ -103,9 +112,9 @@ export default function SearchFilter({
   const resetAll = () => {
     setSearchTerm('')
     onSearchChange('')
-    onCategoryChange(STORE_FILTER_LABELS.ALL_CATEGORIES)
-    onBrandChange(STORE_FILTER_LABELS.ALL_BRANDS)
-    updateSearchUrl('')
+    changeCategory(SHOP_FILTER_LABELS.ALL_CATEGORIES)
+    onBrandChange(SHOP_FILTER_LABELS.ALL_BRANDS)
+    updateUrlParam('q', '')
   }
 
   // Limpa o debounce ao desmontar o componente para evitar possíveis vazamentos de memória
@@ -126,8 +135,8 @@ export default function SearchFilter({
   }, [])
 
   return (
-    <div className={Style.container} id="products">
-      <div className={Style.containerSearchFilter}>
+    <div className={Style.container}>
+      <div className={Style.containerSearchFilter} id="products">
         <div className={Style.containerInput}>
           {/* Input busca */}
           <div className={Style.searchBar}>
@@ -153,7 +162,7 @@ export default function SearchFilter({
         {!isEmptySearch && (
           <div className={Style.containerSelect}>
             <div
-              className={`${Style.dropdown} ${currentCategory !== STORE_FILTER_LABELS.ALL_CATEGORIES ? Style.dropdownActive : ''}`}>
+              className={`${Style.dropdown} ${currentCategory !== SHOP_FILTER_LABELS.ALL_CATEGORIES ? Style.dropdownActive : ''}`}>
               <label htmlFor="category" className={Style.label}>
                 Selecione a categoria:
               </label>
@@ -163,8 +172,8 @@ export default function SearchFilter({
                 onChange={handleCategoryChange}
                 className={Style.select}
                 id="category">
-                <option value={STORE_FILTER_LABELS.ALL_CATEGORIES}>
-                  {STORE_FILTER_LABELS.ALL_CATEGORIES}
+                <option value={SHOP_FILTER_LABELS.ALL_CATEGORIES}>
+                  {SHOP_FILTER_LABELS.ALL_CATEGORIES}
                 </option>
                 {categories.map((categoryName) => (
                   <option key={categoryName} value={categoryName}>
@@ -183,7 +192,7 @@ export default function SearchFilter({
             className={Style.clearFilters}
             onClick={clearActiveFilter}
             aria-label={searchTerm !== '' ? 'Limpar busca' : 'Limpar filtro'}>
-            <IconClose />
+            <IconX />
             {searchTerm !== '' ? 'Limpar busca' : 'Limpar filtro'}
           </button>
         )}

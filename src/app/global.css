@@ -1,7 +1,6 @@
 :root {
   font-size: 16px;
   --color-y: #ffe897;
-  --color-y-light: #fff2c7;
   --color-b: #302d20;
   --color-w: #fff;
   --color-g: #d3d3d3;
@@ -17,9 +16,9 @@
   --font-size-1: 3.5rem;
   --font-size-2: 2.5rem;
   --font-size-3: 1.5rem;
-  --font-size-4: 1.5rem;
-  --font-size-5: 1.25rem;
-  --font-size-6: 1rem;
+  --font-size-4: 1.25rem;
+  --font-size-5: 1rem;
+  --font-size-6: 0.875rem;
   --line-height: 1.5;
   --line-height-min: 1.25;
   --height-max: 3.5rem;
@@ -27,8 +26,29 @@
   --transition: all 0.25s ease;
   --navDrawerDurationEnterMS: 250ms;
   --easingDecelerate: cubic-bezier(0, 0, 0.2, 1);
-  --max-width: 1120px;
+  --max-width: 1200px;
+  /* Spacing scale: related items stay close, separate groups get more air.
+     Inside a card < between cards < header to content < between sections */
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: clamp(1.75rem, 2.5vw, 2.25rem);
+  --space-xl: clamp(3rem, 5.5vw, 5rem);
+  --space-section: clamp(5.5rem, 11vw, 11rem);
+  --gutter: 1.5rem;
+  --header-height: 2.75rem;
+  --header-gap: 1rem;
   --shadow: 0 1.6px 3.6px 0 rgb(0 0 0 / 7%), 0 0.3px 0.9px 0 rgb(0 0 0 / 5%);
+  color-scheme: light;
+}
+
+/* data-theme is set on <html> before the first paint (see app/layout.tsx) */
+:root[data-theme='dark'] {
+  --color-b: var(--color-w);
+  --color-w-text: var(--color-b-dark);
+  --color-background: var(--color-b-dark);
+  --color-translucent: rgb(255 255 255 / 5%);
+  color-scheme: dark;
 }
 
 /* Local fonts disabled - using next/font/google */
@@ -62,6 +82,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--header-gap));
   -webkit-font-smoothing: antialiased;
   color: var(--color-b);
 }
@@ -82,7 +103,8 @@ body {
 
 section {
   width: 100%;
-  padding: 1.5rem;
+  /* Half on each side, so two sections add up to one full space */
+  padding: calc(var(--space-section) / 2) var(--gutter);
   display: flex;
   flex-direction: column;
 }
@@ -96,7 +118,7 @@ section {
   text-align: left;
 }
 .container p {
-  line-height: var(--line-height-min);
+  line-height: var(--line-height);
 }
 .miniContainer {
   max-width: 650px;
@@ -176,21 +198,20 @@ h1 {
   font-size: var(--font-size-2);
   line-height: 1.2;
 }
-h2,
-.home h1 {
-  font-size: var(--font-size-4);
+h2 {
+  font-size: var(--font-size-3);
 }
 
 h3,
 .subtitle {
-  font-size: var(--font-size-4);
+  font-size: var(--font-size-3);
 }
 
 p,
 input,
 textarea,
 input {
-  font-size: var(--font-size-5);
+  font-size: var(--font-size-4);
 }
 
 /* Link Border */
@@ -208,17 +229,20 @@ article a:focus {
 
 article {
   position: relative;
-  margin: 2rem auto;
-  max-width: var(--max-width);
+  margin: 0 auto;
+  /* About 75 characters per line */
+  max-width: 48rem;
   text-align: left;
-  line-height: var(--line-height-min);
+  line-height: var(--line-height);
 }
 article h1 {
-  padding: 0 0 4rem;
+  padding: 0 0 var(--space-xl);
 }
+/* Closer to the text it introduces than to the text before it */
 article h2,
 article h3 {
-  padding: 2.5rem 0 1.5rem 0;
+  padding: 3.5rem 0 1rem;
+  line-height: 1.25;
 }
 article ol {
   list-style-type: decimal;
@@ -231,7 +255,7 @@ article ul {
   padding: 0 0 1.75rem 1.75rem;
 }
 article li {
-  font-size: var(--font-size-5);
+  font-size: var(--font-size-4);
   line-height: var(--line-height);
   padding: 0 0 0.6rem;
 }
@@ -248,18 +272,6 @@ article blockquote {
   color: #666;
   font-style: italic;
 }
-.home {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-.home h1 {
-  /* text-wrap: balance; */
-  text-align: left;
-  padding-bottom: 2rem;
-  margin: 0 auto;
-}
-
 .page {
   margin: 2rem auto 0;
 }
@@ -273,7 +285,7 @@ article blockquote {
 .page .description {
   margin: 0 auto;
   max-width: 800px;
-  font-size: var(--font-size-5);
+  font-size: var(--font-size-4);
 }
 
 .description {
@@ -316,41 +328,32 @@ article blockquote {
 
 code {
   display: block;
-  margin: 2rem auto;
-  padding: 1.5rem;
+  margin: 2.5rem auto;
+  padding: var(--space-l);
+  line-height: var(--line-height);
   background: var(--color-translucent);
   border-radius: var(--radius);
-  font-size: var(--font-size-5);
+  font-family: var(--font);
+  font-size: var(--font-size-4);
   color: var(--color-b);
 }
 
 /* Tablet */
 @media only screen and (min-width: 700px) {
-  .home {
-    margin-bottom: 10vh;
+  :root {
+    --header-height: 3.25rem;
+    --header-gap: 0.75rem;
+    --gutter: 5vw;
   }
 
   footer {
     padding: 1.5rem;
   }
-  section {
-    padding: 5vw;
-  }
-
-  .home h1 {
-    font-size: var(--font-size-2);
-  }
-
-  article,
-  .container p {
-    line-height: var(--line-height);
-  }
 }
 
 /* Desktop */
 @media only screen and (min-width: 900px) {
-  h1,
-  .home h1 {
+  h1 {
     font-size: var(--font-size-1);
   }
   h2 {

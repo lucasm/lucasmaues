@@ -1,8 +1,10 @@
+'use client'
+
 import React from 'react'
 import styles from './DiscountCoupons.module.css'
 
 interface DiscountCouponsProps {
-  coupons: string[]
+  coupons?: string[]
 }
 
 const DiscountCoupons: React.FC<DiscountCouponsProps> = ({ coupons }) => {

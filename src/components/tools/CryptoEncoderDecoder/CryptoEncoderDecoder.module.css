@@ -37,7 +37,7 @@
 }
 
 .panelTitle {
-  font-size: 1rem;
+  font-size: var(--font-size-5);
   font-weight: 600;
 }
 
@@ -53,7 +53,7 @@
   border-radius: 2rem;
   background: transparent;
   color: var(--color-b);
-  font-size: 0.8rem;
+  font-size: var(--font-size-6);
 }
 
 .panelButton:disabled {
@@ -70,7 +70,7 @@
   background: transparent;
   color: var(--color-b);
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--font-size-5);
   line-height: 1.5;
   resize: vertical;
 }
@@ -96,7 +96,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  font-size: 0.95rem;
+  font-size: var(--font-size-5);
 }
 
 .secretField input {
@@ -124,7 +124,7 @@
   border-radius: 2rem;
   background: transparent;
   color: var(--color-b);
-  font-size: 0.875rem;
+  font-size: var(--font-size-6);
 }
 
 .operationToggle button[aria-pressed='true'] {
@@ -145,26 +145,26 @@
   border-radius: 2rem;
   background: var(--color-b);
   color: var(--color-w-text);
-  font-size: 1rem;
+  font-size: var(--font-size-5);
 }
 
 .error {
   margin: 1rem 0 0;
   padding: 0;
   color: #a32020;
-  font-size: 0.95rem;
+  font-size: var(--font-size-5);
 }
 
 .clipboardStatus {
   margin: 0;
   padding: 0;
-  font-size: 0.85rem;
+  font-size: var(--font-size-6);
 }
 
 .notice {
   margin: 1rem 0 0;
   padding: 0;
-  font-size: 0.9rem;
+  font-size: var(--font-size-6);
   text-align: left;
 }
 

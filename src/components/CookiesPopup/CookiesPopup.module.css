@@ -43,7 +43,7 @@
   margin: 0;
   padding: 0;
   text-align: center;
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-5);
   line-height: 1.5;
   color: var(--color-w-text);
 }
@@ -59,7 +59,7 @@
   cursor: pointer;
   border: none;
   font-family: var(--font);
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-5);
   font-weight: 700;
   letter-spacing: -0.05rem;
   border-radius: var(--radius-big);
@@ -87,7 +87,7 @@
 }
 
 .link {
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-5);
   font-weight: normal;
   color: var(--color-w-text);
   text-decoration: underline;
@@ -100,4 +100,26 @@
 
 .slideDown {
   animation: slideDownFadeOut 0.35s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+/* Mobile: stay compact to leave the page links reachable */
+@media only screen and (max-width: 699px) {
+  .cookiesPopup {
+    right: 1rem;
+    bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
+    left: 1rem;
+    width: auto;
+    max-width: none;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .message {
+    font-size: var(--font-size-6);
+    line-height: 1.4;
+  }
+
+  .link {
+    font-size: inherit;
+  }
 }

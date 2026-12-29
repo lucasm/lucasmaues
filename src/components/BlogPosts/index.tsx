@@ -1,8 +1,8 @@
 'use client'
 
+import { IconArrowUpRight } from '@tabler/icons-react'
 import { JSX, useEffect, useState } from 'react'
 import Button from '../Button'
-import { IconArrowExternal } from '../Svgs'
 import Styles from './BlogPosts.module.css'
 
 // Types
@@ -92,7 +92,7 @@ export default function Posts(): JSX.Element {
             <Button variant="black" size="small" url={post.url} isExternal>
               <>
                 Open
-                <IconArrowExternal />
+                <IconArrowUpRight />
               </>
             </Button>
           </div>

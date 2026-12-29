@@ -12,7 +12,8 @@ export default function PageHeader({
   children,
 }: PageHeaderProps) {
   return (
-    <div className={Style.pageHeader}>
+    <div
+      className={`${Style.pageHeader} ${children ? Style.withControls : ''}`}>
       <h1>{title}</h1>
       {description && <p>{description}</p>}
       {children}

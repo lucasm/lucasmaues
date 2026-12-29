@@ -5,7 +5,7 @@ export function getPageMetadata(
   routeKey:
     | 'HOME'
     | 'POSTS'
-    | 'STORE'
+    | 'SHOP'
     | 'MENTORSHIP'
     | 'WORK'
     | 'LEGAL'

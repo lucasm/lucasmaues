@@ -1,0 +1,206 @@
+/* Mobile: translucent links over the page background, following the theme.
+   From 700px up: white links inside a yellow card, same in both themes */
+.hub {
+  --hub-text: var(--color-b);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(0.75rem, 2svh, 1.5rem);
+  width: 100%;
+  /* Mobile: fills the screen below the header, like a link in bio page */
+  min-height: calc(100svh - var(--header-height) - var(--header-gap));
+  /* Same side edges as the floating header */
+  padding: 1rem var(--header-gap) 1.5rem;
+  color: var(--hub-text);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.identity h1 {
+  padding: 0;
+  color: var(--hub-text);
+  font-size: var(--font-size-3);
+  line-height: 1.1;
+}
+
+.identity p {
+  padding: 0.35rem 0 0;
+  color: var(--hub-text);
+  font-size: var(--font-size-5);
+  line-height: var(--line-height-min);
+  text-wrap: balance;
+}
+
+.links,
+.social {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li,
+.social li {
+  padding: 0;
+}
+
+.links {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 4vw, 1rem);
+  /* Large tap target on every screen height: these links are the main action */
+  min-height: 4rem;
+  padding: 0.35rem clamp(1rem, 5vw, 1.25rem);
+  /* Scales down on narrow screens so each link stays on one line */
+  font-size: clamp(var(--font-size-6), 4.2vw, var(--font-size-5));
+  line-height: 1.3;
+  border-radius: 999px;
+  background: var(--color-translucent);
+  color: var(--hub-text);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.links a:hover {
+  background: var(--color-y);
+  color: var(--color-b-fixed);
+}
+
+.links svg {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  /* Added to the grid gap, to set the icons apart from the links below */
+  margin-bottom: 0.75rem;
+}
+
+.social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(3rem, 14vw);
+  height: 3rem;
+  border-radius: 50%;
+  color: var(--hub-text);
+  transition: background 0.2s ease;
+}
+
+.social a:hover {
+  background: var(--color-translucent);
+}
+
+.social svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.links a:focus-visible,
+.social a:focus-visible {
+  outline: 3px solid var(--hub-text);
+  outline-offset: 3px;
+}
+
+@media only screen and (min-width: 700px) {
+  .hub {
+    --hub-text: var(--color-b-fixed);
+    gap: 2rem;
+    min-height: 0;
+    padding: 3rem;
+    border-radius: var(--radius-big);
+    background: var(--color-y);
+  }
+
+  .links {
+    gap: 0.5rem;
+  }
+
+  .links a {
+    min-height: clamp(3rem, 7svh, 3.75rem);
+    background: var(--color-w);
+  }
+
+  .links svg,
+  .social svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .social a {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .links a:hover {
+    background: var(--color-b-fixed);
+    color: var(--color-w);
+  }
+
+  .social a:hover {
+    background: var(--color-w);
+  }
+
+  .social {
+    gap: 0.5rem;
+    margin-bottom: 0;
+  }
+}
+
+@media only screen and (min-width: 900px) {
+  .hub {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    align-content: stretch;
+    gap: 3rem 5rem;
+    padding: clamp(3rem, 4.5vw, 4rem);
+  }
+
+  .identity {
+    align-items: flex-start;
+    gap: 2rem;
+    text-align: left;
+  }
+
+  .social {
+    justify-content: flex-start;
+    margin-left: -0.6rem;
+  }
+
+  .identity h1 {
+    font-size: var(--font-size-1);
+  }
+
+  .identity p {
+    max-width: 20ch;
+    padding-top: 0.75rem;
+    font-size: var(--font-size-3);
+  }
+
+  .links {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    gap: 0.75rem;
+  }
+
+  .links a {
+    min-height: 4rem;
+    padding: 0.5rem 1.5rem;
+    font-size: clamp(var(--font-size-5), 1.75vw, var(--font-size-4));
+  }
+}

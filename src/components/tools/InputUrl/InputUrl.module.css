@@ -1,46 +1,58 @@
 .checker {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  margin: 0 0 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
   text-align: left;
+}
+
+.main > :first-child {
+  margin-bottom: 2.5rem;
 }
 
 .form {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.75rem;
   width: 100%;
-  max-width: 45rem;
-  margin-bottom: 1rem;
-  justify-content: flex-end;
 }
 
 .form input {
-  flex: 1 1 18rem;
+  flex: 1;
   min-width: 0;
-  min-height: 3.25rem;
+  height: 3.25rem;
   padding: 0 1.25rem;
   border: 1px solid var(--color-b);
-  border-radius: 2rem;
+  border-radius: 999px;
   background: transparent;
   color: var(--color-b);
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-5);
 }
 
-.form input:focus-visible,
-.form button:focus-visible {
+.form button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  height: 3.25rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--color-b);
+  color: var(--color-w-text);
+  font-size: var(--font-size-5);
+}
+
+.form button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.form input:focus-visible {
   outline: 2px solid var(--color-b);
   outline-offset: -2px;
 }
 
-.form button {
-  min-height: 3.25rem;
-  padding: 0 3rem;
-  border-radius: 2rem;
-  background: var(--color-b);
-  color: var(--color-w-text);
-  font-size: var(--font-size-5);
+.form button:focus-visible {
+  outline: 2px solid var(--color-b);
+  outline-offset: 3px;
 }
 
 .form button:disabled {
@@ -48,49 +60,94 @@
   opacity: 0.5;
 }
 
+/* Yellow container with the options. Same colors in both themes */
 .services {
   display: flex;
   flex-direction: column;
-  align-items: start;
-  gap: 1rem;
-  margin-top: 3rem;
+  gap: 2.5rem;
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  border-radius: var(--radius-big);
+  background: var(--color-y);
+}
+
+.services [role='radio'] {
+  background: var(--color-w);
+  color: var(--color-b-fixed);
+}
+
+.services [role='radio']:hover {
+  border-color: var(--color-b-fixed);
+}
+
+.services [role='radio'][data-state='checked'] {
+  border-color: var(--color-b-fixed);
+  background: var(--color-b-fixed);
+  color: var(--color-w);
+}
+
+.services [role='radio']:focus-visible {
+  outline-color: var(--color-b-fixed);
 }
 
 .subcategory {
   display: flex;
-  align-items: center;
-  gap: 2rem;
-  width: 100%;
-  padding: 0 0 2rem;
+  flex-direction: column;
+  gap: var(--space-s);
 }
 
 .subcategory h2 {
-  flex: 0 0 12rem;
-  font-size: var(--font-size-5);
-  margin: 0;
   padding: 0;
+  color: var(--color-b-fixed);
+  font-size: var(--font-size-4);
+  line-height: 1.25;
 }
 
 .serviceList {
   display: flex;
-  flex: 1;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
 .error {
-  margin: -0.75rem 0 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+  padding: 1rem 1.5rem 1rem 1rem;
+  border-radius: var(--radius-big);
+  background: var(--color-translucent);
+}
+
+.error p {
   padding: 0;
-  color: #a32020;
-  font-size: 0.95rem;
+  font-size: var(--font-size-5);
+  line-height: 1.4;
+}
+
+.errorIcon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-y);
+  color: var(--color-b-fixed);
+}
+
+.errorIcon svg {
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 2.5;
 }
 
 .emptyState {
-  margin: 0 0 2rem;
+  margin: var(--space-s) 0 0;
   padding: 1.25rem 1.75rem;
   border-radius: 1rem;
   background: var(--color-translucent);
-  font-size: 1rem;
+  font-size: var(--font-size-5);
   text-align: left;
 }
 
@@ -106,24 +163,49 @@
   clip-path: inset(50%);
 }
 
-@media (max-width: 700px) {
-  .subcategory {
-    align-items: flex-start;
+/* Mobile: the button goes below the input */
+@media (max-width: 699px) {
+  .form {
     flex-direction: column;
-    gap: 0.75rem;
   }
 
-  .subcategory h2 {
-    flex: none;
-    font-size: var(--font-size-3);
-  }
-
-  .serviceList {
+  .form input {
     flex: none;
     width: 100%;
   }
 
-  .services {
+  .form button {
+    justify-content: center;
     width: 100%;
+  }
+}
+
+@media (min-width: 900px) {
+  .checker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  /* The input stays in view while choosing from a long list of services */
+  .main {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-height) + var(--header-gap) + 2rem);
+  }
+
+  .main h1 {
+    font-size: clamp(var(--font-size-2), 4vw, var(--font-size-1));
+    text-wrap: balance;
+  }
+
+  .form input {
+    height: 3.5rem;
+    padding: 0 1.5rem;
+  }
+
+  .form button {
+    height: 3.5rem;
+    padding: 0 1.75rem;
+    font-size: var(--font-size-4);
   }
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import Button from '@/components/Button'
-import { IconMoon, IconSun, IconSystem } from '@/components/Svgs'
+import { IconMoon, IconMoon2, IconSun } from '@tabler/icons-react'
 import { useUser } from '../../contexts/UserContext'
 
 export default function ButtonTheme() {
@@ -27,7 +27,7 @@ export default function ButtonTheme() {
   }
 
   const getThemeIcon = () => {
-    if (theme === 'system') return <IconSystem />
+    if (theme === 'system') return <IconMoon2 />
     return theme === 'dark' ? <IconMoon /> : <IconSun />
   }
 

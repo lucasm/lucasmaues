@@ -61,23 +61,32 @@ export default async function ToolPage({ params }: ToolPageProps) {
 
   if (!tool) notFound()
 
+  const header = (
+    <PageHeader
+      title={
+        <span className={categoryIconStyles.heading}>
+          <CategoryIcon icon={tool.icon} />
+          <span>{tool.title}</span>
+        </span>
+      }
+      description={tool.description}
+    />
+  )
+
   return (
     <PageWrapper>
       <section>
         <div className="container">
-          <PageHeader
-            title={
-              <span className={categoryIconStyles.heading}>
-                <CategoryIcon icon={tool.icon} />
-                <span>{tool.title}</span>
-              </span>
-            }
-            description={tool.description}
-          />
           {tool.slug === 'crypto-encoder-decoder' ? (
-            <CryptoEncoderDecoder />
+            <>
+              {header}
+              <CryptoEncoderDecoder />
+            </>
           ) : (
-            <InputUrl subcategories={getToolSubcategories(tool.slug)} />
+            <InputUrl
+              header={header}
+              subcategories={getToolSubcategories(tool.slug)}
+            />
           )}
           <ToolDetails slug={tool.slug} />
         </div>

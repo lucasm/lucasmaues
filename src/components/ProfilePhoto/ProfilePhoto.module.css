@@ -1,83 +1,18 @@
-.container {
-  position: fixed;
-  top: 1.5rem;
-  right: 1.5rem;
-  z-index: 1;
-}
-
-.profile {
-  position: relative;
+.photo {
   display: block;
-  width: 3rem;
-  height: 3rem;
-}
-.profile::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 1rem;
-  height: 1rem;
-  margin-top: -0.125rem;
-  margin-right: -0.125rem;
-  border-radius: 50%;
-  background: var(--color-y);
-}
-
-.profile img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--color-translucent);
+  flex: none;
+  /* Scales with the screen height so the mobile link page fits in one view */
+  width: clamp(4.5rem, 14svh, 8rem);
+  height: auto;
+  aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
-  transition: transform 0.2s ease;
+  /* Shown while the image loads */
+  background-color: #cec7b9;
 }
 
-.greeting {
-  position: absolute;
-  top: 50%;
-  right: calc(100% + 0.75rem);
-  padding: 0.75rem 1.25rem;
-  border-radius: 999px;
-  background: var(--color-w);
-  box-shadow: var(--shadow);
-  color: var(--color-b-fixed);
-  font-size: var(--font-size-6);
-  line-height: 1;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(0.5rem, -50%);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease,
-    visibility 0.2s ease;
-}
-
-.profile:hover img,
-.profile:focus-visible img {
-  transform: scale(1.05);
-}
-
-.profile:hover .greeting,
-.profile:focus-visible .greeting {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(0, -50%);
-}
-
-@media only screen and (max-width: 700px) {
-  .container {
-    top: 1.25rem;
-    right: 1.25rem;
-  }
-  .profile {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-  .profile::after {
-    width: 0.75rem;
-    height: 0.75rem;
+@media only screen and (min-width: 900px) {
+  .photo {
+    width: 8rem;
   }
 }

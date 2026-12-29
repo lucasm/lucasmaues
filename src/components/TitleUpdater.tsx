@@ -8,7 +8,7 @@ const HOME = ROUTES.HOME as any
 
 function mapPathToTitle(pathname: string): string {
   const routeMap: Record<string, keyof typeof ROUTES> = {
-    '/store': 'STORE',
+    '/shop': 'SHOP',
     '/mentor': 'MENTORSHIP',
     '/work': 'WORK',
     '/contact': 'CONTACT',

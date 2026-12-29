@@ -1,6 +1,6 @@
 .container {
   width: 100%;
-  margin: 3rem auto 6rem;
+  margin: var(--space-xl) auto 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to right,

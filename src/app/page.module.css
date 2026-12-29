@@ -1,0 +1,40 @@
+.hub {
+  padding: 0;
+}
+
+.hero h2 {
+  max-width: 20ch;
+  padding-bottom: var(--space-m);
+  font-size: var(--font-size-2);
+  line-height: 1.15;
+  letter-spacing: -0.025rem;
+}
+
+.hero p,
+.about p {
+  max-width: 62ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  padding-top: var(--space-xs);
+}
+
+.about .actions {
+  padding-top: var(--space-m);
+}
+
+@media only screen and (min-width: 700px) {
+  .hub {
+    /* Same space above and below the header bar */
+    padding: var(--header-gap) var(--gutter) 0;
+  }
+}
+
+@media only screen and (min-width: 900px) {
+  .hero h2 {
+    font-size: var(--font-size-1);
+  }
+}

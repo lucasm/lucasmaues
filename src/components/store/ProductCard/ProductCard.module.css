@@ -1,7 +1,8 @@
 .container {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
+  /* More space between rows, so each name belongs to its own photo */
+  gap: 3.5rem 2rem;
   width: 100%;
   margin: 0 auto;
   justify-content: center;
@@ -12,7 +13,7 @@
   padding: 0;
   width: 100%;
 }
-.product button {
+.link {
   background: transparent;
   border: 0;
   margin: 0;
@@ -25,9 +26,9 @@
   text-align: left;
   transition: var(--transition);
   width: 100%;
-  padding-bottom: 2rem;
+  padding-bottom: 0;
 }
-.product button img {
+.link img {
   transition: all 0.25s ease-in-out;
   max-width: 100%;
   max-height: 200px;
@@ -36,7 +37,7 @@
   padding: 0.5rem 1.5rem;
   background: transparent;
 }
-.product button:hover img {
+.link:hover img {
   opacity: 0.9;
   transform: scale(1.05);
 }
@@ -70,14 +71,15 @@
 }
 
 .product h2 {
-  font-size: var(--font-size-5);
+  font-size: var(--font-size-4);
   font-weight: lighter;
+  line-height: 1.4;
   color: var(--color-b);
   padding: 0;
   width: 100%;
 }
 .product p {
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-5);
   color: var(--color-b);
   padding: 0;
 }

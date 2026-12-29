@@ -1,3 +1,4 @@
+import { IconMinus, IconPlus } from '@tabler/icons-react'
 import { useState } from 'react'
 
 interface AccordionProps {
@@ -12,39 +13,6 @@ const Accordion = ({ title, children }: AccordionProps) => {
     setIsOpen(!isOpen)
   }
 
-  const OpenIcon = () => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="feather feather-minus">
-      <line x1="5" y1="12" x2="19" y2="12"></line>
-    </svg>
-  )
-
-  const CloseIcon = () => (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="feather feather-plus">
-      <line x1="12" y1="5" x2="12" y2="19"></line>
-      <line x1="5" y1="12" x2="19" y2="12"></line>
-    </svg>
-  )
-
   return (
     <div>
       <button
@@ -54,7 +22,7 @@ const Accordion = ({ title, children }: AccordionProps) => {
         style={{ display: 'flex', alignItems: 'center' }}>
         <span>{title}</span>
         <span style={{ marginLeft: 'auto' }}>
-          {isOpen ? <OpenIcon /> : <CloseIcon />}
+          {isOpen ? <IconMinus /> : <IconPlus />}
         </span>
       </button>
       <div

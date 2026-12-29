@@ -4,7 +4,6 @@ import {
   IconCodepen,
   IconDev,
   IconDiscord,
-  IconEmail,
   IconGithub,
   IconGoogle,
   IconInstagram,
@@ -23,6 +22,7 @@ import {
   IconXbox,
   IconYoutube,
 } from '@/components/Svgs'
+import { IconMail } from '@tabler/icons-react'
 import { createElement, ReactElement } from 'react'
 
 export interface IContacts {
@@ -43,7 +43,7 @@ export const CONTACTS: Contacts = {
     title: 'Email',
     url: 'mailto:hello@lucasmaues.com',
     active: true,
-    icon: IconEmail,
+    icon: createElement(IconMail),
   },
   whatsapp: {
     id: 'whatsapp',
@@ -200,6 +200,11 @@ export const CONTACTS: Contacts = {
     icon: createElement(IconXbox),
   },
 }
+
+// Opens the chat with the first message already written
+export const WHATSAPP_PROJECT_URL = `${CONTACTS.whatsapp.url}?text=${encodeURIComponent(
+  "Hi Lucas, I found your website and I'd like to talk about a project."
+)}`
 
 export const CONTACTS_LIST: IContacts[] = Object.values(CONTACTS)
 

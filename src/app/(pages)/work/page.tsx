@@ -29,7 +29,7 @@ export default function PageWork() {
           <div className="aboutContainer">
             <h2>Let's talk about your project</h2>
 
-            <Button variant="black" url={ROUTES.CONTACT.path} fullWidth>
+            <Button variant="black" url={ROUTES.CONTACT.path}>
               Get in touch
               <IconArrowRight />
             </Button>

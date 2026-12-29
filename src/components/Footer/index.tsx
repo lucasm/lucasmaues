@@ -27,7 +27,7 @@ export default function Footer() {
             <Link href={ROUTES.WORK.path}>{ROUTES.WORK.title}</Link>
           </li>
           <li>
-            <Link href={ROUTES.STORE.path}>{ROUTES.STORE.title}</Link>
+            <Link href={ROUTES.SHOP.path}>{ROUTES.SHOP.title}</Link>
           </li>
           <li>
             <Link href={ROUTES.MENTORSHIP.path}>{ROUTES.MENTORSHIP.title}</Link>

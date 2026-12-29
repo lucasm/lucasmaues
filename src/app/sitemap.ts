@@ -1,4 +1,5 @@
 import { TOOLS } from '@/components/tools/data/categories'
+import { productsBR } from '@/data/productsBR'
 import { ROUTES } from '@/routes/routes'
 import type { MetadataRoute } from 'next'
 
@@ -15,6 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...TOOLS.map((tool) => ({
       url: new URL(`${ROUTES.TOOLS.path}/${tool.slug}`, SITE_URL).toString(),
+    })),
+    ...productsBR.map((product) => ({
+      url: new URL(`${ROUTES.SHOP.path}/${product.slug}`, SITE_URL).toString(),
     })),
   ]
 }

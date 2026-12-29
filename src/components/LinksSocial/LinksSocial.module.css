@@ -1,66 +1,94 @@
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  width: 100%;
-  margin: 0 auto;
-}
-.links {
+.primary,
+.others {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1rem;
   width: 100%;
-  list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.links li {
+
+.primary li,
+.others li {
   padding: 0;
 }
-.links a,
-.buttonMore button {
-  position: relative;
+
+.primary a,
+.others a {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  width: 100%;
-  min-height: 4rem;
-  box-sizing: border-box;
-  text-align: left;
+}
+
+.primary svg,
+.others svg {
+  flex: none;
+}
+
+.primary {
+  gap: var(--space-s);
+}
+
+.primary a {
+  gap: 1.25rem;
+  min-height: 5rem;
+  padding: 1.25rem var(--space-l);
+  border-radius: var(--radius);
+  background: var(--color-y);
+  color: var(--color-b-fixed);
+  font-size: var(--font-size-4);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.primary a:hover,
+.primary a:focus {
   background: var(--color-translucent);
   color: var(--color-b);
-  border: 1px solid transparent;
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius);
-}
-.links a svg,
-.buttonMore button svg {
-  flex: 0 0 auto;
-  width: clamp(2rem, 3vw, 2.75rem);
-  height: clamp(2rem, 3vw, 2.75rem);
-  color: var(--color-b);
 }
 
-.links a span,
-.buttonMore button span {
-  display: block;
-  flex: 1 1 auto;
-  min-width: 0;
-  color: var(--color-b);
-  font-size: var(--font-size-6);
-  line-height: var(--line-height);
-  overflow-wrap: anywhere;
+.primary svg {
+  width: 2rem;
+  height: 2rem;
 }
 
-.buttonMore button {
+.heading {
+  padding: var(--space-xl) 0 var(--space-m);
+  font-size: var(--font-size-3);
+}
+
+.others {
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.5rem 1.5rem;
+}
+
+.others a {
+  gap: 0.75rem;
+  min-height: 3rem;
   color: var(--color-b);
-  cursor: pointer;
+  font-size: var(--font-size-5);
+}
+
+.others a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.others svg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 @media only screen and (min-width: 700px) {
-  .links a,
-  .buttonMore button {
-    min-height: 5rem;
+  .primary {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-m);
+  }
+
+  .primary a {
+    min-height: 7.5rem;
+  }
+
+  .others {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
   }
 }

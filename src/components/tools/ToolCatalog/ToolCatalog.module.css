@@ -1,7 +1,7 @@
 .catalog {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-m);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -18,11 +18,11 @@
   display: flex;
   flex-direction: column;
   align-items: start;
-  gap: 2rem;
+  gap: 2.5rem;
   height: 100%;
   min-height: 9rem;
-  padding: 1.5rem;
-  border-radius: var(--radius);
+  padding: var(--space-l);
+  border-radius: var(--radius-big);
   color: var(--color-b);
   background: var(--color-translucent);
   transition:
@@ -37,8 +37,8 @@
 
 .arrow {
   position: absolute;
-  right: 1.5rem;
-  bottom: 1.5rem;
+  right: var(--space-l);
+  bottom: var(--space-l);
   display: flex;
   opacity: 0;
   transform: translateY(0.25rem);
@@ -56,16 +56,19 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  padding-bottom: 1.75rem;
+  gap: var(--space-xs);
+  padding-bottom: 2rem;
 }
 
 .title {
   font-size: var(--font-size-4);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .description {
-  font-size: 0.95rem;
+  font-size: var(--font-size-5);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--line-height);
 }

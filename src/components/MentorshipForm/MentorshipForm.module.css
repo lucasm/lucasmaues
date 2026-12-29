@@ -1,0 +1,254 @@
+/* Yellow card. Same colors in both themes */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  width: 100%;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  border-radius: var(--radius-big);
+  background: var(--color-y);
+  color: var(--color-b-fixed);
+  color-scheme: light;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: var(--height-min);
+}
+
+.back {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--height-min);
+  height: var(--height-min);
+  border-radius: 50%;
+  background: var(--color-w);
+  color: var(--color-b-fixed);
+}
+
+.back svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.progress {
+  flex: 1;
+  min-width: 0;
+  height: 0.5rem;
+  overflow: hidden;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-w);
+  appearance: none;
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--color-w);
+}
+
+.progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--color-b-fixed);
+  transition: inline-size 0.25s ease;
+}
+
+.progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--color-b-fixed);
+}
+
+.count {
+  flex: none;
+  font-size: var(--font-size-6);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  animation: stepIn 0.25s ease;
+}
+
+@keyframes stepIn {
+  from {
+    opacity: 0;
+    transform: translateX(0.75rem);
+  }
+}
+
+.card .question {
+  padding: 0 0 0.25rem;
+  color: var(--color-b-fixed);
+  font-size: var(--font-size-3);
+  line-height: var(--line-height-min);
+  text-wrap: balance;
+}
+
+/* Focused by script, only to announce the new question */
+.question:focus {
+  outline: none;
+}
+
+.options {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.option {
+  min-height: 3.25rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--color-w);
+  color: var(--color-b-fixed);
+  font-size: var(--font-size-5);
+  line-height: var(--line-height-min);
+  text-align: left;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.option[aria-pressed='true'] {
+  background: var(--color-b-fixed);
+  color: var(--color-w);
+}
+
+/* Touch screens keep the hover state on the next question */
+@media (hover: hover) {
+  .option:hover {
+    border-color: var(--color-b-fixed);
+  }
+}
+
+.label {
+  display: grid;
+  gap: 0.375rem;
+  font-size: var(--font-size-5);
+  font-weight: bold;
+}
+
+.field {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--color-b-fixed);
+  border-radius: var(--radius);
+  background: var(--color-w);
+  color: var(--color-b-fixed);
+  font-family: var(--font);
+  font-size: var(--font-size-5);
+  line-height: var(--line-height);
+}
+
+textarea.field {
+  resize: vertical;
+}
+
+.submit,
+.card .primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: var(--height-max);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-big);
+  background: var(--color-b-fixed);
+  color: var(--color-w);
+  font-size: var(--font-size-5);
+  line-height: var(--line-height-min);
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.submit svg {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.card .text,
+.card .hint,
+.card .error {
+  padding: 0;
+  color: var(--color-b-fixed);
+}
+
+.card .text {
+  font-size: var(--font-size-4);
+}
+
+.card .hint {
+  font-size: var(--font-size-6);
+}
+
+.card .error {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--color-w);
+  font-size: var(--font-size-5);
+}
+
+.hint a,
+.error a {
+  border: none;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.successIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-b-fixed);
+  color: var(--color-y);
+}
+
+.successIcon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
+.back:focus-visible,
+.option:focus-visible,
+.field:focus-visible,
+.submit:focus-visible,
+.primary:focus-visible,
+.hint a:focus-visible,
+.error a:focus-visible {
+  outline: 3px solid var(--color-b-fixed);
+  outline-offset: 2px;
+}
+
+@media only screen and (min-width: 700px) {
+  .submit,
+  .card .primary {
+    font-size: var(--font-size-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    animation: none;
+  }
+}

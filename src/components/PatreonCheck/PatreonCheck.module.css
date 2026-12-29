@@ -9,6 +9,6 @@
   background: transparent;
   border-radius: 1.5rem;
   border: 1px solid var(--color-b);
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-5);
   text-transform: uppercase;
 }

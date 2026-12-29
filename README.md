@@ -26,7 +26,7 @@ My personal portfolio — featuring my work, social links, recommended products,
 - APIs & Tooling: Open Web APIs & GitHub Copilot
 - Infrastructure: Vercel, Cloudflare, Microsoft, and Google
 
-Special thanks to partners featured on [Tools](https://lucasmaues.com/tools?utm_source=github) and marketplaces from [Store](https://lucasmaues.com/store?utm_source=github).
+Special thanks to partners featured on [Tools](https://lucasmaues.com/tools?utm_source=github) and marketplaces from [Shop](https://lucasmaues.com/shop?utm_source=github).
 
 ## Lighthouse Report
 

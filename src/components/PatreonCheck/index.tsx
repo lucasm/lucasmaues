@@ -44,7 +44,7 @@ export default function PatreonCheck(): JSX.Element {
     <>
       {allTiersFull ? (
         <span className={Styles.tag}>
-          Vagas esgotadas! Aguarde a liberação de novas vagas!
+          Vagas esgotadas: responda para entrar na lista de espera
         </span>
       ) : null}
     </>

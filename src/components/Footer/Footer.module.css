@@ -1,7 +1,7 @@
 .footer {
   width: 100%;
-  margin: 4rem auto 0;
-  padding: 1.5rem;
+  margin: var(--space-section) auto 0;
+  padding: 0 var(--gutter) var(--gutter);
   display: flex;
   text-align: left;
 }
@@ -11,7 +11,7 @@
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: var(--space-l);
   border-radius: var(--radius-big);
   display: inline-block;
   position: relative;
@@ -37,8 +37,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.5rem;
-  font-size: var(--font-size-6);
+  gap: 1.25rem 2rem;
+  font-size: var(--font-size-5);
 }
 
 .footerLinks li {
@@ -63,10 +63,7 @@
 }
 
 @media only screen and (min-width: 700px) {
-  .footer {
-    padding: 5vw;
-  }
   .container {
-    padding: 2.5rem;
+    padding: 3rem;
   }
 }

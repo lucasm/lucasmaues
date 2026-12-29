@@ -63,7 +63,7 @@
   border-radius: var(--radius-big);
   color: var(--color-b-fixed);
   background: var(--color-y);
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-5);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -84,7 +84,7 @@
   border: none;
   border-radius: var(--radius-big);
   height: 2.75rem;
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-5);
   background: transparent;
   color: var(--color-b);
   transition: all var(--easingDecelerate);
@@ -128,7 +128,7 @@
   width: auto;
   height: 2.75rem;
   padding: 0 2.5rem 0 1.5rem;
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-5);
   font-family: inherit;
   color: var(--color-b);
   border: 1px solid transparent;
@@ -153,4 +153,25 @@
 
 .dropdownActive svg {
   color: var(--color-b-fixed);
+}
+
+/* Desktop: the parts join the two-column grid of PageHeader */
+@media only screen and (min-width: 900px) {
+  .container {
+    display: contents;
+  }
+
+  .containerSearchFilter {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    /* Centers the 2.75rem controls on the title line (h1 line-height is 1.2) */
+    margin-top: calc((var(--font-size-1) * 1.2 - 2.75rem) / 2);
+  }
+
+  /* Results shown when no product matches: full width, below both columns */
+  .containerSearchFilter + * {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: var(--space-l);
+  }
 }

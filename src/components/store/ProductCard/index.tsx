@@ -1,18 +1,17 @@
-import { IconVerified } from '@/components/Svgs'
+import type { Product } from '@/data/productsBR'
+import { ROUTES } from '@/routes/routes'
+import { IconChecks } from '@tabler/icons-react'
+import Link from 'next/link'
 import style from './ProductCard.module.css'
 
 interface ProductCardProps {
-  product: any
-  handleOnClick: (product: any) => void
+  product: Product
 }
 
-export default function ProductCard({
-  product,
-  handleOnClick,
-}: ProductCardProps) {
+export default function ProductCard({ product }: ProductCardProps) {
   return (
     <li className={style.product}>
-      <button onClick={() => handleOnClick(product)}>
+      <Link href={`${ROUTES.SHOP.path}/${product.slug}`} className={style.link}>
         <figure>
           <img
             src={product.image}
@@ -20,13 +19,13 @@ export default function ProductCard({
           />
           {product.topSale && (
             <span>
-              <IconVerified />
+              <IconChecks />
             </span>
           )}
         </figure>
         {/* <p>{product.manufacturer}</p> */}
         <h2>{product.title}</h2>
-      </button>
+      </Link>
     </li>
   )
 }

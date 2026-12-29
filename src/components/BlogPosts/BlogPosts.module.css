@@ -17,16 +17,17 @@
 .posts li > div {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: var(--space-m);
   align-items: start;
   height: 100%;
-  padding: 1.5rem;
+  padding: var(--space-l);
   text-align: left;
   background: var(--color-translucent);
-  border-radius: var(--radius);
+  border-radius: var(--radius-big);
 }
 .posts h2 {
-  font-size: var(--font-size-4);
+  font-size: var(--font-size-3);
+  line-height: 1.25;
   padding: 0;
 }
 .posts a h2:hover,
@@ -34,7 +35,8 @@
   text-decoration: underline;
 }
 .posts p {
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-5);
+  line-height: var(--line-height);
   padding: 0;
 }
 .posts li > div > :last-child {
@@ -42,7 +44,7 @@
 }
 .posts span {
   position: relative;
-  font-size: var(--font-size-6);
+  font-size: var(--font-size-5);
   font-weight: bold;
   border-radius: var(--radius-big);
   background: var(--color-b-fixed);
@@ -67,11 +69,8 @@
 }
 
 @media only screen and (min-width: 700px) {
-  .posts h2 {
-    font-size: var(--font-size-3);
-  }
   .posts p {
-    font-size: var(--font-size-5);
+    font-size: var(--font-size-4);
   }
 }
 
