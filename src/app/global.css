@@ -214,17 +214,12 @@ input {
   font-size: var(--font-size-4);
 }
 
-/* Link Border */
-p a,
-article a {
-  border-bottom: 2px solid transparent;
-}
-
-p a:hover,
-p a:focus,
-article a:hover,
-article a:focus {
-  border-color: var(--color-b);
+/* Plain HTML links only: components such as Button bring their own class */
+p a:not([class]):hover,
+p a:not([class]):focus-visible,
+article a:not([class]):hover,
+article a:not([class]):focus-visible {
+  text-decoration: underline;
 }
 
 article {

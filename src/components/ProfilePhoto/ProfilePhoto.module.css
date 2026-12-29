@@ -1,18 +1,68 @@
+/* Set by the parent when needed: --photo-size, --photo-dot (online dot color),
+   --photo-dot-size and --photo-ring (the background behind the photo) */
 .photo {
+  position: relative;
   display: block;
   flex: none;
   /* Scales with the screen height so the mobile link page fits in one view */
-  width: clamp(4.5rem, 14svh, 8rem);
-  height: auto;
+  width: var(--photo-size, clamp(4.5rem, 14svh, 8rem));
   aspect-ratio: 1;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   object-fit: cover;
   /* Shown while the image loads */
   background-color: #cec7b9;
 }
 
+/* Online status, like in chat apps: a dot centered on the edge of the circle at
+   45 degrees (::after), over a pulse of the same color (::before) */
+.photo::before,
+.photo::after {
+  content: '';
+  position: absolute;
+  right: 14.6%;
+  bottom: 14.6%;
+  /* Grows with the photo, but slower */
+  width: var(--photo-dot-size, calc(0.62rem + 14%));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--photo-dot, var(--color-y));
+  transform: translate(50%, 50%);
+}
+
+.photo::before {
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.photo::after {
+  border: 3px solid var(--photo-ring, var(--color-background));
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+    transform: translate(50%, 50%) scale(0.8);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: translate(50%, 50%) scale(1.7);
+  }
+}
+
 @media only screen and (min-width: 900px) {
   .photo {
-    width: 8rem;
+    width: var(--photo-size, 8rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo::before {
+    display: none;
   }
 }

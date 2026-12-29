@@ -1,3 +1,4 @@
+import BackLink from '@/components/BackLink'
 import PageHeader from '@/components/PageHeader'
 import PageWrapper from '@/components/PageWrapper'
 import CategoryIcon from '@/components/tools/CategoryIcon'
@@ -77,6 +78,8 @@ export default async function ToolPage({ params }: ToolPageProps) {
     <PageWrapper>
       <section>
         <div className="container">
+          <BackLink href={ROUTES.TOOLS.path}>All tools</BackLink>
+
           {tool.slug === 'crypto-encoder-decoder' ? (
             <>
               {header}

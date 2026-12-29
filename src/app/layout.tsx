@@ -1,4 +1,4 @@
-import CookiesPopup from '@/components/CookiesPopup'
+import CookieBanner from '@/components/CookieBanner'
 import ScrollToTop from '@/components/ScrollToTop'
 import { CookiesConsentContextProvider } from '@/contexts/CookiesConsentContext'
 import { UserContextProvider } from '@/contexts/UserContext'
@@ -154,7 +154,7 @@ export default function RootLayout({
         <ScrollToTop />
         <CookiesConsentContextProvider>
           <UserContextProvider>{children}</UserContextProvider>
-          <CookiesPopup />
+          <CookieBanner />
         </CookiesConsentContextProvider>
       </body>
     </html>

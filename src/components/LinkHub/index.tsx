@@ -1,5 +1,5 @@
 import ProfilePhoto from '@/components/ProfilePhoto'
-import { IconTalito } from '@/components/Svgs'
+import { IconAspiral, IconTalito } from '@/components/Svgs'
 import { CONTACTS, WHATSAPP_PROJECT_URL } from '@/data/contacts'
 import { ROUTES } from '@/routes/routes'
 import { IconRocket, IconShoppingBag, IconSparkle } from '@tabler/icons-react'
@@ -29,18 +29,24 @@ const HUB_LINKS: HubLink[] = [
     isExternal: true,
   },
   {
+    url: 'https://aspiral.app/?utm_source=lucasmaues.com',
+    title: 'Aspiral — O Melhor da Internet',
+    icon: IconAspiral,
+    isExternal: true,
+  },
+  {
     url: ROUTES.MENTORSHIP.path,
-    title: 'Mentoria carreira tech',
+    title: 'Mentoria Carreira Tech',
     icon: <IconRocket />,
   },
   {
     url: ROUTES.TOOLS.path,
-    title: 'Free web apps audit tools',
+    title: 'Web Apps Audit Tools',
     icon: <IconSparkle />,
   },
   {
     url: ROUTES.SHOP.path,
-    title: 'Produtos recomendados',
+    title: 'Produtos Recomendados',
     icon: <IconShoppingBag />,
   },
 ]

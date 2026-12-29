@@ -20,21 +20,22 @@
   }
 }
 
-.cookiesPopup {
+.cookieBanner {
   position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
+  right: var(--gutter);
+  bottom: 1rem;
+  left: var(--gutter);
   display: flex;
-  width: 100%;
-  max-width: 20rem;
-  gap: 1rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  gap: 1rem 2rem;
   color: var(--color-w-text);
   background: var(--color-b);
   border-radius: var(--radius);
-  padding: 2rem;
+  padding: 1.25rem 2rem;
   z-index: 100000;
   align-items: center;
-  flex-direction: column;
+  justify-content: space-between;
   box-shadow: var(--shadow);
   will-change: transform, opacity;
 }
@@ -42,7 +43,7 @@
 .message {
   margin: 0;
   padding: 0;
-  text-align: center;
+  text-align: left;
   font-size: var(--font-size-5);
   line-height: 1.5;
   color: var(--color-w-text);
@@ -50,8 +51,8 @@
 
 .buttonGroup {
   display: flex;
+  flex-shrink: 0;
   gap: 0.75rem;
-  width: 100%;
   justify-content: center;
 }
 
@@ -61,7 +62,7 @@
   font-family: var(--font);
   font-size: var(--font-size-5);
   font-weight: 700;
-  letter-spacing: -0.05rem;
+  letter-spacing: -0.02em;
   border-radius: var(--radius-big);
   padding: 0.6rem 1.25rem;
   transition: var(--transition);
@@ -88,10 +89,15 @@
 
 .link {
   font-size: var(--font-size-5);
-  font-weight: normal;
+  font-weight: 600;
+  white-space: nowrap;
   color: var(--color-w-text);
-  text-decoration: underline;
   padding: 0;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration: underline;
 }
 
 .slideUp {
@@ -104,17 +110,16 @@
 
 /* Mobile: stay compact to leave the page links reachable */
 @media only screen and (max-width: 699px) {
-  .cookiesPopup {
+  .cookieBanner {
     right: 1rem;
-    bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
     left: 1rem;
-    width: auto;
-    max-width: none;
+    flex-direction: column;
     gap: 0.75rem;
     padding: 1rem;
   }
 
   .message {
+    text-align: center;
     font-size: var(--font-size-6);
     line-height: 1.4;
   }

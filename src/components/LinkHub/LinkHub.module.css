@@ -120,6 +120,10 @@
 @media only screen and (min-width: 700px) {
   .hub {
     --hub-text: var(--color-b-fixed);
+    /* A yellow dot would disappear on the yellow card */
+    --photo-dot: var(--color-w);
+    --photo-dot-size: 1.625rem;
+    --photo-ring: var(--color-y);
     gap: 2rem;
     min-height: 0;
     padding: 3rem;

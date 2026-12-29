@@ -12,12 +12,14 @@ export default function Footer() {
       <div className={styles.container}>
         <ul className={styles.footerLinks}>
           <li>
-            <div>
+            <div className={styles.copyright}>
               <div className={styles.linkSvg}>
                 <IconLucasMaues />
               </div>
-              <Link href={ROUTES.HOME.path}>{ROUTES.HOME.title}</Link> Copyright
-              © {getYear}. All rights reserved.
+              <span>
+                <Link href={ROUTES.HOME.path}>{ROUTES.HOME.title}</Link>{' '}
+                Copyright © {getYear}. All rights reserved. Made in Brazil.
+              </span>
             </div>
           </li>
           <li>

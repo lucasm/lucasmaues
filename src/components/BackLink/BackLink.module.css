@@ -2,9 +2,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  /* Leaves room for the rating, which sticks out of the photo */
-  margin: 0 0 var(--space-xl);
+  margin: 0 0 var(--space-m);
   font-size: var(--font-size-5);
+}
+
+/* Leaves room for the product rating, which sticks out of the photo */
+.spacious {
+  margin-bottom: var(--space-xl);
 }
 
 .back:hover {

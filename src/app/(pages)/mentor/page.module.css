@@ -45,33 +45,12 @@
 }
 
 .author {
+  --photo-size: 4.5rem;
   display: flex;
   /* Stays below the headline while the form changes its height */
   align-self: start;
   align-items: center;
   gap: var(--space-s);
-}
-
-.author img {
-  width: 4.5rem;
-}
-
-.photo {
-  position: relative;
-  flex: none;
-}
-
-/* Online dot, on the edge of the photo. An img can't have ::after */
-.photo::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 1.25rem;
-  height: 1.25rem;
-  border: 3px solid var(--color-background);
-  border-radius: 50%;
-  background: var(--color-y);
 }
 
 .author p {

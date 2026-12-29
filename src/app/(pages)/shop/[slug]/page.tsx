@@ -1,12 +1,10 @@
+import BackLink from '@/components/BackLink'
 import PageWrapper from '@/components/PageWrapper'
 import ProductDetails from '@/components/store/ProductDetails'
 import { getProduct, productsBR } from '@/data/productsBR'
 import { ROUTES } from '@/routes/routes'
-import { IconArrowLeft } from '@tabler/icons-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import styles from './page.module.css'
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>
@@ -94,10 +92,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
       {/* The site is in English, but the products are in Portuguese */}
       <section lang="pt-BR">
         <div className="container">
-          <Link href={ROUTES.SHOP.path} className={styles.back}>
-            <IconArrowLeft aria-hidden />
+          <BackLink href={ROUTES.SHOP.path} spacious>
             Todos os produtos
-          </Link>
+          </BackLink>
 
           <ProductDetails product={product} />
         </div>

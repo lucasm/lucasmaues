@@ -46,14 +46,11 @@ export default function PageMentor() {
           <div className="container">
             <div className={styles.heroGrid}>
               <div className={styles.intro}>
-                <h1>
-                  Mentoria: Destrave o próximo passo da sua carreira em
-                  tecnologia
-                </h1>
+                <h1>Mentoria: Um Bate-papo sobre Carreira Tech</h1>
                 <p>
-                  Você se esforça, mas sente que não cresce? Na mentoria
-                  individual, eu te ajudo a definir metas claras e a montar um
-                  plano para alcançá-las.
+                  Você se esforça, mas sente que não cresce? Na mentoria, eu te
+                  ajudo a definir metas e a montar um plano de ação para
+                  alcançá-las.
                 </p>
               </div>
 
@@ -66,14 +63,12 @@ export default function PageMentor() {
               </div>
 
               <div className={styles.author}>
-                <span className={styles.photo}>
-                  <ProfilePhoto />
-                </span>
+                <ProfilePhoto />
                 <p>
                   <strong translate="no">{ROUTES.HOME.title}</strong>
                   <br />
-                  Tech Lead em arquitetura, AI engineering e produtos no setor
-                  bancário. Mais de {new Date().getFullYear() - 2016} anos em
+                  Tech Lead no setor bancário, arquitetura e AI engineering de
+                  produtos. Mais de {new Date().getFullYear() - 2016} anos em
                   tecnologia.
                 </p>
               </div>
