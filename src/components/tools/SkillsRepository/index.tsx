@@ -8,7 +8,7 @@ export default function SkillsRepository() {
     <div className={styles.repository}>
       <IconSparkle size={28} aria-hidden="true" />
       <p>
-        Install every tool as a free AI skill from{' '}
+        Install every tool as a free and open source AI skill from{' '}
         <a
           href={SKILLS_REPOSITORY.url}
           target="_blank"
@@ -16,7 +16,6 @@ export default function SkillsRepository() {
           translate="no">
           github.com/{SKILLS_REPOSITORY.name}
         </a>
-        :
       </p>
       <CommandCopy command={SKILLS_REPOSITORY.installCommand} />
     </div>
