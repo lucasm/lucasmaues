@@ -1,5 +1,28 @@
-/** @type {import('next').NextConfig} */
+const isDev = process.env.NODE_ENV === 'development'
+
+// No nonces on purpose: they would force every page to render dynamically and
+// lose the CDN cache. That is why script-src needs 'unsafe-inline'.
+// A new third-party script, API or iframe must have its host added here.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // React needs eval in development only
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://*.googletagmanager.com https://*.clarity.ms`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self'",
+  `connect-src 'self'${isDev ? ' ws:' : ''} https://dev.to https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://*.clarity.ms https://c.bing.com`,
+  "frame-src 'self' https://www.googletagmanager.com https://td.doubleclick.net",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join('; ')
+
 const securityHeaders = [
+  {
+    key: 'Content-Security-Policy',
+    value: contentSecurityPolicy,
+  },
   {
     key: 'Strict-Transport-Security',
     value: 'max-age=63072000',
@@ -22,6 +45,7 @@ const securityHeaders = [
   },
 ]
 
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
     remotePatterns: [

@@ -101,8 +101,8 @@
           "title": "HTTP Security Headers",
           "services": [
             {
-              "name": "SecurityHeaders.com",
-              "url": "https://securityheaders.com/?q="
+              "name": "Snyk Security Headers",
+              "url": "https://securityheaders.com/?q=https://"
             },
             {
               "name": "Mozilla HTTP Observatory",
