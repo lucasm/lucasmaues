@@ -39,6 +39,10 @@
   --header-height: 2.75rem;
   --header-gap: 1rem;
   --shadow: 0 1.6px 3.6px 0 rgb(0 0 0 / 7%), 0 0.3px 0.9px 0 rgb(0 0 0 / 5%);
+  /* Floating card: stands out from the page without an outline */
+  --color-surface: var(--color-w);
+  --shadow-float:
+    0 1rem 3rem rgb(0 0 0 / 14%), 0 0.125rem 0.5rem rgb(0 0 0 / 6%);
   color-scheme: light;
 }
 
@@ -48,6 +52,9 @@
   --color-w-text: var(--color-b-dark);
   --color-background: var(--color-b-dark);
   --color-translucent: rgb(255 255 255 / 5%);
+  --color-surface: #3d3a2c;
+  --shadow-float:
+    0 1rem 3rem rgb(0 0 0 / 45%), 0 0.125rem 0.5rem rgb(0 0 0 / 25%);
   color-scheme: dark;
 }
 
@@ -92,6 +99,12 @@ main {
   position: relative;
   height: 100%;
   transition: all 0.5s var(--easingDecelerate);
+}
+/* Radix hides the scrollbar while a select is open, which shifts the page.
+   Keep it in place; "html" is there to outweigh the rule Radix injects */
+html body[data-scroll-locked] {
+  overflow: visible !important;
+  margin-right: 0 !important;
 }
 body {
   display: block;

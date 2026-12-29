@@ -8,7 +8,7 @@ import StyleCard from '@/components/store/ProductCard/ProductCard.module.css'
 import SearchFilter from '@/components/store/SearchFilter'
 import { productsBR } from '@/data/productsBR'
 import { ROUTES, SHOP_FILTER_LABELS } from '@/routes/routes'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 export default function ShopPageClient() {
   const [category, setCategory] = useState<string>(
@@ -16,7 +16,6 @@ export default function ShopPageClient() {
   )
   const [brand, setBrand] = useState<string>(SHOP_FILTER_LABELS.ALL_BRANDS)
   const [searchTerm, setSearchTerm] = useState('')
-  const containerProductsRef = useRef<HTMLDivElement>(null)
 
   const availableCategories = useMemo(() => {
     return Array.from(
@@ -49,14 +48,6 @@ export default function ShopPageClient() {
     return filteredProducts.length === 0
   }, [filteredProducts])
 
-  const handleCategoryChange = (newCategory: string): void => {
-    setCategory(newCategory)
-
-    if (containerProductsRef.current) {
-      containerProductsRef.current.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
   const handleSearchChange = (newSearchTerm: string) => {
     setSearchTerm(newSearchTerm)
   }
@@ -73,7 +64,7 @@ export default function ShopPageClient() {
 
   return (
     <PageWrapper>
-      <section ref={containerProductsRef}>
+      <section>
         <div className="container">
           <PageHeader
             title={ROUTES.SHOP.title}
@@ -83,7 +74,7 @@ export default function ShopPageClient() {
                 currentCategory={category}
                 currentBrand={brand}
                 categories={availableCategories}
-                onCategoryChange={handleCategoryChange}
+                onCategoryChange={setCategory}
                 onBrandChange={setBrand}
                 onSearchChange={handleSearchChange}
                 isEmptySearch={isEmptySearch}

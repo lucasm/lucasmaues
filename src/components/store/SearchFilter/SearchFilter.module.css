@@ -98,63 +98,6 @@
   color: var(--color-b);
 }
 
-.dropdown {
-  position: relative;
-}
-
-.dropdownActive {
-  border-radius: var(--radius-big);
-  background: var(--color-y);
-}
-
-.containerSelect {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.dropdown svg {
-  position: absolute;
-  top: 0.8rem;
-  right: 0.75rem;
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--color-b);
-}
-
-.select {
-  width: auto;
-  height: 2.75rem;
-  padding: 0 2.5rem 0 1.5rem;
-  font-size: var(--font-size-5);
-  font-family: inherit;
-  color: var(--color-b);
-  border: 1px solid transparent;
-  border-radius: var(--radius-big);
-  background: var(--color-translucent);
-  cursor: pointer;
-  appearance: none; /* Remove a aparência padrão */
-  -webkit-appearance: none; /* Remove a aparência padrão em Webkit */
-  -moz-appearance: none; /* Remove a aparência padrão em Firefox */
-}
-.select option {
-  color: var(--color-b-fixed);
-}
-.select:focus {
-  outline: none;
-}
-
-.dropdownActive .select {
-  color: var(--color-b-fixed);
-  background: transparent;
-}
-
-.dropdownActive svg {
-  color: var(--color-b-fixed);
-}
-
 /* Desktop: the parts join the two-column grid of PageHeader */
 @media only screen and (min-width: 900px) {
   .container {
@@ -164,6 +107,7 @@
   .containerSearchFilter {
     grid-column: 2;
     grid-row: 1 / span 2;
+    justify-content: flex-end;
     /* Centers the 2.75rem controls on the title line (h1 line-height is 1.2) */
     margin-top: calc((var(--font-size-1) * 1.2 - 2.75rem) / 2);
   }

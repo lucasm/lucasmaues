@@ -48,10 +48,12 @@ const CookieBanner = () => {
       aria-live="polite"
       aria-label="Cookie Consent">
       <p className={styles.message}>
-        Cookies help improve this site.{' '}
+        Cookies help us improve your experience, analyze traffic, and measure
+        ads. Learn more in our{' '}
         <a href="/legal" className={styles.link}>
           Privacy Policy
         </a>
+        .
       </p>
       <div className={styles.buttonGroup}>
         <button

@@ -1,10 +1,11 @@
 'use client'
 
 import { ROUTES, SHOP_FILTER_LABELS } from '@/routes/routes'
-import { IconChevronDown, IconSearch, IconX } from '@tabler/icons-react'
+import { IconSearch, IconX } from '@tabler/icons-react'
 import debounce from 'lodash/debounce'
 import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react'
 import AmazonSearch from '../AmazonSearch'
+import CategorySelect from '../CategorySelect'
 import Style from './SearchFilter.module.css'
 
 interface SearchFilterProps {
@@ -56,10 +57,6 @@ export default function SearchFilter({
       'category',
       category === SHOP_FILTER_LABELS.ALL_CATEGORIES ? '' : category
     )
-  }
-
-  const handleCategoryChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    changeCategory(event.target.value)
   }
 
   const clearSearch = () => {
@@ -160,31 +157,12 @@ export default function SearchFilter({
         </div>
 
         {!isEmptySearch && (
-          <div className={Style.containerSelect}>
-            <div
-              className={`${Style.dropdown} ${currentCategory !== SHOP_FILTER_LABELS.ALL_CATEGORIES ? Style.dropdownActive : ''}`}>
-              <label htmlFor="category" className={Style.label}>
-                Selecione a categoria:
-              </label>
-              <select
-                translate="no"
-                value={currentCategory}
-                onChange={handleCategoryChange}
-                className={Style.select}
-                id="category">
-                <option value={SHOP_FILTER_LABELS.ALL_CATEGORIES}>
-                  {SHOP_FILTER_LABELS.ALL_CATEGORIES}
-                </option>
-                {categories.map((categoryName) => (
-                  <option key={categoryName} value={categoryName}>
-                    {categoryName}
-                  </option>
-                ))}
-              </select>
-
-              <IconChevronDown />
-            </div>
-          </div>
+          <CategorySelect
+            value={currentCategory}
+            options={[SHOP_FILTER_LABELS.ALL_CATEGORIES, ...categories]}
+            isActive={hasActiveCategory}
+            onChange={changeCategory}
+          />
         )}
 
         {hasActiveFilters && (

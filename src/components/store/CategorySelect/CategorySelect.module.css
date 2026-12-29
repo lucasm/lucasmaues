@@ -1,0 +1,91 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--height-min);
+  padding: 0 0.75rem 0 1.5rem;
+  border-radius: var(--radius-big);
+  font-size: var(--font-size-5);
+  white-space: nowrap;
+  color: var(--color-b);
+  background: var(--color-translucent);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-b);
+  outline-offset: 2px;
+}
+
+.triggerActive {
+  color: var(--color-b-fixed);
+  background: var(--color-y);
+}
+
+.icon {
+  display: flex;
+}
+
+.icon svg,
+.indicator svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon svg {
+  transition: transform 0.2s ease;
+}
+
+.trigger[data-state='open'] .icon svg {
+  transform: rotate(180deg);
+}
+
+.content {
+  /* Above the sticky header and the cookie banner */
+  z-index: 100001;
+  min-width: var(--radix-select-trigger-width);
+  max-height: min(24rem, var(--radix-select-content-available-height));
+  overflow: hidden;
+  border-radius: var(--radius);
+  text-align: left;
+  color: var(--color-b);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+}
+
+.viewport {
+  padding: 0.5rem;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: var(--height-min);
+  padding: 0 1rem;
+  border-radius: 1rem;
+  font-size: var(--font-size-5);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.item[data-state='checked'] {
+  font-weight: bold;
+}
+
+/* Radix moves the focus with both the mouse and the keyboard */
+.item[data-highlighted] {
+  color: var(--color-b-fixed);
+  background: var(--color-y);
+}
+
+.indicator {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon svg {
+    transition: none;
+  }
+}
