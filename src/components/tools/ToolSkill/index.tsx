@@ -5,13 +5,14 @@ import {
   getSkillUrl,
   SKILLS_REPOSITORY,
 } from '@/components/tools/data/skills'
-import { IconArrowUpRight } from '@tabler/icons-react'
+import { IconArrowUpRight, IconSparkle } from '@tabler/icons-react'
 import styles from './ToolSkill.module.css'
 
 export default function ToolSkill({ slug }: { slug: string }) {
   return (
     <section className={styles.skill} aria-labelledby="skill-title">
       <div className={styles.text}>
+        <IconSparkle size={28} aria-hidden="true" />
         <h2 id="skill-title">Use it as an AI skill</h2>
         <p>
           Give your AI agent this same expertise. The{' '}
@@ -24,7 +25,7 @@ export default function ToolSkill({ slug }: { slug: string }) {
             translate="no">
             {SKILLS_REPOSITORY.name}
           </a>{' '}
-          repository on GitHub, and works with Claude Code, Codex, Cursor, and
+          repository on GitHub, and works with Claude Code, Codex, Grok, and
           other agents.
         </p>
       </div>

@@ -23,14 +23,14 @@ export default function ToolCatalog() {
               <IconArrowRight size={20} />
             </span>
           </Link>
+          {/* Shortcut over the card: a link cannot go inside another link */}
           <a
             className={styles.skill}
             href={getSkillUrl(tool.slug)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`AI skill on GitHub: ${tool.title}`}>
-            <IconBrandGithub size={18} aria-hidden="true" />
-            AI skill on GitHub
+            <IconBrandGithub size={20} aria-hidden="true" />
           </a>
         </li>
       ))}

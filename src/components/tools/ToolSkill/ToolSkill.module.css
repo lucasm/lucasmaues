@@ -9,6 +9,11 @@
   text-align: left;
 }
 
+.text svg {
+  display: block;
+  margin-bottom: var(--space-s);
+}
+
 .text h2 {
   padding: 0 0 var(--space-s);
   line-height: 1.25;

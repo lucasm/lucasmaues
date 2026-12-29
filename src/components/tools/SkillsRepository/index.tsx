@@ -1,10 +1,12 @@
 import CommandCopy from '@/components/tools/CommandCopy'
 import { SKILLS_REPOSITORY } from '@/components/tools/data/skills'
+import { IconSparkle } from '@tabler/icons-react'
 import styles from './SkillsRepository.module.css'
 
 export default function SkillsRepository() {
   return (
     <div className={styles.repository}>
+      <IconSparkle size={28} aria-hidden="true" />
       <p>
         Each tool has a matching AI skill, free and open source at{' '}
         <a
