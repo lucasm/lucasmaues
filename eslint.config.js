@@ -1,6 +1,7 @@
 import nextPlugin from '@next/eslint-plugin-next'
 import typescript from '@typescript-eslint/eslint-plugin'
 import typescriptParser from '@typescript-eslint/parser'
+import reactHooks from 'eslint-plugin-react-hooks'
 
 export default [
   {
@@ -29,6 +30,7 @@ export default [
     plugins: {
       '@typescript-eslint': typescript,
       next: nextPlugin,
+      'react-hooks': reactHooks,
     },
     rules: {
       'react-hooks/rules-of-hooks': 'error',

@@ -128,7 +128,6 @@ export default function SearchFilter({
       setSearchTerm(q)
       onSearchChange(q)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
